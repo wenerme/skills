@@ -94,6 +94,8 @@ on:
 
 Exclude `gitea-merge-queue/**` from push workflows to avoid duplicate runs.
 
+> **warning**: Workflows in the merge queue run in the context of the base repository, with its secrets and job token, even if the pull request comes from a fork. Review the changes before you queue a pull request.
+
 Select **Merge when ready** to queue a pull request once it meets all requirements. The queue merges pull requests that pass and removes those that fail, time out or conflict.
 
 View the queue at `/{owner}/{repo}/queue/{branch}`. Admins can move a pull request to the front or clear the queue.

@@ -44,7 +44,7 @@ IS_INPUT_FILE = false
 [markup.restructuredtext]
 ENABLED = true
 FILE_EXTENSIONS = .rst
-RENDER_COMMAND = "timeout 30s pandoc +RTS -M512M -RTS -f rst"
+RENDER_COMMAND = "timeout 30s pandoc +RTS -M512M -RTS --sandbox -f rst"
 IS_INPUT_FILE = false
 ```
 

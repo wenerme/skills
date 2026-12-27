@@ -16,6 +16,8 @@ aliases:
 
 Use [templates](issue-pull-request-templates.md) to prefill the form.
 
+Opening a pull request copies its commits, with all files and history, to the target repository. Everyone who can read the code of the target repository can read them, even if the source repository is private. They stay there after the pull request is closed or the source repository is deleted.
+
 ## Reviewing and closing a pull request
 
 Maintainers can comment, request changes, approve or merge. Push revisions to the same branch to update the pull request.

@@ -33,7 +33,6 @@ Let's select Cloudflare Workers for this example.
 ? Which template do you want to use?
     aws-lambda
     bun
-    cloudflare-pages
 ❯   cloudflare-workers
     deno
     fastly

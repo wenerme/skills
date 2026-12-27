@@ -10,6 +10,8 @@ aliases:
 Mark a repository as a template in its settings.
 Gitea copies all files except `.gitea/template` and files matching `[exclude]`.
 
+When you create a repository from a template, you can also select **Git Hooks** to copy its Git hooks. This is off by default. The hooks run on the server, and you can't change or remove them without permission to edit Git hooks. Copy them only from templates you trust.
+
 ## Example `.gitea/template` file
 
 List [glob patterns](https://github.com/gobwas/glob) relative to the repository root to select files for variable expansion.

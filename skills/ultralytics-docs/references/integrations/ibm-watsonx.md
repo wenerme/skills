@@ -383,6 +383,7 @@ def organize_files(directory):
                 shutil.move(os.path.join(subdir_path, filename), os.path.join(images_dir, filename))
 
 if __name__ == "__main__":
+    work_dir = os.getcwd()
     directory = f"{work_dir}/trash_ICRA19/dataset"
     organize_files(directory)
 ```

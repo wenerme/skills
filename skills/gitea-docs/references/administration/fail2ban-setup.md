@@ -6,6 +6,9 @@ aliases:
 
 # Fail2ban Setup
 
+Gitea doesn't limit the number of failed password sign-ins. Fail2ban with the filter below covers the web sign-in and the built-in SSH server.
+It doesn't cover passwords sent with HTTP Basic authentication (API, Git over HTTP and package registries). Limit those requests in your reverse proxy, or set `ENABLE_BASIC_AUTHENTICATION = false` under `[service]`. Access tokens keep working.
+
 **Test your configuration to avoid locking yourself out.**
 
 ## Log failed sign-ins

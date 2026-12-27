@@ -10,11 +10,19 @@ keywords: ONNX export, ONNX INT8, onnxruntime quantization, CalibrationDataReade
 
     This page is sourced from [https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/export/onnx.py](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/export/onnx.py). Have an improvement or example to add? Open a [Pull Request](https://docs.ultralytics.com/help/contributing) — thank you! 🙏
 
+## ::: ultralytics.utils.export.onnx.simplify_onnx
+
+<hr>
+
 ## ::: ultralytics.utils.export.onnx.onnx_calibration_reader
 
 <hr>
 
 ## ::: ultralytics.utils.export.onnx.onnx_int8_quantize
+
+<hr>
+
+## ::: ultralytics.utils.export.onnx.onnx_to_fp16
 
 <hr>
 

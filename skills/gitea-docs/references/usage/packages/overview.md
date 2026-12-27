@@ -44,7 +44,9 @@ The owner's visibility controls read access except for [Terraform states](usage/
 | Read (private) | Owner | Members |
 | Write | Owner | Teams with package write access |
 
-Team permissions apply to all organization packages.
+Team permissions apply to all organization packages, regardless of the repositories assigned to the team.
+Organization members can always read the organization's packages, even if their team has no access to **Packages**.
+Write access covers every package of the owner, including those published by others.
 
 Give [personal access tokens](development/api-usage.md#authentication) `read:package` to download or `write:package` to publish.
 Public-only tokens cannot access packages of limited or private owners.
@@ -52,7 +54,7 @@ Public-only tokens cannot access packages of limited or private owners.
 ## Link a package to a repository
 
 In the package's **Settings**, select a repository and click **Update Repository Link**.
-The link covers all versions.
+The link covers all versions. It doesn't change who can access the package: a package of a public owner stays public even if the linked repository is private.
 
 ## View, download or delete a package
 

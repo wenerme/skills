@@ -10,6 +10,17 @@ As an administrator, open **Site Administration > Identity & Access > Authentica
 
 Tables show required fields in **bold**.
 
+## Revoke a user's access
+
+To block a user completely, open **Site Administration > Identity & Access > User Accounts**, edit the account and disable sign-in or deactivate it. This also blocks existing sessions, access tokens and SSH keys. They work again if you allow sign-in again.
+
+These changes alone don't block a user:
+
+- Deactivating an authentication source only stops sign-in through that source. Its accounts stay active, and passkeys, "Remember me", access tokens and SSH keys keep working.
+- Changing a password revokes "Remember me" on all devices, but browser sessions that are already signed in, access tokens and authorized OAuth2 applications keep working. Users can revoke tokens and applications in their settings, but can't sign out other browsers.
+
+[Deploy keys, webhooks and runners](../usage/access-control/permissions.md#credentials-and-integrations) belong to a repository or organization, not to the user who added them. Review them separately.
+
 ## LDAP (Lightweight Directory Access Protocol)
 
 BindDN and simple auth share these settings.

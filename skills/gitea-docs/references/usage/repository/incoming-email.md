@@ -14,3 +14,5 @@ Choose a dedicated subdomain such as `incoming.example.com`.
 2. In `REPLY_TO_ADDRESS`, put `%{token}` exactly once before `@`, as in `incoming+%{token}@example.com`.
 
 For a catch-all mailbox, you can also use `incoming_%{token}@example.com` or `%{token}@example.com`.
+
+The token in the reply address identifies the recipient of the notification. Gitea doesn't check the sender address, so anyone who has the notification email can reply as that user. Don't forward notifications to people you don't trust.

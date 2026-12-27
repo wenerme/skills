@@ -1976,7 +1976,7 @@ POST /v1/models/{owner}/{project}/{model}/exports
     print(status["export"]["status"])
     ```
 
-Each format honors only the options in its **Arguments** column of the export table below: a non-default `batch`,
+Each format honors only the options in its **Export arguments** column of the export table below: a non-default `batch`,
 `dynamic`, `opset`, `simplify`, `workspace`, or `optimize` value for a format that does not support it returns `400`.
 `imx` exports are INT8 only and available for detect, segment, classify, and pose models; a model whose name identifies
 a YOLO model other than YOLOv8n or YOLO11n returns `400`.
@@ -1989,8 +1989,8 @@ this `429` with fewer exports running. Jetson targets don't count toward these l
 
 **Supported Formats:**
 
-Use the `format` argument from any row of the shared export table below. PyTorch is the source format
-and is not an API export target.
+Use the `format` argument from any row of the shared export table below except PyTorch, which is the source
+format, and PyTorch ExportedProgram (`pt2`), which is not available through the API.
 
 {% include "macros/export-table.md" %}
 
@@ -3106,7 +3106,7 @@ pip install "ultralytics>=8.4.233"
 Verify installation:
 
 ```bash
-yolo check
+yolo checks
 ```
 
 ### Authentication
@@ -3204,8 +3204,8 @@ results = model("image.jpg")
 for r in results:
     boxes = r.boxes  # Detection boxes
     masks = r.masks  # Segmentation masks
-    keypoints = r.keypoints  # Pose keypoints
     probs = r.probs  # Classification probabilities
+    keypoints = r.keypoints  # Pose keypoints
 ```
 
 **Export model:**
