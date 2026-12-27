@@ -21,27 +21,27 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/structured-output-beta �
 >
 > 该能力尚在 beta 阶段，受资源与平台负载影响，服务可用性可能随访问情况产生波动，请谨慎在生产环境使用。
 
-<span id="3aae5325"></span>
+<span id="supported-models"></span>
 # 支持的模型
 
 请参见 [结构化输出能力(beta)](https://ark.volcengine.com/docs/model-list#structured-output)。
 
-<span id="bbefb0e1"></span>
+<span id="api-documentation"></span>
 # API 文档
 
 * [Chat API](https://ark.volcengine.com/docs/chat-api)：结构化输出 API 参数说明。本文示例基于 Chat API 展开介绍。
 * [Responses API](https://ark.volcengine.com/docs/create-model-responses-api)：新版模型调用 API，使用示例请参见 [结构化输出(beta)](https://ark.volcengine.com/docs/responses-api-structured-output)。
 * [Messages API](https://ark.volcengine.com/docs/messages-api)：结构化输出 API 参数说明，使用示例请参见 [创建 Message](https://ark.volcengine.com/docs/messages-api)。
 
-<span id="87d19412"></span>
+<span id="quick-start"></span>
 # 快速开始
 
-<span id="7b9d4fd7"></span>
+<span id="jsonschema-mode"></span>
 ## json_schema 模式
 
 这段代码展示了如何利用 Chat API 实现遵循 schema 字段定义的 JSON 结构化输出。
 
-> 利用 Responses API 实现遵循 schema 字段定义的 JSON 结构化输出的示例，请参见 [json_schema 模式](https://ark.volcengine.com/docs/responses-api-structured-output#f4619f55)。
+> 利用 Responses API 实现遵循 schema 字段定义的 JSON 结构化输出的示例，请参见 [json_schema 模式](https://ark.volcengine.com/docs/responses-api-structured-output#jsonschema-mode)。
 
 **选项：Curl**
 
@@ -433,12 +433,12 @@ print(resp.model_dump_json(indent=2))
 }
 ```
 
-<span id="47db26a6"></span>
+<span id="jsonobject-mode"></span>
 ## json_object 模式
 
 使用 Chat API 时，需要在输入信息中包含字符串 JSON，并配置`"response_format":{"type": "json_object"}`。
 
-> 利用 Responses API 实现 JSON Object 结构化输出的示例，请参见 [json_object 模式](https://ark.volcengine.com/docs/responses-api-structured-output#607e37db)。
+> 利用 Responses API 实现 JSON Object 结构化输出的示例，请参见 [json_object 模式](https://ark.volcengine.com/docs/responses-api-structured-output#jsonobject-mode)。
 
 **选项：Curl**
 
@@ -665,7 +665,7 @@ print(completion.choices[0].message.content)
 }
 ```
 
-<span id="3e3c187a"></span>
+<span id="mode-comparison-jsonschema-vs-jsonobject"></span>
 # 模式对比：**`json_schema`** 与 `json_object`
 
 `json_schema` 是 `json_object` 的演进版本，两种模式都支持 JSON 结构化输出，具体的异同如下。
@@ -682,7 +682,7 @@ print(completion.choices[0].message.content)
 |严格模式 |支持 |不涉及 | \
 |> 严格按照定义的结构生成回复。 |通过设置 **strict** 为 `true` 生效。 | | \
 | | | | \
-| |遵循语法 [附1. JSON Schema 语法支持说明](https://ark.volcengine.com/docs/structured-output-beta#07ec5656)，若有不支持的结构会显示报错。 | |
+| |遵循语法 [附1. JSON Schema 语法支持说明](https://ark.volcengine.com/docs/structured-output-beta#appendix-1-json-schema-syntax-support)，若有不支持的结构会显示报错。 | |
 |配置方式 |..., | ..., | \
 | |"response_format": {  |"response_format": {  | \
 | |  "type": "json_schema",  |  "type": "json_object" | \
@@ -694,25 +694,25 @@ print(completion.choices[0].message.content)
 | |}, | | \
 | |... | |
 
-<span id="7683a597"></span>
+<span id="recommended-usage-steps"></span>
 # 推荐使用步骤
 
-<span id="8d92bc51"></span>
+<span id="define-the-structure"></span>
 ## 1.定义结构
 
-在 **schema** 字段中定义模型回复的 JSON 结构，可以参考 [快速开始](https://ark.volcengine.com/docs/structured-output-beta#87d19412) 的示例。
+在 **schema** 字段中定义模型回复的 JSON 结构，可以参考 [快速开始](https://ark.volcengine.com/docs/structured-output-beta#quick-start) 的示例。
 * 是否启用严格模式：
 
-  * 启用严格模式（`strict: true`）：模型严格按照 **schema** 定义结构输出。方舟支持的关键字可见 [附1. JSON Schema 语法支持说明](https://ark.volcengine.com/docs/structured-output-beta#07ec5656)，如果有明显不支持的定义，方舟会显示报错。
+  * 启用严格模式（`strict: true`）：模型严格按照 **schema** 定义结构输出。方舟支持的关键字可见 [附1. JSON Schema 语法支持说明](https://ark.volcengine.com/docs/structured-output-beta#appendix-1-json-schema-syntax-support)，如果有明显不支持的定义，方舟会显示报错。
 
   * 不启用严格模式（`strict: false`或未配置 **strict** 字段）：模型输出合法 JSON 结构内容，会优先参考 **schema** 定义的结构，不会对语言校验及报错。
 * 字段顺序：模型将根据 **schema** 定义的字段顺序输出数据，需注意同级字段的先后顺序。
 
 > **说明**
 >
-> 通过设计 JSON Schema 和提示词，获得更好的生成质量，强烈建议阅读 [附2. JSON Schema 定义建议 ](https://ark.volcengine.com/docs/structured-output-beta#3267c790)、[附3. Prompt 建议](https://ark.volcengine.com/docs/structured-output-beta#05849c36)。
+> 通过设计 JSON Schema 和提示词，获得更好的生成质量，强烈建议阅读 [附2. JSON Schema 定义建议 ](https://ark.volcengine.com/docs/structured-output-beta#appendix-json-schema-tips)、[附3. Prompt 建议](https://ark.volcengine.com/docs/structured-output-beta#appendix-3-prompt-engineering-tips)。
 
-<span id="9915283f"></span>
+<span id="configure-json-schema-in-the-api"></span>
 ## 2.API 中进行配置 JSON Schema
 
 在 API 中指定结构化输出的模式
@@ -730,18 +730,18 @@ print(completion.choices[0].message.content)
 ...
 ```
 
-完整示例代码见 [快速开始](https://ark.volcengine.com/docs/structured-output-beta#87d19412)。
+完整示例代码见 [快速开始](https://ark.volcengine.com/docs/structured-output-beta#quick-start)。
 
 > **说明**
 >
 > 请勿与 **frequency_penalty**，**presence_penalty** 等采样参数共同使用，可能会导致模型输出异常。
 
-<span id="adf6252e"></span>
+<span id="handle-error-cases"></span>
 ## 3. 处理错误案例
 
 模型输出结构仍然可能包含错误，可能因为输出长度限制、任务复杂度、格式不清晰等。可以尝试调整指令，或拆分任务为更简单子任务。
 
-<span id="07ec5656"></span>
+<span id="appendix-1-json-schema-syntax-support"></span>
 # 附1. JSON Schema 语法支持说明
 
 > **说明**
@@ -752,7 +752,7 @@ print(completion.choices[0].message.content)
 > * 使用明确不支持的关键字，方舟会显式报错。
 > * 请勿与 **frequency_penalty**，**presence_penalty** 等采样参数共同使用，可能会导致模型输出异常。
 
-<span id="cdc803ee"></span>
+<span id="public-keywords-at-the-schema-level"></span>
 ## Schema 层面公共关键字
 
 * [type](https://www.learnjsonschema.com/2020-12/validation/type/)
@@ -784,7 +784,7 @@ print(completion.choices[0].message.content)
 
   * 不严格保证 all 语义
 
-<span id="d2f98d7f"></span>
+<span id="keywords-related-to-type"></span>
 ## type 相关的关键字
 
 * "type": "array"
@@ -804,10 +804,10 @@ print(completion.choices[0].message.content)
 
   * [unevaluatedProperties](https://www.learnjsonschema.com/2020-12/unevaluated/unevaluatedproperties/)
 
-<span id="3267c790"></span>
+<span id="appendix-json-schema-tips"></span>
 # 附2. JSON Schema 定义建议
 
-<span id="4eb8bb6c"></span>
+<span id="parameter-naming-and-description"></span>
 ### 字段命名与描述
 
 字段命名含糊/无描述，导致模型难以判断含义。使用清晰有意义的英文名（如 user_name），并配合 `description` 详细说明字段用途。
@@ -839,10 +839,10 @@ print(completion.choices[0].message.content)
 }
 ```
 
-<span id="b5dffb5a"></span>
+<span id="parameter-type-and-structure-design"></span>
 ### 字段类型与结构设计
 
-<span id="0a305a7e"></span>
+<span id="avoid-redundant-nesting"></span>
 #### 避免冗余嵌套与不必要复杂化
 
 不过度使用 $ref，结构尽可能一次性展开。无意义的嵌套会增加模型生成难度，提高出错概率。
@@ -880,7 +880,7 @@ print(completion.choices[0].message.content)
 }
 ```
 
-<span id="28d8a165"></span>
+<span id="parameter-types-and-examples"></span>
 #### 字段类型要明确、例子需补充
 
 > 说明：类型应尽量贴合实际业务。对于数字、布尔值等不能简单用 string 替代。
@@ -906,7 +906,7 @@ print(completion.choices[0].message.content)
 }
 ```
 
-<span id="7da8f5ac"></span>
+<span id="parameter-value-and-constraint-design"></span>
 ### 字段取值与约束设计
 
 明确枚举值与格式
@@ -933,7 +933,7 @@ print(completion.choices[0].message.content)
 }
 ```
 
-<span id="064bc324"></span>
+<span id="structure-hierarchy-parameters"></span>
 ### 结构层级与必填项
 
 所有需要的结构明确 required，这样模型会始终输出所有必需字段，格式更规范。
@@ -967,7 +967,7 @@ print(completion.choices[0].message.content)
 }
 ```
 
-<span id="04cb2281"></span>
+<span id="business-semantics-clarity"></span>
 ### 业务语义简明清楚，避免歧义
 
 错误示例
@@ -993,15 +993,15 @@ print(completion.choices[0].message.content)
 }
 ```
 
-<span id="7d13f9fd"></span>
+<span id="tools-for-evaluation"></span>
 ## 使用工具评估和优化
 
 为防止 JSON 模式与编程语言类型定义不一致，推荐使用语言原生的工具支持，如 Python 可使用 [Pydantic](https://docs.pydantic.dev/latest/)，TypeScript 可使用 [Zod](https://zod.dev/)。
 
-<span id="05849c36"></span>
+<span id="appendix-3-prompt-engineering-tips"></span>
 # 附3. Prompt 建议
 
-<span id="0ca58701"></span>
+<span id="task-objectives-concisely"></span>
 ### 指明任务目标，简洁表达意图
 
 * 只需直接描述实际希望模型完成的任务即可，无须再过多强调“请用 JSON 输出”、“请用如下格式输出”等。
@@ -1019,7 +1019,7 @@ print(completion.choices[0].message.content)
 请求解：8x + 9 = 32，x + y = 1。
 ```
 
-<span id="92eb1341"></span>
+<span id="structured-information-for-content"></span>
 ### 结合结构化信息写业务内容，而不是格式引导
 
 * 关注“内容本身”，而非“输出形式”。

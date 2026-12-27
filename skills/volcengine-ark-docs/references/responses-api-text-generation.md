@@ -18,12 +18,12 @@ Responses API 支持更简洁的输入输出格式，能够更加高效地进行
 >
 > 方舟平台的新用户？获取 API Key 及 开通模型等准备工作，请参见 [快速入门](https://ark.volcengine.com/docs/quick-start)。
 
-<span id="4235b381"></span>
+<span id="supported-models"></span>
 ## 支持模型
 
 250615 及之后版本的大语言模型，如无特殊说明，默认支持 Responses API，方舟平台大语言模型列表，请参见：[文本生成能力](https://ark.volcengine.com/docs/model-list#text-and-code)。
 
-<span id="17377051"></span>
+<span id="quick-start"></span>
 ## 快速开始
 
 **选项：Curl**
@@ -145,17 +145,17 @@ for item in response.output:
                 print(content.text)
 ```
 
-<span id="307a0465"></span>
+<span id="api-documentation"></span>
 ## API 文档
 
 [Responses API](https://ark.volcengine.com/docs/create-model-responses-api)
 
-<span id="6d3df616"></span>
+<span id="context-management"></span>
 ## 上下文管理
 
-上下文状态管理简单，默认情况下每个请求的输入和回复（不包括思维链内容） 都会持久化存储，后续请求只需传入 id 就可以引入对应请求的输入和回复，无需像 Chat API 每次请求，传入历史对话。详细信息，参见 [工作原理及使用说明](https://ark.volcengine.com/docs/responses-api-text-generation#bdafc901)。
+上下文状态管理简单，默认情况下每个请求的输入和回复（不包括思维链内容） 都会持久化存储，后续请求只需传入 id 就可以引入对应请求的输入和回复，无需像 Chat API 每次请求，传入历史对话。详细信息，参见 [工作原理及使用说明](https://ark.volcengine.com/docs/responses-api-text-generation#how-it-works-and-instructions)。
 
-<span id="6854a805"></span>
+<span id="multi-turn-conversation"></span>
 ### 多轮对话
 
 在多轮调用模式下，系统能够自动管理上下文，持续追踪和记忆之前的对话内容，使对话更加连贯自然，提升智能交互体验。
@@ -346,7 +346,7 @@ second_response = client.responses.create(
 print(second_response)
 ```
 
-<span id="6237dc39"></span>
+<span id="regenerate-a-conversation"></span>
 ### 重新生成对话
 
 这段代码展示了 Responses API 中通过灵活调用 previous_response_id 重新生成对话的树状分叉结构，并展示了如何在不同的分支中进行不同的操作。在重新生成对话的场景中，系统能够根据不同的分支条件，灵活地执行多种的操作，从而实现更复杂的对话逻辑。
@@ -547,7 +547,7 @@ re_second_response = client.responses.create(
 print(re_second_response)
 ```
 
-<span id="fb6f5b9a"></span>
+<span id="window-truncation"></span>
 ### 窗口截断
 
 这段代码展示了如何利用 delete 接口实现 Responses API 的窗口截断的功能，使得程序可以在 response 粒度上管理历史记忆，便于后续进行更复杂的对话。
@@ -795,7 +795,7 @@ fourth_response = client.responses.create(
 print(fourth_response)
 ```
 
-<span id="641bafe0"></span>
+<span id="streaming-output"></span>
 ## 流式输出
 
 流式输出支持内容动态实时呈现，既能够缓解用户等待焦虑，又可以规避复杂任务因长时间推理引发的客户端超时失败问题，保障请求流程顺畅。
@@ -1099,7 +1099,7 @@ outPutTextDone.
 Response Completed. Usage = {"input_tokens":42,"input_tokens_details":{"cached_tokens":0},"output_tokens":1467,"output_tokens_details":{"reasoning_tokens":574},"total_tokens":1509}
 ```
 
-<span id="6855e23d"></span>
+<span id="supplement-system-prompts"></span>
 ## 补充系统提示词
 
 在 Responses API 中，instructions 字段用于在特定轮次中补充系统提示词，其核心机制是在对话上下文头部新增一条系统提示信息，实现更灵活的输出。
@@ -1317,12 +1317,12 @@ third_response = client.responses.create(
 print(third_response)
 ```
 
-<span id="a1384090"></span>
+<span id="prefill-based-response"></span>
 ## 续写模式
 
 通过预填（Prefill）部分 **assistant** 角色的内容，引导和控制模型从已有的文本片段继续输出，以及控制模型在角色扮演场景中保持一致性。
 
-<span id="245d7b22"></span>
+<span id="supported-models-prefill-based-response"></span>
 ### 支持模型
 
 - doubao-seed-evolving
@@ -1343,7 +1343,7 @@ print(third_response)
 - deepseek-v4-1-flash-economy-261214
 - kimi-k3-1-pro-261024
 
-<span id="ad6f6344"></span>
+<span id="core-configuration"></span>
 ### 核心配置
 
 在 **input** 列表里设置最后一条消息的 **role** 为`assistant`，并设置 **partial** 为` true`开启续写模式，模型会基于 **content** 内容进行续写。
@@ -1365,10 +1365,10 @@ print(third_response)
 > - 不支持结构化输出（**json_object** 模式和 **json_schema** 模式）。
 > - 建议不要与内置工具搭配使用。因涉及大模型调用和工具调用的循环逻辑，续写模式下的 **content** 无法作为最终输出的起点内容，导致续写模式失效。
 
-<span id="20bcc621"></span>
+<span id="usage-examples"></span>
 ### 使用示例
 
-<span id="cbf51d97"></span>
+<span id="code-completion"></span>
 #### 代码补全场景
 
 下面是对冒泡排序算法的代码进行续写的示例。开启续写模式后，模型会基于 `"def bubble_sort(arr):"`进行续写。
@@ -1540,7 +1540,7 @@ for i in range(n):
 return arr
 ```
 
-<span id="c0a46722"></span>
+<span id="context-caching"></span>
 #### 上下文缓存场景
 
 以 Curl 方式为例介绍在续写模式下使用上下文缓存，其他 SDK 示例参见 [上下文缓存](https://ark.volcengine.com/docs/context-cache)。
@@ -1617,10 +1617,10 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
     }'
   ```
 
-<span id="bdafc901"></span>
+<span id="how-it-works-and-instructions"></span>
 ## 工作原理及使用说明
 
-<span id="abd1d689"></span>
+<span id="how-context-management-works"></span>
 ### 上下文管理工作原理
 
 上下文管理流程如下：
@@ -1631,7 +1631,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
 * response_id：代表本轮请求输入 item + 回答 item。
 * 输入 item：previous_response_id 指代的 item + 本轮新输入 item。通过链表的形式串联之前轮次的对话，形成新的输入。
 
-<span id="7c5190d3"></span>
+<span id="instructions"></span>
 ### 使用说明
 
 默认开启存储功能，支持通过设置`"store": true` 启用 / `"store": false` 关闭。
@@ -1646,7 +1646,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/responses \
 * 存储内容：存储 **input** 和 **output** 字段的信息，不存储思维链内容。
 * 其他说明：store 功能当前不收取费用；数据会采用加密方式，确保信息安全和隐私合规。
 
-<span id="75add7b8"></span>
+<span id="qps-rate-limits"></span>
 ## QPS 限流
 
 Responses API  QPS 限流如下。如果需要提升限流值，请提交 [工单](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00001166)。

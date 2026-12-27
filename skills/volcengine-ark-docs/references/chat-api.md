@@ -83,7 +83,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/chat-api —— 最后�
 
 图片解析粒度。
 
-理解图片的精细度、不同模型默认取值及对应的具体像素区间，参见 [控制图片理解的精细度](https://ark.volcengine.com/docs/image-understanding#bf4d9224)。可选值：`low`、`high`、`xhigh`。
+理解图片的精细度、不同模型默认取值及对应的具体像素区间，参见 [控制图片理解的精细度](https://ark.volcengine.com/docs/image-understanding#precision-control-of-image-understanding)。可选值：`low`、`high`、`xhigh`。
 
 **file_id** `string` | 文件 ID
 
@@ -214,7 +214,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/chat-api —— 最后�
 
 `messages.content.input_audio.format`
 
-音频文件格式，例如 `mp3`。通过 `input_audio.data` 传入 Base64 编码的音频时必填。支持的格式及对应的 MIME 类型见 [音频格式说明](https://ark.volcengine.com/docs/audio-understanding#f1499f0b)。
+音频文件格式，例如 `mp3`。通过 `input_audio.data` 传入 Base64 编码的音频时必填。支持的格式及对应的 MIME 类型见 [音频格式说明](https://ark.volcengine.com/docs/audio-understanding#supported-audio-formats)。
 
 **url** `string` | 资源 URL
 
@@ -347,7 +347,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/chat-api —— 最后�
 
 图片解析粒度。
 
-理解图片的精细度、不同模型默认取值及对应的具体像素区间，参见 [控制图片理解的精细度](https://ark.volcengine.com/docs/image-understanding#bf4d9224)。可选值：`low`、`high`、`xhigh`。
+理解图片的精细度、不同模型默认取值及对应的具体像素区间，参见 [控制图片理解的精细度](https://ark.volcengine.com/docs/image-understanding#precision-control-of-image-understanding)。可选值：`low`、`high`、`xhigh`。
 
 **file_id** `string` | 文件 ID
 
@@ -478,7 +478,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/chat-api —— 最后�
 
 `messages.content.input_audio.format`
 
-音频文件格式，例如 `mp3`。通过 `input_audio.data` 传入 Base64 编码的音频时必填。支持的格式及对应的 MIME 类型见 [音频格式说明](https://ark.volcengine.com/docs/audio-understanding#f1499f0b)。
+音频文件格式，例如 `mp3`。通过 `input_audio.data` 传入 Base64 编码的音频时必填。支持的格式及对应的 MIME 类型见 [音频格式说明](https://ark.volcengine.com/docs/audio-understanding#supported-audio-formats)。
 
 **url** `string` | 资源 URL
 
@@ -547,7 +547,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/chat-api —— 最后�
 
 模型消息 `object`
 
-模型消息，历史对话中模型角色返回的消息。用以保持对话一致性，多在 [多轮对话](https://ark.volcengine.com/docs/text-generation#f6222fec)及 [续写模式](https://ark.volcengine.com/docs/continuation-mode)使用。
+模型消息，历史对话中模型角色返回的消息。用以保持对话一致性，多在 [多轮对话](https://ark.volcengine.com/docs/text-generation#base64-input)及 [续写模式](https://ark.volcengine.com/docs/continuation-mode)使用。
 
 **role** `string` `必选` | 角色
 
@@ -704,7 +704,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/chat-api —— 最后�
 
 图片解析粒度。
 
-理解图片的精细度、不同模型默认取值及对应的具体像素区间，参见 [控制图片理解的精细度](https://ark.volcengine.com/docs/image-understanding#bf4d9224)。可选值：`low`、`high`、`xhigh`。
+理解图片的精细度、不同模型默认取值及对应的具体像素区间，参见 [控制图片理解的精细度](https://ark.volcengine.com/docs/image-understanding#precision-control-of-image-understanding)。可选值：`low`、`high`、`xhigh`。
 
 **file_id** `string` | 文件 ID
 
@@ -835,7 +835,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/chat-api —— 最后�
 
 `messages.content.input_audio.format`
 
-音频文件格式，例如 `mp3`。通过 `input_audio.data` 传入 Base64 编码的音频时必填。支持的格式及对应的 MIME 类型见 [音频格式说明](https://ark.volcengine.com/docs/audio-understanding#f1499f0b)。
+音频文件格式，例如 `mp3`。通过 `input_audio.data` 传入 Base64 编码的音频时必填。支持的格式及对应的 MIME 类型见 [音频格式说明](https://ark.volcengine.com/docs/audio-understanding#supported-audio-formats)。
 
 **url** `string` | 资源 URL
 
@@ -1034,7 +1034,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/chat-api —— 最后�
 
 > **说明**
 >
-> * 支持该参数的模型请参见 [文档](https://ark.volcengine.com/docs/structured-output-beta#3aae5325)。
+> * 支持该参数的模型请参见 [文档](https://ark.volcengine.com/docs/structured-output-beta#supported-models)。
 > * 该能力尚在 beta 阶段，请谨慎在生产环境使用。
 
 **json_schema** `object` | Schema 配置
@@ -1160,7 +1160,7 @@ JSON Schema 的名称，用于标识本次响应格式
 
 > **说明**
 >
-> 不同模型是否支持以及默认取值不同，详情请查询 [文档](https://ark.volcengine.com/docs/deep-thinking#14b5c6db)。
+> 不同模型是否支持以及默认取值不同，详情请查询 [文档](https://ark.volcengine.com/docs/deep-thinking#models-and-apis)。
 
 **type** `string` | 类型
 
@@ -1566,7 +1566,7 @@ URL 引用详情。
 
 > **说明**
 >
-> 注意：当前只有 [视觉理解模型](https://ark.volcengine.com/docs/image-understanding#f8d6cc48)支持返回该字段，且只有在方舟控制台 [接入点配置页面](https://ark.volcengine.com/region:cn-beijing/endpoint/create?customModelId=) 或者 CreateEndpoint 接口中，将内容护栏方案（ModerationStrategy）设置为基础方案（Basic）时，才会返回风险分类标签。
+> 注意：当前只有 [视觉理解模型](https://ark.volcengine.com/docs/image-understanding#supported-models)支持返回该字段，且只有在方舟控制台 [接入点配置页面](https://ark.volcengine.com/region:cn-beijing/endpoint/create?customModelId=) 或者 CreateEndpoint 接口中，将内容护栏方案（ModerationStrategy）设置为基础方案（Basic）时，才会返回风险分类标签。
 
 **created** `integer` | 创建时间
 
@@ -1634,7 +1634,7 @@ URL 引用详情。
 
 `usage.completion_tokens_details.reasoning_tokens`
 
-输出思维链内容花费的 token 数。 支持输出思维链的模型请参见 [文档](https://ark.volcengine.com/docs/deep-thinking#14b5c6db)
+输出思维链内容花费的 token 数。 支持输出思维链的模型请参见 [文档](https://ark.volcengine.com/docs/deep-thinking#models-and-apis)
 
 **prompt_tokens** `integer` | 输入 Token 数
 
@@ -1872,7 +1872,7 @@ message 列表中每个 content 元素中的 token 对数概率信息
 
 > **说明**
 >
-> 注意：当前只有 [视觉理解模型](https://ark.volcengine.com/docs/image-understanding#f8d6cc48)支持返回该字段，且只有在方舟控制台 [接入点配置页面](https://ark.volcengine.com/region:cn-beijing/endpoint/create?customModelId=) 或者 CreateEndpoint 接口中，将内容护栏方案（ModerationStrategy）设置为基础方案（Basic）时，才会返回风险分类标签。
+> 注意：当前只有 [视觉理解模型](https://ark.volcengine.com/docs/image-understanding#supported-models)支持返回该字段，且只有在方舟控制台 [接入点配置页面](https://ark.volcengine.com/region:cn-beijing/endpoint/create?customModelId=) 或者 CreateEndpoint 接口中，将内容护栏方案（ModerationStrategy）设置为基础方案（Basic）时，才会返回风险分类标签。
 
 **created** `integer` | 创建时间
 
@@ -1945,7 +1945,7 @@ message 列表中每个 content 元素中的 token 对数概率信息
 
 `usage.completion_tokens_details.reasoning_tokens`
 
-输出思维链内容花费的 token 数。 支持输出思维链的模型请参见 [文档](https://ark.volcengine.com/docs/deep-thinking#14b5c6db)
+输出思维链内容花费的 token 数。 支持输出思维链的模型请参见 [文档](https://ark.volcengine.com/docs/deep-thinking#models-and-apis)
 
 **prompt_tokens** `integer` | 输入 Token 数
 

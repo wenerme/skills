@@ -57,7 +57,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/product-update-announcem
 
 |功能模块 |功能说明 |
 |---|---|
-|API |[Draft](https://ark.volcengine.com/docs/video-generation-tutorial#5acd28c8) 视频任务 ID 有效期调整为 14 天；超期后无法使用该 Draft 视频生成正式视频。 |
+|API |[Draft](https://ark.volcengine.com/docs/video-generation-tutorial#draft-mode) 视频任务 ID 有效期调整为 14 天；超期后无法使用该 Draft 视频生成正式视频。 |
 |Agent Plan / Coding Plan |[模型上线公告](https://ark.volcengine.com/docs/agent-plan-personal-model-release) 新增支持 Kimi K3.1 Pro、DeepSeek-V4.1-Flash-Economy 和 Doubao Seedream 5.0 Flash。 |
 |Managed Agents |新增 [Seedance Managed Agent](https://ark.volcengine.com/docs/visual-creation-agent)，支持根据创意描述生成图片和视频，并通过 Session 监听任务状态、下载生成产物。 | \
 | |支持 Webhook 主动通知，可按需订阅会话生命周期、Agent 和资源变更等关键事件。 | \
@@ -104,7 +104,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/product-update-announcem
 |其他 |[版权真人库](https://ark.volcengine.com/region:cn-beijing/experience/gen_video?_vtm_=a106466.b106468.0_0.0_0.0.457_7694114874235258419&model=doubao-seedance-2-0-260128) 上线，支持使用艺人人脸创作短剧等视频，并可获取艺人授权函。 | \
 | |[Gallery 功能](https://ark.volcengine.com/region:cn-beijing/gallery) 发布，支持查看 Seedance 优质影视作品及部分开源制作信息。 |
 
-<span id="b8d4f21a"></span>
+<span id="202608"></span>
 ## 202608
 
 |功能模块 |功能说明 |
@@ -126,7 +126,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/product-update-announcem
 |体验中心 |支持 [Managed Agents](https://console.volcengine.com/ark/region:cn-beijing/experience/ma/agent-20260803131957-vhpgd) 体验 | \
 | |[语音体验中心](https://console.volcengine.com/ark/region:cn-beijing/experience/voice?projectName=default) 升级至新版控制台，支持开通前免费额度体验等能力 |
 
-<span id="c5b7e241"></span>
+<span id="202607"></span>
 ## 202607
 
 |功能模块 |功能说明 |
@@ -151,7 +151,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/product-update-announcem
 | |支持 [Doubao-Seed-Evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-evolving) 模型 1M 超长上下文，提升长程任务处理能力与 Token 使用效率 |
 |版权商业化 |新增周星驰《功夫女足》[版权资源](https://ark.volcengine.com/region:cn-beijing/experience/gen_video?model=doubao-seedance-2-0-260128) |
 
-<span id="4d86f2ab"></span>
+<span id="202606-3"></span>
 ## 202606
 
 |功能模块 |功能说明 |
@@ -164,7 +164,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/product-update-announcem
 | |全新 [Canvas 能力升级](https://ark.volcengine.com/region:cn-beijing/experience) | \
 | |新增 [Doubao-音频生成-1.0](https://ark.volcengine.com/region:cn-beijing/experience/voice?model=doubao-seed-audio-1-0) |
 
-<span id="d7c8e9f1"></span>
+<span id="202605-2"></span>
 ## 202605
 
 |功能模块 |功能说明 |
@@ -182,9 +182,9 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/product-update-announcem
 |体验中心 |支持 [vaka 知识助手](https://docs.volcengine.com/docs/85296/2484446?lang=zh) | \
 | |[Doubao-Seed3D-2.0](https://ark.volcengine.com/docs/3d-generation) 模型新增 obj/usd/usdz 格式 | \
 | |新增 [音频理解](https://ark.volcengine.com/docs/audio-understanding) 功能，支持 Doubao-Seed-2.0-lite、Doubao-Seed-2.0-mini 模型 | \
-| |[Doubao-Seedream-5.0-lite](https://ark.volcengine.com/docs/image-generation-tutorial#9278b81b) 支持 4K 分辨率 |
+| |[Doubao-Seedream-5.0-lite](https://ark.volcengine.com/docs/image-generation-tutorial#model-capabilities) 支持 4K 分辨率 |
 
-<span id="0b6b94a5"></span>
+<span id="202604"></span>
 ## 202604
 
 |功能模块 |功能说明 |文档/链接 |
@@ -207,12 +207,12 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/product-update-announcem
 |体验中心 |Doubao-Seedance-2.0 模型支持 1080p |[体验中心](https://ark.volcengine.com/region:cn-beijing/experience) | \
 | |支持 Doubao-Seed3D-2.0 模型 | |
 
-<span id="064c2aae"></span>
+<span id="202603"></span>
 ## 202603
 
 |功能模块 |功能说明 |文档/链接 |
 |---|---|---|
-|API  |Responses API Prefill 模式支持上下文缓存 |[Prefill 模式](https://ark.volcengine.com/docs/responses-api-text-generation#c0a46722) | \
+|API  |Responses API Prefill 模式支持上下文缓存 |[Prefill 模式](https://ark.volcengine.com/docs/responses-api-text-generation#context-caching) | \
 | | | |
 |Coding Plan |doubao-embedding-vision-251215 模型支持 coding plan |[记忆增强-Embedding 模型](https://ark.volcengine.com/docs/coding-plan-personal-embedding-memory) | \
 | | | |
@@ -222,7 +222,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/product-update-announcem
 | |plugin 支持 python 3.11/3.12 | | \
 | |增加预估 step 展示，并对异常 step 状态进行提醒 | |
 
-<span id="6c9038bc"></span>
+<span id="202602"></span>
 ## 202602
 
 |功能模块 |功能说明 |文档/链接 |
@@ -230,14 +230,14 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/product-update-announcem
 |API |Doubao-Seed-2.0-pro/Lite/Mini 模型错误码变更：当用户请求平台过快时，Error Code 将从`ServerOverloaded`，变更为 `RequestBurstTooFast`。后续模型也将遵从此规则 |[API](https://ark.volcengine.com/docs/api-key) | \
 | |Doubao-Seed-2.0-pro/Lite/Mini 模型图像/视频理解升级 | | \
 | |视觉模型增加安全审核错误码 | |
-|模型推理 |视频生成模型支持通过 VMP 配置监控告警 |[模型推理](https://ark.volcengine.com/docs/manage-inference-endpoints#eacd8456) | \
+|模型推理 |视频生成模型支持通过 VMP 配置监控告警 |[模型推理](https://ark.volcengine.com/docs/manage-inference-endpoints#configure-metric-alerts) | \
 | | | |
 |体验中心 |支持 Doubao-Seedance-2.0、Doubao-Seedream-5.0 体验 |[体验中心](https://ark.volcengine.com/region:cn-beijing/experience) | \
 | |Doubao-Seed-2.0-pro/Lite/Mini 模型支持长视频理解和视觉定位 | |
 |应用实验室 |长视频理解应用升级到 Doubao-Seed-2.0 |[应用实验室](https://ark.volcengine.com/region:cn-beijing/application) | \
 | | | |
 
-<span id="9f3ea334"></span>
+<span id="202601"></span>
 ## 202601
 
 |功能模块 |功能说明 |文档/链接 |

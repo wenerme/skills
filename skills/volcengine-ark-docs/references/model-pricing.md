@@ -89,7 +89,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
   ```
 * 分段计费：部分模型适用，不同输入长度（和输出长度），token 单价不同：
   * 举例：请求输入 200K tokens，输出 14K tokens，满足 **输入长度 (128, 256]** 条件，模型输入输出 token 按照：输入 2.4 元/M token，输出 24 元/M token 单价计费。
-* 常见问题： [如何查看历史调用的输入输出长度的区间分布？](https://ark.volcengine.com/docs/modelark-faq#fba666f2)
+* 常见问题： [如何查看历史调用的输入输出长度的区间分布？](https://ark.volcengine.com/docs/modelark-faq#historical-call-length-distribution)
 
 <span id="low-latency-inference"></span>
 ### 在线推理（低延迟）
@@ -160,7 +160,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
 * 同时适用高峰 / 空闲时段计价的模型，空闲时段按该模型在线推理（常规）的空闲时段单价计费，不区分是否使用在线推理（低优）；高峰时段使用在线推理（低优）时，按低优单价计费。
 * 在线推理（低优）仅支持隐式缓存，无额外缓存存储费用。
 
-<span id="a6471f38"></span>
+<span id="batch-inference-large-language-model"></span>
 ### 批量推理
 
 <span id="batch-inference-pricing"></span>
@@ -209,7 +209,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
 * 部分模型已支持透明前缀缓存能力，无需任何配置，享受命中缓存后的更低单价。
 * Doubao-Seed-2.0-pro 系列支持分段计费，即根据每次请求的输入及输出长度，采用不同 token 单价。
   * 举例：当某次请求的输入长度为 200K，输出长度为 14K 时，满足 **输入长度 (128, 256]** 条件，模型产生的所有 token 按照：输入4.8 元/M token，输出 24.0 元/M token 单价计费。
-* 查看往期调用的输入输出长度分布，请查看常见问题 [如何查看历史调用的输入输出长度的区间分布？](https://ark.volcengine.com/docs/modelark-faq#fba666f2)
+* 查看往期调用的输入输出长度分布，请查看常见问题 [如何查看历史调用的输入输出长度的区间分布？](https://ark.volcengine.com/docs/modelark-faq#historical-call-length-distribution)
 
 <span id="video-generation-models"></span>
 ## 视频生成模型
@@ -231,7 +231,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
 >
 > 每条视频的价格可使用 **价格计算器估算**（ [Seedance-2.6 系列](https://bytedance.larkoffice.com/share/base/form/shrcntRVrgBH95WNFYUSxxHhPnd)、[Seedance-2.5 系列](https://bytedance.larkoffice.com/share/base/form/shrcnhVCMxKxcwW1QML5r9u8nvh)、[Seedance-2.0 系列](https://bytedance.larkoffice.com/share/base/form/shrcnP1Bl0mqCP9OHCbjpe1oBkf) ），也可参考下方 [价格示例](#video-generation-price-examples) 了解典型场景的视频价格。
 
-<span id="2864f00a"></span>
+<span id="per-token-pricing"></span>
 ### 按 token 单价
 
 **选项：Doubao-Seedance-2.x**
@@ -285,7 +285,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
 >   * [Doubao-Seedance-2.5 系列最低 token 用量表格（估算值）](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblheIYDXXwYM43b&view=vew2CR2JYM#CategoryScheduledTask)
 >   * [Doubao-Seedance-2.0 系列最低 token 用量表格（估算值）](https://bytedance.larkoffice.com/wiki/FXaYwxzJ5i5Zdik32ipcWzt7nxd?table=tblheIYDXXwYM43b&view=vew2CR2JYM#CategoryScheduledTask)
 
-<span id="sd26_price"></span>
+<span id="dreamina-seedance-2-6-price-examples"></span>
 #### Doubao-Seedance-2.6 系列
 
 **选项：输入不含视频**
@@ -310,7 +310,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
 |Doubao-Seedance-2.6 |不支持 |8.16～31.75 |20.12～78.25 |33.24～129.28 |
 |Doubao-Seedance-2.6-flash |1.64～6.39 |3.30～12.85 |6.56～25.52 |不支持 |
 
-<span id="sd25_price"></span>
+<span id="dreamina-seedance-2-5-price-examples"></span>
 #### Doubao-Seedance-2.5 系列
 
 **选项：输入不含视频**
@@ -341,7 +341,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
 |Doubao-Seedance-2.5 |3.63～14.12 |8.16～31.75 |20.12～78.25 |33.24～129.28 |
 |Doubao-Seedance-2.5-flash |2.42～9.42 |5.44～21.17 |不支持 |不支持 |
 
-<span id="83af2aad"></span>
+<span id="dreamina-seedance-2-0-price-examples"></span>
 #### Doubao-Seedance-2.0 系列
 
 **选项：输入不含视频**
@@ -438,7 +438,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
 
   例如，在分辨率为 1280 × 720、帧率为 24 fps 时，1 秒实时交互产生约 21,600 个 token。
 
-<span id="audio_price"></span>
+<span id="audio-price"></span>
 ## 音频生成模型
 
 <span id="audio-generation-pricing"></span>
@@ -518,7 +518,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
 <span id="model-fine-tuning"></span>
 ## 模型精调
 
-<span id="7e451788"></span>
+<span id="fine-tuning-token-postpaid"></span>
 ### 精调-按 token 后付费
 
 <span id="fine-tuning-token-pricing"></span>
@@ -539,7 +539,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
 ```
 * 若 token 数小于 1000，将会上取整为 1000 tokens 计算。
 
-<span id="b2811e92"></span>
+<span id="fine-tuning-compute-based-billing"></span>
 ### 精调-按算力付费
 
 <span id="fine-tuning-compute-pricing"></span>
@@ -560,7 +560,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
          = 训练计费时长 * 模型单元数 * 模型单元单价
 ```
 
-<span id="c6d128f7"></span>
+<span id="online-inference"></span>
 ### 推理-在线推理
 
 <span id="fine-tuning-online-inference-pricing"></span>
@@ -586,7 +586,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
 
 按 token 后付费价格，仅部分 Doubao 模型在精调后支持按 token 付费，以 [接入点创建页](https://ark.volcengine.com/region:cn-beijing/endpoint/create) 可选的付费方式为准。
 
-<span id="0c211d41"></span>
+<span id="batch-inference-model-fine-tuning"></span>
 ### 推理-批量推理
 
 <span id="fine-tuning-batch-inference-pricing"></span>
@@ -712,10 +712,10 @@ Seedance Managed Agent 不新增独立计费项。图片和视频生成归入模
 Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调用费用
 ```
 
-<span id="3adb5876"></span>
+<span id="tools-plugins"></span>
 ## 工具及插件
 
-<span id="f2e7c4f6"></span>
+<span id="web-content-plugin"></span>
 ### 联网内容插件
 
 <span id="online-content-plugin-pricing"></span>
@@ -735,7 +735,7 @@ Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调�
 * 用量：每次请求产生的调用次数，可返回结构体的 **source_type** 字段计算得到。
 * 更多说明请参见 [联网内容插件功能说明](https://ark.volcengine.com/docs/online-content-plugin-guide)。
 
-<span id="abf4f1e8"></span>
+<span id="doubao-assistant"></span>
 ### 豆包助手
 
 <span id="doubao-assistant-pricing"></span>
@@ -755,7 +755,7 @@ Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调�
 * 用量：每次请求产生的调用次数，可返回结构体的 **source_type** 字段计算得到。
 * 更多说明请参见 [豆包助手计费](https://ark.volcengine.com/docs/doubao-assistant-pricing)。
 
-<span id="bce8c602"></span>
+<span id="knowledge-base"></span>
 ### 知识库
 
 <span id="knowledge-base-pricing"></span>
@@ -794,7 +794,7 @@ Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调�
 - 视频生成模型价格信息请参考 [视频生成模型](#video-generation-models)。
 - 版权视频生成教程请参考 [使用版权内容生成视频](https://ark.volcengine.com/docs/generate-copyright-video)。
 
-<span id="f47e6c9b"></span>
+<span id="coding-plan"></span>
 ## Coding Plan 个人版
 
 <span id="coding-plan-pricing"></span>
@@ -814,7 +814,7 @@ Managed Agents 费用 = 模型调用费用 + Agent 运行时费用 + 工具调�
 
 套餐信息及特惠活动参见 [套餐概览](https://ark.volcengine.com/docs/coding-plan-personal-plan-overview)。
 
-<span id="a4e1c7d2"></span>
+<span id="agent-plan-individual"></span>
 ## Agent Plan 个人版
 
 <span id="agent-plan-pricing"></span>

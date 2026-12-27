@@ -21,17 +21,17 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/responses-api-structured
 >
 > 该能力尚在 beta 阶段，受资源与平台负载影响，服务可用性可能随访问情况产生波动，请谨慎在生产环境使用。
 
-<span id="0047487f"></span>
+<span id="supported-models"></span>
 ## 支持模型
 
 250615及之后版本的大语言模型，如无特殊说明，默认支持 Responses API，方舟平台大语言模型列表，请参见：[结构化输出能力（beta）](https://ark.volcengine.com/docs/model-list#structured-output)。
 
-<span id="7503fb44"></span>
+<span id="api-documentation"></span>
 ## API 文档
 
 [Responses API](https://ark.volcengine.com/docs/create-model-responses-api)
 
-<span id="607e37db"></span>
+<span id="jsonobject-mode"></span>
 ## json_object 模式
 
 这段代码展示了如何利用 Responses API 实现 JSON Object 结构化输出。
@@ -216,7 +216,7 @@ print(response)
 }
 ```
 
-<span id="f4619f55"></span>
+<span id="jsonschema-mode"></span>
 ## json_schema 模式
 
 这段代码展示了如何利用 Responses API 实现遵循 schema 字段定义的 JSON 结构化输出。
@@ -349,7 +349,7 @@ print(response.output_parsed)
 }
 ```
 
-<span id="f5afc902"></span>
+<span id="jsonobject-jsonschema-comparison"></span>
 ## 模式对比：`json_object` 与 `json_schema`
 
 `json_schema` 是 `json_object` 的演进版本，两种模式都支持 JSON 结构化输出，具体的异同如下。
@@ -376,7 +376,7 @@ print(response.output_parsed)
 | |} | | \
 | |``` | |
 
-<span id="b9885e72"></span>
+<span id="limitations"></span>
 ## 使用限制
 
 * Responses API  QPS 限流如下。如果需要提升限流值，请提交 [工单](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00001166)。

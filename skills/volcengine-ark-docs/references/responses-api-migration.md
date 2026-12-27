@@ -13,7 +13,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/responses-api-migration 
 
 Responses API 原生支持高效的上下文管理，提供更简洁的输入输出格式和更便捷的工具调用方式，适用于构建智能助手和自动化工具。本文介绍如何从 Chat API 迁移至 Responses API，包括调整请求参数、解析响应，以及使用上下文缓存和工具调用。
 
-<span id="24944445"></span>
+<span id="core-advantages-of-the-responses-api"></span>
 ## Responses API 核心优势
 
 与 Chat API 相比，Responses API 在能力上具备多方面优势。
@@ -47,16 +47,16 @@ Responses API 原生支持高效的上下文管理，提供更简洁的输入输
 > * 不支持智能模型路由。
 > * 不支持在线推理服务的模型版本切换。
 
-<span id="28dfc4e3"></span>
+<span id="supported-models"></span>
 ## 支持模型
 
 请参见 [文本生成能力](https://ark.volcengine.com/docs/model-list#text-and-code)。
 
-<span id="fd5fe98e"></span>
+<span id="basic-differences"></span>
 ## 基础差异
 
 Chat API (`/chat/completions`) 与 Responses API (`/responses`) 输入和输出格式略有不同。
-* 输入：Chat API 需要传入一个消息（messages）数组，而 Responses API 则接受字符串或数组格式的输入。同时，在 Responses API 中，支持使用 **instructions** 字段在特定轮次中补充系统提示词，使用方式请参见 [补充系统提示词](https://ark.volcengine.com/docs/responses-api-text-generation#6855e23d)。
+* 输入：Chat API 需要传入一个消息（messages）数组，而 Responses API 则接受字符串或数组格式的输入。同时，在 Responses API 中，支持使用 **instructions** 字段在特定轮次中补充系统提示词，使用方式请参见 [补充系统提示词](https://ark.volcengine.com/docs/responses-api-text-generation#supplement-system-prompts)。
 * 输出：Chat API 返回 message，而 Responses API 返回一个包含自身 ID 的 response 对象。
 
 通过以下示例快速体验两个 API 使用上的差异。
@@ -137,15 +137,15 @@ Chat API (`/chat/completions`) 与 Responses API (`/responses`) 输入和输出�
 | |} | \
 | |``` |
 
-<span id="10e45e52"></span>
+<span id="advanced-capability-adaptation"></span>
 ## 进阶能力适配
 
-<span id="44b336d8"></span>
+<span id="update-multi-turn-conversations"></span>
 ### 更新多轮对话
 
 在多轮对话场景中，使用 Responses API 能够更高效的管理上下文，避免了手动维护上下文的繁琐过程。
-* Chat API 是无状态的，每次请求时需要将历史信息放在 **messages** 中，并通过 **role** 字段设置，以便进行主题相关的延续性对话。具体使用参见 [多轮对话](https://ark.volcengine.com/docs/text-generation#f6222fec)。
-* Responses API 默认开启存储功能，方便进行上下文管理，通过 **previous_response_id** 引入对应请求的输入和回复，实现智能交互体验。具体使用参见 [上下文管理](https://ark.volcengine.com/docs/responses-api-text-generation#6d3df616)。
+* Chat API 是无状态的，每次请求时需要将历史信息放在 **messages** 中，并通过 **role** 字段设置，以便进行主题相关的延续性对话。具体使用参见 [多轮对话](https://ark.volcengine.com/docs/text-generation#base64-input)。
+* Responses API 默认开启存储功能，方便进行上下文管理，通过 **previous_response_id** 引入对应请求的输入和回复，实现智能交互体验。具体使用参见 [上下文管理](https://ark.volcengine.com/docs/responses-api-text-generation#context-management)。
 
 |Chat API |Responses API |
 |---|---|
@@ -176,7 +176,7 @@ Chat API (`/chat/completions`) 与 Responses API (`/responses`) 输入和输出�
 | |print(second_response) | \
 | |``` |
 
-<span id="7c3903e2"></span>
+<span id="update-structured-output-definitions"></span>
 ### 更新结构化输出定义
 
 定义结构化输出的方式：
@@ -206,11 +206,11 @@ Chat API (`/chat/completions`) 与 Responses API (`/responses`) 输入和输出�
 |print(completion.choices[0].message.content) |print(response) | \
 |``` |``` |
 
-<span id="a9c4810b"></span>
+<span id="update-max-output-length"></span>
 ### 更新最大输出长度参数
 
-* Chat API：通过参数 **max_completion_tokens** 控制模型最大输出长度，具体教程参见 [设置最大输出长度](https://ark.volcengine.com/docs/deep-thinking#cfc7c5a8)。
-* Responses API：通过参数 **max_output_tokens** 控制模型最大输出长度，具体教程参见 [设置最大输出长度](https://ark.volcengine.com/docs/responses-api-deep-thinking#1460ba95)。
+* Chat API：通过参数 **max_completion_tokens** 控制模型最大输出长度，具体教程参见 [设置最大输出长度](https://ark.volcengine.com/docs/deep-thinking#set-maximum-output-length)。
+* Responses API：通过参数 **max_output_tokens** 控制模型最大输出长度，具体教程参见 [设置最大输出长度](https://ark.volcengine.com/docs/responses-api-deep-thinking#set-maximum-output-length)。
 
 |Chat API |Responses API |
 |---|---|
@@ -236,17 +236,17 @@ Chat API (`/chat/completions`) 与 Responses API (`/responses`) 输入和输出�
 |print(completion.choices[0].message.content) |print(response) | \
 |``` |``` |
 
-<span id="f61fe601"></span>
+<span id="use-context-caching"></span>
 ### 使用上下文缓存能力
 
 Chat API 和 Responses API 均支持隐式缓存，无需额外配置。迁移后，如需查看缓存命中的 Token 数，请将读取的响应字段从 `usage.prompt_tokens_details.cached_tokens` 改为 `usage.input_tokens_details.cached_tokens`。
 
 如需在多轮对话中续接缓存，或在多个请求中复用固定前缀，可使用 Responses API 的显式缓存。配置方法和调用示例请参见 [上下文缓存](https://ark.volcengine.com/docs/context-cache)。
 
-<span id="aa301c33"></span>
+<span id="use-tool-calls"></span>
 ### 使用工具调用
 
-<span id="b76ccb7e"></span>
+<span id="update-function-definitions"></span>
 #### 更新函数定义
 
 Responses API 和 Chat API 在定义 function 函数方面有细微区别，具体使用教程参见 [Function Calling（函数调用）](https://ark.volcengine.com/docs/function-calling)。
@@ -279,7 +279,7 @@ Responses API 和 Chat API 在定义 function 函数方面有细微区别，具�
 |] | | \
 |``` | |
 
-<span id="dc188312"></span>
+<span id="use-the-built-in-tools"></span>
 #### 使用内置工具
 
 Chat API 的联网搜索当前仅支持豆包搜索 Custom 版，不支持联网内容插件、图像处理、私域知识库搜索、云部署 MCP 或代码补丁工具。
@@ -545,7 +545,7 @@ response = client.responses.create(
 print(response)
 ```
 
-<span id="8c903ca1"></span>
+<span id="progressive-migration"></span>
 ## 渐进式迁移
 
 当前新模型会在 Chat API 和 Responses API 上同步适配，无需担心后续的维护问题。建议根据需求逐步采用 Responses API，可以先在工具调用及缓存等部分业务场景中使用，待使用稳定后再全面替换 Chat API，以实现平滑过渡。

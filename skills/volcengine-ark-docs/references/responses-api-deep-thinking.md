@@ -17,15 +17,15 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/responses-api-deep-think
 >
 > 方舟平台的新用户？获取 API Key 及 开通模型等准备工作，请参见 [快速入门](https://ark.volcengine.com/docs/quick-start)。
 
-<span id="b6d5721d"></span>
+<span id="supported-models"></span>
 ## 支持模型
 
 250615 及之后版本的大语言模型，如无特殊说明，默认支持 Responses API，具体请参见 [文本生成能力](https://ark.volcengine.com/docs/model-list#text-and-code) 中能力标签含"深度思考"的模型。
-<span id="7f1098c3"></span>
+<span id="api-documentation"></span>
 ## API 文档
 
 [Responses API](https://ark.volcengine.com/docs/create-model-responses-api)
-<span id="ec8a2a6b"></span>
+<span id="streaming-output"></span>
 ## 流式输出
 
 深度思考模型在回复前需进行思考，在非流式输出场景中容易因超时导致任务失败，推荐使用流式输出。
@@ -333,7 +333,7 @@ outPutTextDone.
 Response Completed. Usage = {"input_tokens":42,"input_tokens_details":{"cached_tokens":0},"output_tokens":1467,"output_tokens_details":{"reasoning_tokens":574},"total_tokens":1509}
 ```
 
-<span id="19c1bd32"></span>
+<span id="control-deep-reasoning"></span>
 ## 控制深度思考
 
 通过 **thinking** 字段控制是否关闭深度思考能力。
@@ -489,10 +489,10 @@ response = client.responses.create(
 print(response)
 ```
 
-<span id="d30d6976"></span>
+<span id="output-thinking-summary"></span>
 ## 输出思考内容摘要
 
-<span id="7e7354e3"></span>
+<span id="supported-models-output-thinking-summary"></span>
 ### 支持模型
 
 * doubao-seed-evolving
@@ -503,7 +503,7 @@ print(response)
 * doubao-seed-2-1-pro-260628
 * doubao-seed-2-1-turbo-260628
 * doubao-seed-2-0-lite-260428
-<span id="06003963"></span>
+<span id="instructions"></span>
 ### 使用说明
 
 默认会开启 thinking summary 能力，不会输出模型原始的思考内容，会返回模型思考内容摘要字段 **summary**、思考内容加密原文字段 **encrypted_content**。
@@ -517,15 +517,15 @@ print(response)
 * **reasoning.effort**：仅作用于模型的原始思考内容，不适用于思考摘要。
 * **usage.output_tokens_details.reasoning_tokens**：为原始思考内容的 tokens，计费仍然按原始思考内容 token 计算。
 
-<span id="cde1bf53"></span>
+<span id="pass-thinking-content-back"></span>
 ### 回传思考内容
 
-在多轮工具调用场景，需要回传思考内容，支持的回传方式如下。回传思考内容示例参见 [回传思考内容加密原文](https://ark.volcengine.com/docs/deep-thinking#8cfd447b)。
+在多轮工具调用场景，需要回传思考内容，支持的回传方式如下。回传思考内容示例参见 [回传思考内容加密原文](https://ark.volcengine.com/docs/deep-thinking#pass-encrypted-thinking-content-back)。
 
 * **previous_response_id**（推荐）： 自动获取原始思考内容并回传给模型参与推理。
 * 手动回传 **encrypted_content**：按接收到的完整格式**回传思考内容加密原文**，被篡改后则无法还原思考内容。
 
-<span id="dc4c1547"></span>
+<span id="adjust-chain-of-thought-length"></span>
 ## 调节思考长度
 
 通过 **reasoning.effort** 调节思维链长度，平衡不同场景对效果、时延、成本的需求。取值如下：
@@ -765,7 +765,7 @@ response = client.responses.create(
 print(response)
 ```
 
-<span id="1460ba95"></span>
+<span id="set-maximum-output-length"></span>
 ## 设置最大输出长度
 
 模型输出长度 = 思维链长度（如果有） + 回答长度
@@ -894,7 +894,7 @@ response = client.responses.create(
 print(response)
 ```
 
-<span id="6e31a6ef"></span>
+<span id="how-it-works"></span>
 ## 工作原理
 
 * 多轮对话场景
@@ -907,14 +907,14 @@ print(response)
 
 * 工具调用场景
 
-  工具调用场景中开启深度思考后，为给出更详尽准确的回答，将不会直接丢弃思维链内容，历史轮次的思维链内容按需（模型自主判断）参与推理。在整个请求过程中，用户回传完整上下文即可，由服务端自行判断，是否保留思维链内容。未输入给模型的思维链内容，不会计算 token 用量。代码示例参见 [回传思考内容](https://ark.volcengine.com/docs/deep-thinking#3e8661f7)。
+  工具调用场景中开启深度思考后，为给出更详尽准确的回答，将不会直接丢弃思维链内容，历史轮次的思维链内容按需（模型自主判断）参与推理。在整个请求过程中，用户回传完整上下文即可，由服务端自行判断，是否保留思维链内容。未输入给模型的思维链内容，不会计算 token 用量。代码示例参见 [回传思考内容](https://ark.volcengine.com/docs/deep-thinking#pass-thinking-content-back)。
 
   |流程图 |说明 |
   | --- | --- |
   |![deep-thinking-02.flowchart](https://asset.ark-doc-resources.cn/flowcharts/advanced-usage/deep-thinking-02.svg) |回答问题 1 时（请求 1.1 - 1.2），模型进行多次思考 + 工具调用后给出答案，方舟会输入完整上下文包括思维链内容给模型处理。 | \
   | |开始回答问题 2 时（请求 2.1），方舟会自行判断并删除之前上下文中的思维链，输入给模型。 |
 
-<span id="d3e6f353"></span>
+<span id="qps-rate-limits"></span>
 ## QPS 限流
 
 Responses API  QPS 限流如下。如果需要提升限流值，请提交 [工单](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00001166)。

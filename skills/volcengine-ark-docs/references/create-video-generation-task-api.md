@@ -57,7 +57,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-
 > **说明**
 >
 > * 对于 `resolution`、`ratio`、`duration`、`watermark` 参数，除了在 request body 中直接传入，也支持在文本提示词后追加 `--[parameters]` 的弱校验方式传参。
-> * 不同模型支持的参数与取值不同，详见 [输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)。
+> * 不同模型支持的参数与取值不同，详见 [输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#set-video-output-specifications)。
 >   * **常规方式（推荐）**：在 request body 中直接传入参数。此方式为**强校验**，若参数填写错误，模型会返回错误提示。
 >   * **弱校验方式**：在文本提示词后追加 `--[parameters]`。若参数填写错误，该参数将被忽略或触发报错。
 
@@ -132,7 +132,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-
 >
 > Seedance-2.6 系列、Seedance-2.5 系列和 Seedance-2.0 系列均不支持直接上传含有真人人脸的参考图片或视频。
 >
-> 为了便利创作者对肖像的使用，平台推出了以下解决方案，详情参见 [教程](https://ark.volcengine.com/docs/seedance-2-0#5c67c9a1)。
+> 为了便利创作者对肖像的使用，平台推出了以下解决方案，详情参见 [教程](https://ark.volcengine.com/docs/seedance-2-0#create-portrait-videos)。
 >
 > * 支持使用部分模型的含人脸原始产物作为输入素材
 > * 支持使用预置虚拟人像作为输入素材
@@ -349,7 +349,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-
 
 样片信息 `object`
 
-样片信息。基于样片任务 ID，生成正式视频。[阅读文档](https://ark.volcengine.com/docs/video-generation-tutorial#5acd28c8) 获取 draft 功能的使用教程和注意事项。
+样片信息。基于样片任务 ID，生成正式视频。[阅读文档](https://ark.volcengine.com/docs/video-generation-tutorial#draft-mode) 获取 draft 功能的使用教程和注意事项。
 
 **模型支持**：
 
@@ -449,7 +449,7 @@ Seedance-2.6 系列和 Seedance-2.5 系列 的**全模态参考生视频任务**
 
 不同宽高比对应的宽高像素值
 
-图生视频，选择的宽高比与您上传的图片宽高比不一致时，方舟会对您的图片进行裁剪，裁剪时会居中裁剪，详细规则见 [图片裁剪规则](https://ark.volcengine.com/docs/video-generation-tutorial#f76aafc8)。
+图生视频，选择的宽高比与您上传的图片宽高比不一致时，方舟会对您的图片进行裁剪，裁剪时会居中裁剪，详细规则见 [图片裁剪规则](https://ark.volcengine.com/docs/video-generation-tutorial#image-cropping-rules)。
 
 | 分辨率 | 宽高比 | 宽高像素值 Seedance-2.6 系列、Seedance-2.5 系列 | 宽高像素值 Seedance-2.0 系列 |
 | --- | --- | --- | --- |
@@ -566,11 +566,11 @@ Seedance-2.6 系列和 Seedance-2.5 系列 的**全模态参考生视频任务**
 >
 > * 尾帧图像的格式为 `jpeg`，宽高像素值与生成的视频保持一致。
 > * 尾帧图像是否包含水印由 `watermark` 参数的取值决定：`true` 时包含水印，`false` 时不包含水印。
-> * 使用该参数可实现生成多个连续视频：以上一个生成视频的尾帧作为下一个视频任务的首帧，快速生成多个连续视频，调用示例详见 [教程](https://ark.volcengine.com/docs/video-generation-tutorial#141cf7fa)。
+> * 使用该参数可实现生成多个连续视频：以上一个生成视频的尾帧作为下一个视频任务的首帧，快速生成多个连续视频，调用示例详见 [教程](https://ark.volcengine.com/docs/video-generation-tutorial#generate-multiple-consecutive-videos)。
 
 **draft** `boolean` `默认值 false` | 样片模式
 
-控制是否开启样片模式。[阅读文档](https://ark.volcengine.com/docs/video-generation-tutorial#5acd28c8) 获取使用教程和注意事项。
+控制是否开启样片模式。[阅读文档](https://ark.volcengine.com/docs/video-generation-tutorial#draft-mode) 获取使用教程和注意事项。
 
 * `true`：开启样片模式，生成一段预览视频，用于确认场景结构、镜头调度、主体动作与 Prompt 意图是否符合预期。
 * `false`：关闭样片模式，正常生成一段视频。

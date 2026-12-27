@@ -12,7 +12,7 @@
 
 为确保调用成功，请务必保证模型、endpoint URL 和 API Key 均属于<strong>同一地域</strong>。跨地域调用将会失败。
 
-- [<strong>选择模型</strong>](https://help.aliyun.com/zh/model-studio/video-generate-edit-model)：确认模型所属的地域。
+- [<strong>选择模型</strong>](https://help.aliyun.com/zh/model-studio/qwen-image-edit-guide#435d878036n1t)：确认模型所属的地域。
 - <strong>选择 URL</strong>：选择对应的地域 Endpoint URL，支持HTTP URL或 DashScope SDK URL。
 - <strong>配置 API Key</strong>：获取该地域的[API Key](get-api-key.md)，再[配置API Key到环境变量](https://help.aliyun.com/zh/model-studio/configure-api-key-through-environment-variables)。
 - <strong>安装 SDK</strong>：如需通过SDK进行调用，请[安装DashScope SDK](https://help.aliyun.com/zh/model-studio/install-sdk)。

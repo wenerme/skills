@@ -494,7 +494,7 @@ Seedream-5.5 / 5.0-pro / 5.0-flash 在开启图层拆分模式时（`layer_decom
 * `auto`：自动判断模式，模型会根据用户提供的提示词自主判断是否返回组图以及组图包含的图片数量。
 * `disabled`：关闭组图功能，模型只会生成一张图。
 
-组图输出示例详见 [Seedream 图像创作教程 - 组图输出](https://ark.volcengine.com/docs/image-generation-tutorial#ec79cfda)。
+组图输出示例详见 [Seedream 图像创作教程 - 组图输出](https://ark.volcengine.com/docs/image-generation-tutorial#text-to-batch-image)。
 
 **模型支持**：
 
@@ -528,7 +528,7 @@ Seedream-5.5 / 5.0-pro / 5.0-flash 在开启图层拆分模式时（`layer_decom
 * `false`：非流式输出模式，等待所有图片全部生成结束后再一次性返回所有信息。
 * `true`：流式输出模式，即时返回每张图片输出的结果。在生成单图和组图的场景下，流式输出模式均生效。
 
-流式输出示例详见 [Seedream 图像创作教程 - 流式输出](https://ark.volcengine.com/docs/image-generation-tutorial#e5bef0d7)。
+流式输出示例详见 [Seedream 图像创作教程 - 流式输出](https://ark.volcengine.com/docs/image-generation-tutorial#streaming-output)。
 
 **模型支持**：
 

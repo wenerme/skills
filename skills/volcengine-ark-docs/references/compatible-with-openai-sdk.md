@@ -17,14 +17,14 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/compatible-with-openai-s
 >
 > 社区第三方 SDK 不由火山引擎团队维护，本文仅供参考。
 
-<span id="509924d1"></span>
+<span id="prerequisites"></span>
 ## 前提条件
 
 > **说明**
 >
 > 方舟平台的新用户？获取 API Key 及 开通模型等准备工作，请参见 [快速入门](https://ark.volcengine.com/docs/quick-start)。
 
-<span id="fe0e81ca"></span>
+<span id="openai-sdk"></span>
 ## OpenAI SDK
 
 * Python 版本：3.7及以上。
@@ -34,7 +34,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/compatible-with-openai-s
   pip install --upgrade "openai>=1.0"
   ```
 
-<span id="0569f4fe"></span>
+<span id="quickstart-example"></span>
 ### 快速开始示例
 
 ```Python
@@ -58,7 +58,7 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-<span id="922db236"></span>
+<span id="extra-field-settings"></span>
 ### 设置额外字段
 
 传入 OpenAI SDK 中不支持的字段，可以通过 **extra_body** 字典传入，如开关模型是否深度思考的 **thinking** 字段。
@@ -90,7 +90,7 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-<span id="1cd60a34"></span>
+<span id="custom-header-settings"></span>
 ### 设置自定义 header
 
 可以用于传递额外信息，如配置 ID 来串联日志，使能数据加密能力。
@@ -118,7 +118,7 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-<span id="ab87fab7"></span>
+<span id="text-vectorization-embedding"></span>
 ### 向量化 Embedding
 
 > **注意**
@@ -126,7 +126,7 @@ print(completion.choices[0].message.content)
 > * 文本向量化模型已经逐步下线，建议您使用多模态向量化模型。
 > * [向量化能力](https://ark.volcengine.com/docs/model-list#embedding) 模型不支持 OpenAI API ，请使用 方舟 SDK，详细请参见 [向量化](https://ark.volcengine.com/docs/vectorization)。
 
-<span id="697a06ce"></span>
+<span id="langchain-openai-sdk"></span>
 ## LangChain OpenAI SDK
 
 安装 LangChain OpenAI SDK：
@@ -135,7 +135,7 @@ print(completion.choices[0].message.content)
 pip install langchain-openai
 ```
 
-<span id="2bcdd714"></span>
+<span id="sample-code"></span>
 ### 示例代码
 
 ```Python

@@ -54,7 +54,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-release-announceme
 |深度求索 |deepseek-v4-1-flash-261017 |深度思考模型 |新发布 |DeepSeek-V4.1-Flash 新版本，通过基于自反馈的强化学习训练，进一步提升复杂编程及完整项目开发能力，在游戏开发、3D 建模等“许愿式编程”场景表现更优；同时缩短任务运行时间与输出长度，实现效果、速度和成本的综合提升。模型信息参见 [DeepSeek-V4.1-Flash](https://ark.volcengine.com/docs/deepseek-v4-1-flash)。 |
 |深度求索 |deepseek-v4-1-flash-economy-261017 |深度思考模型 |新发布 |DeepSeek-V4.1-Flash经济版与标准版采用完全相同的模型权重，能力与效果完全一致。经济版价格更低，回答生成速度略慢，适合注重成本、对生成速度要求不高的场景。模型信息参见 [DeepSeek-V4.1-Flash](https://ark.volcengine.com/docs/deepseek-v4-1-flash)。 |
 
-<span id="e71f21ae"></span>
+<span id="202609"></span>
 ## 202609
 
 |**提供方** |**模型 ID** |**模型类型** |**版本说明** |**其它说明** |
@@ -66,7 +66,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-release-announceme
 |字节跳动 |doubao-seed-evolving |深度思考模型 |更新 |Seed-Evolving 版本更新：Agent 长程任务执行与异步子任务验收更可靠，多模态理解与处理效率提升，深度调研和工具执行的可信度增强，Office 办公跨应用协同及 Coding 工程实践能力进一步提升。版本升级自动生效，通过统一 Model ID `doubao-seed-evolving` 调用即可获取最新版本的模型服务。模型详情请参考 [Seed-Evolving](https://ark.volcengine.com/docs/latest-model)。 |
 |字节跳动 |doubao-seedream-5-0-flash-260915 |图片生成模型 |新发布 |面向高精度图片生成场景，能力与 Seedream-5.0-pro 完全一致，支持交互编辑、图层拆分、原生多语种生成等特色能力；Seedream-5.0-flash 生图速度更快、价格更低，适合对时延和成本敏感的业务场景。调用指南请参考 [Doubao-Seedream-5.0 系列教程](https://ark.volcengine.com/docs/seedream-5-0-pro)。 |
 
-<span id="f3a2c9b1"></span>
+<span id="202608"></span>
 ## 202608
 
 |**提供方** |**模型 ID** |**模型类型** |**版本说明** |**其它说明** |
@@ -76,7 +76,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-release-announceme
 |深度求索 |deepseek-v4-flash-ga-260731 |深度思考模型 |新发布 |旗舰混合推理模型，支持自适应深度思考与通用对话双模式，较前代模型推理精度与响应速度显著提升。经多维度后训练优化，代码生成、数学推理及智能体工具调用任务表现进一步提升。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
 |字节跳动 |doubao-seed-evolving |深度思考模型 |更新 |Seed-Evolving 版本更新：通用综合能力全面提升，复杂代码任务、长程 Agent 执行表现优化，搜索与工具调用可靠性增强；显著改善搜索幻觉、工具调用幻觉、状态幻觉等问题，更好支撑真实开发、深度调研与自动化工作流等复杂场景。版本升级自动生效，通过统一 Model ID `doubao-seed-evolving` 调用即可获取最新版本的模型服务。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
 
-<span id="c7f1a0d3"></span>
+<span id="202607"></span>
 ## 202607
 
 |**提供方** |**模型 ID** |**模型类型** |**版本说明** |**其它说明** |
@@ -84,7 +84,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-release-announceme
 |字节跳动 |doubao-seed-evolving |深度思考模型 |更新 |Seed-Evolving 版本更新：支持 1M 超长上下文，长程任务稳定性增强；tokens 消耗更少，工具调用更简洁，整体效率提升。版本升级自动生效，通过统一 Model ID `doubao-seed-evolving` 调用即可获取最新版本的模型服务。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
 |智谱 |glm-5-2-260617 |深度思考模型 |新发布 |面向长程自主编码场景的旗舰开源模型，全面强化了大型代码库工程、长程任务规划与工具协同能力，在多个榜单上斩获开源第一，整体表现对齐海外闭源 SOTA 模型，开发场景的成功率进一步提升。它支持真正可用的 1M 上下文，可一次性承载项目级工程，且在执行复杂智能体任务时，指令遵循与工具调用更加稳定，一次任务即可贯通需求到多端可部署产物的完整开发链路。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
 
-<span id="a12b6c4d"></span>
+<span id="202606"></span>
 ## 202606
 
 |**提供方** |**模型 ID** |**模型类型** |**版本说明** |**其它说明** |
@@ -96,7 +96,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-release-announceme
 |字节跳动 |doubao-seedance-2-5-260628 |视频生成模型 |新发布 |新一代视频创作模型，在长叙事能力、全模态参考能力和编辑能力上全面提升。单次生成时长提升至 30 秒并支持多轮延长，单次参考多模态素材上限提升至 50 个，提供基于时间戳的精准编辑控制。调用指南请参考 [Doubao-Seedance-2.6 与 2.5 系列教程](https://ark.volcengine.com/docs/seedance-2-5-and-2-6)。 |
 |字节跳动 |doubao-seedream-5-0-pro-260628 |图片生成模型 |新发布 |面向高精度图片生成场景，提供更精准的位置与元素控制能力。支持文生图、单张/多张参考图生图，以及通过交互编辑实现精准坐标定位和任意标记编辑，并新增支持 14 种语言的原生文字生成能力。调用指南请参考 [Doubao-Seedream-5.0 系列教程](https://ark.volcengine.com/docs/seedream-5-0-pro)。 |
 
-<span id="b6d74f2a"></span>
+<span id="202605"></span>
 ## 202605
 
 |**提供方** |**模型 ID** |**模型类型** |**版本说明** |**其它说明** |
@@ -104,7 +104,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-release-announceme
 |深度求索 |deepseek-v4-pro-260425 |深度思考模型 |新发布 |面向复杂 Agent 场景与企业级 Agentic Coding 工作流，原生支持 1M 超长上下文，具备突出的 Agentic Coding、数学推理、科学推理和代码推理能力，并完成多款主流开源 Agent 的适配优化，可支持从代码理解到复杂工程交付的全链路任务。同时，模型具备领先的世界知识与长文理解能力，适用于高阶科研、复杂办公和深度研究分析等高知识密度场景。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
 |深度求索 |deepseek-v4-flash-260425 |深度思考模型 |新发布 |面向高并发、低成本 Agent 场景，原生支持 1M 超长上下文，以更低成本提供接近旗舰模型的核心能力。在简单 Agent 任务上，模型与 DeepSeek-V4-Pro 表现接近，可覆盖大多数日常智能体与生产力场景；同时具备更快的响应速度和稳定的长文处理能力，适用于对成本和吞吐要求较高的企业级部署场景。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
 
-<span id="bbe71ee0"></span>
+<span id="202604"></span>
 ## 202604
 
 |**提供方** |**模型 ID** |**模型类型** |**版本说明** |**其它说明** |
@@ -118,7 +118,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-release-announceme
 |影眸 |hyper3d-gen2-260112 |3D 生成 |新发布 |具备高精度的 3D 资产生成能力，自带完整 PBR 材质与 4K 纹理，几何锐利、材质真实，支持复杂模型自动拆件为可编辑零部件。调用指南请参见 [影眸 API](https://ark.volcengine.com/docs/shadoweye-create-3d-generation-task-api) |
 |数美万物 |hitem3d-2-0-251223 |3D 生成 |新发布 |支持最高 1536³ 超高分辨率建模，精确还原浮雕纹理、微小结构和复杂曲面；完整 PBR 材质一步直出，颜色、法线、金属度、粗糙度随模型同步生成。调用指南请参见 [数美 API](https://ark.volcengine.com/docs/shumei-create-3d-generation-task-api) |
 
-<span id="b18f1c7e"></span>
+<span id="202602"></span>
 ## 202602
 
 |**提供方** |**模型 ID** |**模型类型** |**版本说明** |**其它说明** |
@@ -128,7 +128,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-release-announceme
 |字节跳动 |doubao-seed-2-0-mini-260215 |深度思考模型 |新发布 |面向低时延、高并发与成本敏感场景，强调快速响应与灵活推理部署。调用指南请参考 [文本生成](https://ark.volcengine.com/docs/text-generation)。 |
 |字节跳动 |doubao-seed-2-0-code-preview-260215 |编程模型 |新发布 |面向企业级编程需求优化，在 Doubao-Seed-2.0 优秀的 Agent、视觉理解能力基础上，特别增强了代码能力，不仅前端能力表现出众，也对企业常见的多语言编码需求做了特别优化，适合接入各种 AI 编程工具使用。调用指南请参考 [文本生成](https://ark.volcengine.com/docs/text-generation)。 |
 
-<span id="e5ba35d4"></span>
+<span id="202601"></span>
 ## 202601
 
 |**提供方** |**模型 ID** |**模型类型** |**版本说明** |**其它说明** |
