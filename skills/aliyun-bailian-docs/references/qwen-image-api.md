@@ -4,7 +4,7 @@
 
 
 
-<table><tbody><tr><td><p><strong>快速入口：</strong><Link href="/zh/model-studio/text-to-image">使用指南</Link> | 在线体验（<Link href="https://bailian.console.aliyun.com/cn-beijing/model/experience/vision/imageGenerate?modelId=qwen-image-2.0-pro">北京</Link> | <Link href="https://bailian.console.aliyun.com/ap-southeast-1/model/experience/vision/imageGenerate?modelId=qwen-image-2.0-pro">新加坡</Link>） | <Link href="https://qwen.ai/blog?id=9467b4bff9c638e847f08443802c6b96ab116a87&from=research.research-list">技术博客</Link></p></td></tr></tbody></table>
+<table><tbody><tr><td><p><strong>快速入口：</strong><Link href="/zh/model-studio/qwen-image-edit-guide#image-create">使用指南</Link> | 在线体验（<Link href="https://bailian.console.aliyun.com/cn-beijing/model/experience/vision/imageGenerate?modelId=qwen-image-2.0-pro">北京</Link> | <Link href="https://bailian.console.aliyun.com/ap-southeast-1/model/experience/vision/imageGenerate?modelId=qwen-image-2.0-pro">新加坡</Link>） | <Link href="https://qwen.ai/blog?id=9467b4bff9c638e847f08443802c6b96ab116a87&from=research.research-list">技术博客</Link></p></td></tr></tbody></table>
 
 ## 效果展示 <span id="5849834e92mb7" />
 
@@ -325,7 +325,7 @@ qwen-image-2.0、qwen-image-2.0-2026-03-03、qwen-image-2.0-pro 和 qwen-image-2
 
                 生成图像的 URL，图像格式为PNG。<strong>链接有效期为24小时</strong>，请及时下载并保存图像。
 
-                <span id="5fb153423ct8z" /> 此接口仅返回图像 URL，不支持 Base64 输出。[配置图像下载域名白名单](/zh/model-studio/text-to-image#image-download-domains)
+                <span id="5fb153423ct8z" /> 此接口仅返回图像 URL，不支持 Base64 输出。[配置图像下载域名白名单](/zh/model-studio/image-model#image-download-domains)
               </Accordion>
             </Accordion>
           </Accordion>

@@ -205,9 +205,9 @@ Seedance-2.6 系列和 Seedance-2.5 系列 存在以下两种参数校验与报�
 |模型 / 能力 |[Seedance-2.6](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-6&projectName=default) |[Seedance-2.6-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-6-flash&projectName=default) |[Seedance-2.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5&projectName=default) |[Seedance-2.5-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5-flash&projectName=default) |
 |---|---|---|---|---|
 |**模型 ID** |doubao-seedance-2-6-261215 |doubao-seedance-2-6-flash-261215 |doubao-seedance-2-5-260628 |doubao-seedance-2-5-flash-261115 |
-|**[文生视频](https://ark.volcengine.com/docs/video-generation-tutorial#4e74bcee)** |◉ |◉ |◉ |◉ |
-|**[首帧生视频](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)** |◉ |◉ |◉ |◉ |
-|**[首尾帧生视频](https://ark.volcengine.com/docs/video-generation-tutorial#0d55ca07)** |◉ |◉ |◉ |◉ |
+|**[文生视频](https://ark.volcengine.com/docs/video-generation-tutorial#text-to-video)** |◉ |◉ |◉ |◉ |
+|**[首帧生视频](https://ark.volcengine.com/docs/video-generation-tutorial#image-to-video-first-frame-audio)** |◉ |◉ |◉ |◉ |
+|**[首尾帧生视频](https://ark.volcengine.com/docs/video-generation-tutorial#image-to-video-first-last-frame-audio)** |◉ |◉ |◉ |◉ |
 |**[全模态参考](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_50_reference)** |◉ |◉ |◉ |◉ | \
 |**↳ 图片参考** | | | | |
 |**[全模态参考](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_50_reference)** |◉ |◉ |◉ |◉ | \
@@ -218,14 +218,14 @@ Seedance-2.6 系列和 Seedance-2.5 系列 存在以下两种参数校验与报�
 |**↳ 组合参考** | | | | |
 |**[编辑视频](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_edit)** |◉ |◉ |◉ |◉ |
 |**[延长视频](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_extend)** |◉ |◉ |◉ |◉ |
-|**[生成有声视频](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)** |◉ |◉ |◉ |◉ |
+|**[生成有声视频](https://ark.volcengine.com/docs/video-generation-tutorial#image-to-video-first-frame-audio)** |◉ |◉ |◉ |◉ |
 |**[原生多语言视频](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_multi_language)** |◉ |◉ |◉ |◉ |
 |**参考素材数量上限** |50 |20 |50 |20 | \
 | |30 张图 |10 张图 |30 张图 |10 张图 | \
 | |10 个视频 |5 个视频 |10 个视频 |5 个视频 | \
 | |10 个音频 |5 个音频 |10 个音频 |5 个音频 |
 |**[样片模式](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_draft_mode)** |◯ |◯ |◉ |◯ |
-|**[返回尾帧](https://ark.volcengine.com/docs/video-generation-tutorial#141cf7fa)** |◉ |◉ |◉ |◉ |
+|**[返回尾帧](https://ark.volcengine.com/docs/video-generation-tutorial#generate-multiple-consecutive-videos)** |◉ |◉ |◉ |◉ |
 |**[输出视频规格](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_video_output_specs)** |720p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） | \
 |**↳ [分辨率](https://ark.volcengine.com/docs/seedance-2-5-and-2-6#2.5_resolution)** |1080p（10bit 位深） |720p（8bit 位深） |720p（8bit 位深） |720p（8bit 位深） | \
 | |4K（10bit 位深） |1080p（10bit 位深） |1080p（10bit 位深） | | \
@@ -2700,7 +2700,7 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 
 Seedance-2.6 系列和 Seedance-2.5 系列各模型支持的其他能力及代码示例请参考对应链接：
 
-- [**文生视频**](https://ark.volcengine.com/docs/video-generation-tutorial#4e74bcee)：输入文本提示词生成一段视频。
+- [**文生视频**](https://ark.volcengine.com/docs/video-generation-tutorial#text-to-video)：输入文本提示词生成一段视频。
 - **[4K 视频生成](#2.5_resolution)**（Seedance-2.6、Seedance-2.5 支持）：将 `resolution` 设置为 `4k`，生成 10bit 位深的 4K 视频。
 - [**样片模式**](#2.5_draft_mode)（仅 Seedance-2.5 支持）：先生成 480p Draft 视频验证效果，再基于 Draft 视频生成高质量成片。
 

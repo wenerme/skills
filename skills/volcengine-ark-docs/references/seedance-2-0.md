@@ -22,7 +22,7 @@ Doubao-Seedance-2.0 系列（下文简称 Seedance-2.0 系列）模型支持图�
 >
 > 详细规则见 [Seedance 模型开通、使用与退订说明](https://ark.volcengine.com/docs/seedance-model-activation-usage-and-refund)。
 
-<span id="e000144b"></span>
+<span id="getting-started"></span>
 ## 新手入门
 
 本入门教程专为 **API 新手用户** 设计，帮助您一键搭建  Python  开发环境、完成虚拟环境创建和方舟 SDK 安装，并提供直接可运行的 Seedance-2.0 系列调用代码，您只需修改对应的输入素材，即可开始您的视频生成创作。
@@ -82,7 +82,7 @@ Doubao-Seedance-2.0 系列（下文简称 Seedance-2.0 系列）模型支持图�
 **注意**：请确保 URL 是公网可公开访问的链接（建议存放在 TOS 对象存储服务中，并配置为公共读）。
 3. 继续学习下文中丰富的使用示例。
 
-<span id="fd30cc1a"></span>
+<span id="model-capabilities"></span>
 ## 模型能力
 
 Seedance-2.0 系列模型目前包括 Doubao-Seedance-2.0（下文简称 Seedance-2.0）、Doubao-Seedance-2.0-fast（下文简称 Seedance-2.0-fast）和 Doubao-Seedance-2.0-mini（下文简称 Seedance-2.0-mini）。三者支持的功能基本一致，主要区别在于生成品质与成本的取舍：
@@ -94,50 +94,50 @@ Seedance-2.0 系列模型目前包括 Doubao-Seedance-2.0（下文简称 Seedanc
 |---|---|---|---|
 |**Model ID** |doubao-seedance-2-0-260128 |doubao-seedance-2-0-fast-260128 |doubao-seedance-2-0-mini-260615 | \
 | | | | |
-|**[文生视频](https://ark.volcengine.com/docs/video-generation-tutorial#4e74bcee)** |◉ |◉ |◉ |
-|**[图生视频-首帧](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)** |◉ |◉ |◉ |
-|**[图生视频-首尾帧](https://ark.volcengine.com/docs/video-generation-tutorial#0d55ca07)** |◉ |◉ |◉ |
-|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)** |◉ |◉ |◉ | \
+|**[文生视频](https://ark.volcengine.com/docs/video-generation-tutorial#text-to-video)** |◉ |◉ |◉ |
+|**[图生视频-首帧](https://ark.volcengine.com/docs/video-generation-tutorial#image-to-video-first-frame-audio)** |◉ |◉ |◉ |
+|**[图生视频-首尾帧](https://ark.volcengine.com/docs/video-generation-tutorial#image-to-video-first-last-frame-audio)** |◉ |◉ |◉ |
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#omni-reference)** |◉ |◉ |◉ | \
 |**↳ 图片参考** | | | |
-|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)** |◉ |◉ |◉ | \
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#omni-reference)** |◉ |◉ |◉ | \
 |**↳ 视频参考** | | | |
-|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)** |◐ |◐ |◐ | \
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#omni-reference)** |◐ |◐ |◐ | \
 |**↳ 音频参考** | | | |
-|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)** |◉ |◉ |◉ | \
+|**[全模态参考](https://ark.volcengine.com/docs/seedance-2-0#omni-reference)** |◉ |◉ |◉ | \
 |**↳ 组合参考** | | | |
 |**参考素材数量上限** |15 |15 |15 | \
 | |9 张图 |9 张图 |9 张图 | \
 | |3 个视频 |3 个视频 |3 个视频 | \
 | |3 个音频 |3 个音频 |3 个音频 |
-|**[编辑视频](https://ark.volcengine.com/docs/seedance-2-0#75a28782)** |◉ |◉ |◉ |
-|**[延长视频](https://ark.volcengine.com/docs/seedance-2-0#46d77653)** |◉ |◉ |◉ |
-|**[生成有声视频](https://ark.volcengine.com/docs/video-generation-tutorial#979b2d28)** |◉ |◉ |◉ |
-|**[样片模式](https://ark.volcengine.com/docs/video-generation-tutorial#5acd28c8)** |◯ |◯ |◯ |
-|**[返回视频产物对应的尾帧图](https://ark.volcengine.com/docs/video-generation-tutorial#141cf7fa)** |◉ |◉ |◉ |
-|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |480p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） | \
+|**[编辑视频](https://ark.volcengine.com/docs/seedance-2-0#edit-video)** |◉ |◉ |◉ |
+|**[延长视频](https://ark.volcengine.com/docs/seedance-2-0#extend-video)** |◉ |◉ |◉ |
+|**[生成有声视频](https://ark.volcengine.com/docs/video-generation-tutorial#image-to-video-first-frame-audio)** |◉ |◉ |◉ |
+|**[样片模式](https://ark.volcengine.com/docs/video-generation-tutorial#draft-mode)** |◯ |◯ |◯ |
+|**[返回视频产物对应的尾帧图](https://ark.volcengine.com/docs/video-generation-tutorial#generate-multiple-consecutive-videos)** |◉ |◉ |◉ |
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#set-video-output-specifications)** |480p（8bit 位深） |480p（8bit 位深） |480p（8bit 位深） | \
 |**↳ 输出分辨率** |720p（8bit 位深） |720p（8bit 位深） |720p（8bit 位深） | \
 | |1080p（8bit 位深） | | | \
 | |4K（10bit 位深） | | |
-|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |21:9 |21:9 |21:9 | \
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#set-video-output-specifications)** |21:9 |21:9 |21:9 | \
 |**↳ 输出宽高比** |16:9 |16:9 |16:9 | \
 | |4:3 |4:3 |4:3 | \
 | |1:1 |1:1 |1:1 | \
 | |3:4 |3:4 |3:4 | \
 | |9:16 |9:16 |9:16 |
-|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |24 fps |24 fps |24 fps | \
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#set-video-output-specifications)** |24 fps |24 fps |24 fps | \
 |**↳ 输出帧率** | | | |
-|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |4~15 秒 |4~15 秒 |4~15 秒 | \
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#set-video-output-specifications)** |4~15 秒 |4~15 秒 |4~15 秒 | \
 |**↳ 输出时长** | | | |
-|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#9fe4cce0)** |mp4 |mp4 |mp4 | \
+|**[输出视频规格](https://ark.volcengine.com/docs/video-generation-tutorial#set-video-output-specifications)** |mp4 |mp4 |mp4 | \
 |**↳ 输出视频格式** | | | |
 |**离线推理** |◯ |◯ |◯ |
 
 ◯ 不支持 / 不涉及　◐ 部分支持　◉ 支持
 
-<span id="dcb767c3"></span>
+<span id="basic-usage"></span>
 ## 基础使用
 
-<span id="50e1b4ea"></span>
+<span id="omni-reference"></span>
 ### 全模态参考
 
 输入文本、参考图、视频（可带音轨）和音频等内容，来生成一段新视频。可继承参考图片的角色形象、视觉风格、画面构图；参考视频的主体内容、运镜方式、动作表现、整体风格；以及参考音频的音色、音乐旋律、对话内容等核心信息。
@@ -539,9 +539,9 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 >
 >     * 音频：0~3 个
 > * **进阶用法**：全模态生视频可通过提示词指定参考图片作为首帧/尾帧，间接实现“首尾帧+全模态参考”效果。若需严格保障首尾帧和指定图片一致，**优先使用图生视频-首尾帧**（配置 role 为 first_frame/last_frame）。
-> * 各个模态信息输入要求参见 [全模态输入](https://ark.volcengine.com/docs/seedance-2-0#50e1b4ea)。
+> * 各个模态信息输入要求参见 [全模态输入](https://ark.volcengine.com/docs/seedance-2-0#omni-reference)。
 
-<span id="75a28782"></span>
+<span id="edit-video"></span>
 ### 编辑视频
 
 您可以提供待编辑的视频、参考图片或音频，并结合使用提示词，完成多种视频编辑任务，例如：替换视频主体、视频中对象增删改、局部画面重绘/修复等。
@@ -868,7 +868,7 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 }
 ```
 
-<span id="46d77653"></span>
+<span id="extend-video"></span>
 ### 延长视频
 
 在原有视频基础上，向前或者向后延长视频，或多个视频片段（最多 3 个视频片段）串联成一个连贯视频。
@@ -1553,12 +1553,12 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 }
 ```
 
-<span id="17c64b2e"></span>
+<span id="more-capabilities"></span>
 ### 更多能力
 
  Seedance-2.0 系列模型也支持文生视频、首帧图生视频、首尾帧图生视频、自定义视频输出规格（包括：分辨率、宽高比、视频时长、视频中是否包含水印）等通用基础能力，详情请参见 [视频生成教程](https://ark.volcengine.com/docs/video-generation-tutorial)。
 
-<span id="5c67c9a1"></span>
+<span id="create-portrait-videos"></span>
 ## 便利创作
 
 Seedance-2.0 系列模型不支持直接上传含有真人人脸的参考图/视频。为便利创作者使用肖像，平台推出了以下解决方案，详细教程请参见 [Doubao-Seedance 便利创作含肖像视频](https://ark.volcengine.com/docs/seedance-portrait-asset-guide)：
@@ -1569,7 +1569,7 @@ Seedance-2.0 系列模型不支持直接上传含有真人人脸的参考图/视
 | [使用预置虚拟人像](https://ark.volcengine.com/docs/seedance-portrait-asset-guide#preset-avatar) |平台预置虚拟人像库，为创作者提供免费、合规、丰富多样的肖像素材。适用于需真人风格人脸但无需指定具体人物，追求零合规风险、快速创作的场景。 |
 |[使用已授权真人素材](https://ark.volcengine.com/docs/seedance-portrait-asset-guide#authorized-real-person) |支持使用已获得授权的真人肖像素材进行视频生成。 |
 
-<span id="2d8359f8"></span>
+<span id="prompt-tips"></span>
 ## 提示词技巧
 ### 提示词 Skill
 
@@ -1594,12 +1594,12 @@ Seedance-2.0 系列模型不支持直接上传含有真人人脸的参考图/视
 - 提示词中必须使用"**素材类型+序号**”格式引用素材，序号为请求体中该素材在同类素材中的排序。例如 「图片 n」指代`content`数组中第 n 个`type="image_url"`的参考图片（按数组顺序从1开始计数）。**注意不支持使用 Asset ID 指代素材**。
 - 不同任务的提示词公式及详细规则请参见 [Doubao-Seedance-2.0 系列提示词指南](https://ark.volcengine.com/docs/seedance-2-0-prompt-guide)。
 
-<span id="66cb028f"></span>
+<span id="limitations"></span>
 ## 使用限制
 
-参见 [使用限制](https://ark.volcengine.com/docs/seedance-2-0#66cb028f)。
+参见 [使用限制](https://ark.volcengine.com/docs/seedance-2-0#limitations)。
 
-<span id="d21b3c92"></span>
+<span id="faqs"></span>
 ## 常见问题
 
 <span id="4k_player"></span>
@@ -1664,7 +1664,7 @@ Seedance-2.0 系列模型不支持直接上传含有真人人脸的参考图/视
 
 > **有条件支持说明**：需具备较高的硬件解码能力。已知 Apple M2 及以上机型可正常播放，M1 及以下机型建议以实际测试为准。
 
-<span id="1df655fb"></span>
+<span id="video-frames-contain-abrupt-jumps"></span>
 ### 视频画面存在跳变
 
 **典型现象**

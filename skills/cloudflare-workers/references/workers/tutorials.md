@@ -25,8 +25,8 @@ View tutorials to help you get started with Workers.
 | [Migrate from Vercel to Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/migration-guides/vercel-to-workers/) | 2 months ago | Beginner |
 | [Build a coding agent runner](https://developers.cloudflare.com/sandbox/get-started/build-a-coding-agent-runner/) | 3 months ago | Intermediate |
 | [Build an AI code interpreter](https://developers.cloudflare.com/sandbox/get-started/build-an-ai-code-interpreter/) | 3 months ago | Intermediate |
-| [Tutorial - React SPA with an API](https://developers.cloudflare.com/workers/vite-plugin/tutorial/) | 6 months ago | Beginner |
-| [Build a Comments API](https://developers.cloudflare.com/d1/tutorials/build-a-comments-api/) | 9 months ago | Intermediate |
+| [Tutorial - React SPA with an API](https://developers.cloudflare.com/workers/vite-plugin/tutorial/) | 7 months ago | Beginner |
+| [Build a Comments API](https://developers.cloudflare.com/d1/tutorials/build-a-comments-api/) | 10 months ago | Intermediate |
 | [Build an Interactive ChatGPT App](https://developers.cloudflare.com/agents/examples/chatgpt-app/) | last year | Advanced |
 | [Deploy an Express.js application on Cloudflare Workers](https://developers.cloudflare.com/workers/tutorials/deploy-an-express-app/) | last year | Beginner |
 | [Connect to a MongoDB database with Cloudflare Workers](https://developers.cloudflare.com/workers/tutorials/connect-to-mongodb-atlas/) | 2 years ago | Beginner |
@@ -55,7 +55,7 @@ View tutorials to help you get started with Workers.
 | [Deploy a Browser Run Worker with Durable Objects](https://developers.cloudflare.com/browser-run/how-to/browser-run-with-do/) | 3 years ago | Beginner |
 | [GitHub SMS notifications using Twilio](https://developers.cloudflare.com/workers/tutorials/github-sms-notifications-using-twilio/) | 3 years ago | Beginner |
 | [Deploy a real-time chat application](https://developers.cloudflare.com/workers/tutorials/deploy-a-realtime-chat-app/) | 3 years ago | Intermediate |
-| [Build a QR code generator](https://developers.cloudflare.com/workers/tutorials/build-a-qr-code-generator/) | 3 years ago | Beginner |
+| [Build a QR code generator](https://developers.cloudflare.com/workers/tutorials/build-a-qr-code-generator/) | 4 years ago | Beginner |
 | [Securely access and upload assets with Cloudflare R2](https://developers.cloudflare.com/workers/tutorials/upload-assets-with-r2/) | 4 years ago | Beginner |
 | [OpenAI GPT function calling with JavaScript and Cloudflare Workers](https://developers.cloudflare.com/workers/tutorials/openai-function-calls-workers/) | 4 years ago | Beginner |
 | [Handle form submissions with Airtable](https://developers.cloudflare.com/workers/tutorials/handle-form-submissions-with-airtable/) | 4 years ago | Beginner |

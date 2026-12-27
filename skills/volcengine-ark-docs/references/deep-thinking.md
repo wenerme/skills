@@ -17,7 +17,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/deep-thinking —— 最
 >
 > 方舟平台的新用户？获取 API Key 及 开通模型等准备工作，请参见 [快速入门](https://ark.volcengine.com/docs/quick-start)。
 
-<span id="18cf565a"></span>
+<span id="quick-start"></span>
 ## 快速开始
 
 以下示例展示如何通过 Chat API 调用深度思考模型，并获取思维链和最终回答。
@@ -31,7 +31,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/deep-thinking —— 最
 | |``` |通过以上路径，你的课题将从“表面对比”升级为“本质穿透”，充分体现专业性与研究深度。祝你研究顺利！ | \
 | | |``` |
 
-<span id="5538fa9e"></span>
+<span id="deep-thinking"></span>
 
 **选项：Curl**
 
@@ -213,7 +213,7 @@ if hasattr(completion.choices[0].message, 'reasoning_content'):
 print(completion.choices[0].message.content)
 ```
 
-<span id="14b5c6db"></span>
+<span id="models-and-apis"></span>
 ## 模型及 API
 
 支持的模型：[文本生成能力](https://ark.volcengine.com/docs/model-list#text-and-code) 中能力标签含"深度思考"的模型。
@@ -224,10 +224,10 @@ print(completion.choices[0].message.content)
 
 * [Messages API](https://ark.volcengine.com/docs/messages-api)：兼容 Anthropic Messages 接口协议，可用于 Claude Code 等工具接入。
 
-<span id="7cf8f2eb"></span>
+<span id="basic-usage"></span>
 ## 基础使用
 
-<span id="774e488d"></span>
+<span id="multi-turn-conversation"></span>
 ### 多轮对话
 
 组合使用系统消息、模型消息以及用户消息，可以实现多轮对话。当需要持续在一个主题内对话，可以将历史轮次的对话记录输入给模型。
@@ -250,7 +250,7 @@ print(completion.choices[0].message.content)
 
 > 更多说明及完整示例请参见 [上下文管理](https://ark.volcengine.com/docs/context-management)。
 
-<span id="4ad2b076"></span>
+<span id="streaming-output"></span>
 ### 流式输出
 
 随着大模型输出，动态输出内容，无需等待模型推理完毕，即可看到中间输出过程内容。
@@ -274,7 +274,7 @@ print(completion.choices[0].message.content)
 
 > 完整示例及更多说明请参见 [流式输出](https://ark.volcengine.com/docs/streaming-output)。
 
-<span id="fa3f44fa"></span>
+<span id="enable-disable-deep-reasoning"></span>
 ### 开启/关闭深度思考
 
 提供 **thinking** 字段控制是否关闭深度思考能力，实现“复杂任务深度推理，简单任务高效响应”的精细控制，获得成本、效率收益。
@@ -537,10 +537,10 @@ print(completion.choices[0].message.content)
 
 * 更多说明
 
-  * Responses API 使用说明请参见 [控制深度思考](https://ark.volcengine.com/docs/responses-api-deep-thinking#19c1bd32)。
+  * Responses API 使用说明请参见 [控制深度思考](https://ark.volcengine.com/docs/responses-api-deep-thinking#control-deep-reasoning)。
   * 深度思考会影响续写模式，详细信息请参见 [续写模式](https://ark.volcengine.com/docs/continuation-mode)。
 
-<span id="cfc7c5a8"></span>
+<span id="set-maximum-output-length"></span>
 ### 设置最大输出长度
 
 模型输出内容由**思维链（Chain of Thought, COT）** 和**最终回答（Answer）** 两部分组成。合理控制模型输出长度，平衡效果、速度、成本与稳定性。
@@ -558,9 +558,9 @@ print(completion.choices[0].message.content)
 | |... |``` | \
 | |``` | |
 
-> 完整示例及更多说明请参见 [控制输出（回答+思维链）长度](https://ark.volcengine.com/docs/context-management#3cb3d444)。
+> 完整示例及更多说明请参见 [控制输出（回答+思维链）长度](https://ark.volcengine.com/docs/context-management#control-output-cot-length)。
 
-<span id="fc5eac89"></span>
+<span id="reasoning-effort-compatibility"></span>
 ### 调节思考长度
 
 提供字段 **reasoning_effort**（Chat API）、**reasoning.effort**（Responses API）、**output_config.effort**（Messages API）调节思维链长度，平衡不同场景对效果、时延、成本的需求。取值如下：
@@ -620,17 +620,17 @@ print(completion.choices[0].message.content)
 | |... |... | \
 | |``` |``` |
 
-完整示例及说明请参见 [控制思维链长度](https://ark.volcengine.com/docs/context-management#480730d0)。
-<span id="3e8661f7"></span>
+完整示例及说明请参见 [控制思维链长度](https://ark.volcengine.com/docs/context-management#control-chain-of-thought-length)。
+<span id="pass-thinking-content-back"></span>
 ### 回传思考内容
 
-Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，会直接丢弃思维链内容。Doubao-Seed-1.8 及部分模型为给出更详尽准确的回答，将不会直接丢弃思维链内容，思维链内容可能参与后续轮次推理，输入 tokens 会增加，具体参见 [工作原理](https://ark.volcengine.com/docs/deep-thinking#e1e56b26)。
+Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，会直接丢弃思维链内容。Doubao-Seed-1.8 及部分模型为给出更详尽准确的回答，将不会直接丢弃思维链内容，思维链内容可能参与后续轮次推理，输入 tokens 会增加，具体参见 [工作原理](https://ark.volcengine.com/docs/deep-thinking#how-it-works)。
 
 > **说明**
 >
 > 推荐在 Responses API 中使用 previous_response_id，平台自动保存历史对话的上下文，并在多轮交互中回传给推理服务。
 
-<span id="8cfd447b"></span>
+<span id="pass-encrypted-thinking-content-back"></span>
 #### 回传思考内容加密原文
 
 部分模型默认会开启 thinking summary 能力，不会输出模型原始的思考内容，会返回模型思考内容摘要（**choices.message.reasoning_content**）、思考内容加密原文（**choices.message.encrypted_content**）。在多轮工具调用场景（如 agent 场景），必须原样回传思考内容加密原文。
@@ -663,7 +663,7 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 
 |API |[Chat API](https://ark.volcengine.com/docs/chat-api) |[Responses API](https://ark.volcengine.com/docs/create-model-responses-api) |
 | --- | --- | --- |
-|支持模型及说明 |[回传思考内容加密原文](https://ark.volcengine.com/docs/deep-thinking#8cfd447b) |[支持模型](https://ark.volcengine.com/docs/responses-api-deep-thinking#7e7354e3) |
+|支持模型及说明 |[回传思考内容加密原文](https://ark.volcengine.com/docs/deep-thinking#pass-encrypted-thinking-content-back) |[支持模型](https://ark.volcengine.com/docs/responses-api-deep-thinking#supported-models) |
 |示例 |**第一轮请求：触发工具调用** |**第一轮请求：触发工具调用** | \
 | | | | \
 | |```Bash |```Bash | \
@@ -816,7 +816,7 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 | |  }' | | \
 | |``` | |
 
-<span id="120ee16f"></span>
+<span id="pass-original-thinking-content-back"></span>
 #### 回传原始思考内容
 
 部分模型开启深度思考后，默认输出模型原始的思考内容。以下是在工具调用场景，回传原始思考内容的示例。
@@ -982,10 +982,10 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 | |  }' | | \
 | |``` | |
 
-<span id="8b944a66"></span>
+<span id="instructions"></span>
 ## 使用说明
 
-<span id="e1e56b26"></span>
+<span id="how-it-works"></span>
 ### 工作原理
 
 * 多轮对话场景
@@ -998,29 +998,29 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 
 * 工具调用场景
 
-  工具调用场景中开启深度思考后，为给出更详尽准确的回答，将不会直接丢弃思维链内容，历史轮次的思维链内容按需（模型自主判断）参与推理。在整个请求过程中，用户回传完整上下文即可，由服务端自行判断，是否保留思维链内容。未输入给模型的思维链内容，不会计算 token 用量。代码示例参见 [回传思考内容](https://ark.volcengine.com/docs/deep-thinking#3e8661f7)。
+  工具调用场景中开启深度思考后，为给出更详尽准确的回答，将不会直接丢弃思维链内容，历史轮次的思维链内容按需（模型自主判断）参与推理。在整个请求过程中，用户回传完整上下文即可，由服务端自行判断，是否保留思维链内容。未输入给模型的思维链内容，不会计算 token 用量。代码示例参见 [回传思考内容](https://ark.volcengine.com/docs/deep-thinking#pass-thinking-content-back)。
 
   |流程图 |说明 |
   | --- | --- |
   |![](https://asset.ark-doc-resources.cn/flowcharts/advanced-usage/deep-thinking-02.svg) |回答问题 1 时（请求 1.1 - 1.2），模型进行多次思考 + 工具调用后给出答案，方舟会输入完整上下文包括思维链内容给模型处理。 | \
   | |开始回答问题 2 时（请求 2.1），方舟会自行判断并删除之前上下文中的思维链，输入给模型。 |
 
-<span id="bcd721c6"></span>
+<span id="reduce-request-timeout-failures"></span>
 ### 减少请求超时失败
 
 深度思考模型使用思维链输出内容，导致回复篇幅更长、速率更慢，所以极易因超时导致任务失败。尤其在非流式输出模式下，任务未完成时断开连接，未输出内容，又产生 token 用量费用。
 可使用流式输出或设置更长超时时间，减少超时失败：
 
-* 使用流式输出（推荐）：通过分块即时返回生成内容，可有效维持连接活性（避免因长时无响应导致的连接中断），是高效且可靠的输出方式（示例代码及说明参见 [流式输出](https://ark.volcengine.com/docs/deep-thinking#4ad2b076)）。若当前应用使用非流式输出，可改造为：通过流式接口获取内容，实时拼接完整结果后再统一输出，从而显著降低请求超时失败风险。
+* 使用流式输出（推荐）：通过分块即时返回生成内容，可有效维持连接活性（避免因长时无响应导致的连接中断），是高效且可靠的输出方式（示例代码及说明参见 [流式输出](https://ark.volcengine.com/docs/deep-thinking#streaming-output)）。若当前应用使用非流式输出，可改造为：通过流式接口获取内容，实时拼接完整结果后再统一输出，从而显著降低请求超时失败风险。
 * 调大超时时间参数：非流式输出场景下，推荐将 `timeout` 参数设置为 30 分钟以上，并根据超时触发概率进一步调整超时时间。另需注意网络链路中的 TCP Keep-Alive 设置（`tcp_keepalive_time` 参数），避免因长时间无数据传输导致连接被系统、防火墙、路由器等中断。
 
 > **方舟 Go SDK 特殊说明**：无论是否使用流式输出，均需将 SDK 超时参数设置为 30 分钟以上。
 
-<span id="08906e0e"></span>
+<span id="batch-inference-throughput"></span>
 ### 使用批量推理获得更高吞吐
 
 当您的业务需要处理大量的数据，且对于模型返回及时性要求不高，您可使用批量推理获取最低 10B token/天的配额以及批量推理的成本降低。批量推理支持任务的方式以及类似 Chat 的接口调用方式，使用批量推理，详细说明请查看 [批量推理](https://ark.volcengine.com/docs/batch-inference)。
-<span id="a33d9cf9"></span>
+<span id="prompt-engineering-techniques"></span>
 ### 提示词优化建议
 
 深度思考模型会自行分析和拆解问题（思维链），与普通模型相比，提示词侧重点有所不同。
@@ -1029,7 +1029,7 @@ Doubao-Seed-1.8 之前的模型在工具调用场景中开启深度思考后，�
 * 减少或者避免对问题的拆解描述，如分步骤思考、使用示例等，这样会限制住模型的推理逻辑。
 * 减少使用系统提示词，所有提示词信息直接通过用户提示词（`role: user`）来提问。
 
-<span id="a1850033"></span>
+<span id="faq"></span>
 ## 常见问题
 
-* [并发 RPM 或者 TPM 额度明明有剩余为什么提示限流报错？](https://ark.volcengine.com/docs/modelark-faq#91505308)
+* [并发 RPM 或者 TPM 额度明明有剩余为什么提示限流报错？](https://ark.volcengine.com/docs/modelark-faq#rate-limit-remaining-quota)

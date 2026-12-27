@@ -22,7 +22,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/quick-start —— 最�
 **[Agent Plan](https://ark.volcengine.com/docs/agent-plan-personal-get-started)**
 一站式智能体开发方案，快速搭建专属 AI Agent
 
-<span id="da0e9d90"></span>
+<span id="configure-api-key"></span>
 ## 1 获取并配置 API Key
 
 1. 获取 API Key：在控制台左下角切换到目标项目，在左侧导航中选择 [**API Key 管理**](https://ark.volcengine.com/region:cn-beijing/apiKey)，创建或获取方舟 API Key。
@@ -54,7 +54,7 @@ setx ARK_API_KEY "your_api_key_here"
 $env:ARK_API_KEY = "your_api_key_here"
 ```
 
-<span id="1008bfdb"></span>
+<span id="activate-models"></span>
 ## 2 开通模型服务
 
 访问 [开通管理页面](https://ark.volcengine.com/region:cn-beijing/openManagement) 开通模型服务。
@@ -141,7 +141,7 @@ low/medium/high/minimal
 输出图 0.13 元/张
 图层输出 按张计费
 
-<span id="b30fecf4"></span>
+<span id="install-the-sdk"></span>
 ## 3 安装 SDK
 
 安装方舟官方 SDK 或第三方 SDK。
@@ -196,12 +196,12 @@ import "github.com/volcengine/ark-runtime-go/arkruntime"
 >
 > 请从 [Maven Central](https://central.sonatype.com/artifact/com.volcengine/ark-runtime) 获取最新稳定版本，并将 `<VERSION>` 替换为该版本号。
 
-<span id="f97e77a7"></span>
+<span id="make-api-request"></span>
 ## 4 发起 API 请求
 
 以下按输入输出类别列举的典型任务，选择任意示例代码体验如何通过 API 调用及体验大模型及方舟平台能力。
 
-<span id="b25b812a"></span>
+<span id="text-generation"></span>
 
 ### 文本生成
 
@@ -337,7 +337,7 @@ for item in response.output:
 * [迁移至 Responses API](https://ark.volcengine.com/docs/responses-api-migration)：新用户推荐，更简洁的上下文管理能力、强大的工具调用能力。
 * [Chat API](https://ark.volcengine.com/docs/chat-api)：存量业务迭代推荐，广泛使用的 API。
 
-<span id="efbfe823"></span>
+<span id="multimodal-understanding"></span>
 
 ### 多模态理解
 
@@ -539,7 +539,7 @@ for item in response.output:
 
 * [GUI Agent 能力](https://ark.volcengine.com/docs/gui-task-processing)：在计算机/移动设备中完成自动化任务。
 
-<span id="18692b80"></span>
+<span id="video-generation"></span>
 
 ### 视频生成
 
@@ -753,7 +753,7 @@ func main() {
 * [视频生成教程](https://ark.volcengine.com/docs/video-generation-tutorial)：学习如何使用模型的视频生成能力，包括文本生成视频、首尾帧生视频、首帧生成视频等。
 * [Doubao-Seedance-2.5 系列提示词指南](https://ark.volcengine.com/docs/seedance-2-5-prompt-guide)：使用生视频模型时，如何编写提示词。
 
-<span id="d481ca5b"></span>
+<span id="image-generation"></span>
 
 ### 图片生成
 
@@ -976,7 +976,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
 * [Seed-Audio-1.5 教程](https://ark.volcengine.com/docs/seed-audio-1-5)：了解音频生成模型的能力和 API 调用方法。
 * [Seed-Audio-1.5 提示词指南](https://ark.volcengine.com/docs/seed-audio-1-5-prompt-guide)：学习如何编写音频生成提示词。
 
-<span id="086a3233"></span>
+<span id="tool-use"></span>
 
 ### 工具使用
 
@@ -1174,6 +1174,6 @@ for item in response.output:
 * [Function Calling（函数调用）](https://ark.volcengine.com/docs/function-calling)：学习如何让模型调用自定义的工具。
 * [云部署 MCP / Remote MCP](https://ark.volcengine.com/docs/mcp-remote-mcp)：学习如何让模型使用 MCP 服务。
 
-<span id="ffac0939"></span>
+<span id="api-key-setup-bp-ve"></span>
 
 <!-- pipeline verify: zh docs change 1780326650 -->

@@ -37,9 +37,9 @@ Seedream-5.5 在 Seedream-5.0-pro / flash 的图片生成和图层拆分能力�
 |模型 / 能力 |[Seedream-5.5](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-5) |[Seedream-5.0-pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) |[Seedream-5.0-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
 |---|---|---|---|
 |**Model ID** |doubao-seedream-5-5-261028 |doubao-seedream-5-0-pro-260628 |doubao-seedream-5-0-flash-260915 |
-|**[文生图](https://ark.volcengine.com/docs/image-generation-tutorial#9695d195)** |◉ |◉ |◉ |
-|**[单图生图](https://ark.volcengine.com/docs/image-generation-tutorial#8bc49063)** |◉ |◉ |◉ |
-|**[多参考图生图](https://ark.volcengine.com/docs/image-generation-tutorial#4a35e28f)** |◉ |◉ |◉ |
+|**[文生图](https://ark.volcengine.com/docs/image-generation-tutorial#text-to-image)** |◉ |◉ |◉ |
+|**[单图生图](https://ark.volcengine.com/docs/image-generation-tutorial#image-to-image)** |◉ |◉ |◉ |
+|**[多参考图生图](https://ark.volcengine.com/docs/image-generation-tutorial#multi-image-blending)** |◉ |◉ |◉ |
 |**图层拆分** |◉ |◉ |◉ |
 |**[原生 RGBA 图片](https://ark.volcengine.com/docs/seedream-5-5#native-rgba)** |◉ |◯ |◯ | \
 |**↳ 文生图** | | | |
@@ -67,10 +67,10 @@ Seedream-5.5 的文生图、单张图生图、多参考图生图和交互编辑�
 
 通用调用步骤和代码示例请参见：
 
-- [文生图](https://ark.volcengine.com/docs/image-generation-tutorial#9695d195)
-- [图文生图](https://ark.volcengine.com/docs/image-generation-tutorial#8bc49063)
-- [多图融合](https://ark.volcengine.com/docs/image-generation-tutorial#4a35e28f)
-- [交互编辑](https://ark.volcengine.com/docs/seedream-5-0-pro#interactive_edit)
+- [文生图](https://ark.volcengine.com/docs/image-generation-tutorial#text-to-image)
+- [图文生图](https://ark.volcengine.com/docs/image-generation-tutorial#image-to-image)
+- [多图融合](https://ark.volcengine.com/docs/image-generation-tutorial#multi-image-blending)
+- [交互编辑](https://ark.volcengine.com/docs/seedream-5-0-pro#interactive-edit)
 
 <span id="consistent-editing"></span>
 ## 多轮编辑一致性
@@ -596,7 +596,7 @@ for item in response.data:
 <span id="fine-layer-decomposition"></span>
 ## 更精细的图层拆分
 
-Seedream-5.5 的**图层拆分调用方式、提示词写法、图层还原方法**与 Seedream-5.0-pro / flash 一致，详情请参见 [图层拆分](https://ark.volcengine.com/docs/seedream-5-0-pro#layer_decomposition)。本节仅介绍 Seedream-5.5 的升级能力。
+Seedream-5.5 的**图层拆分调用方式、提示词写法、图层还原方法**与 Seedream-5.0-pro / flash 一致，详情请参见 [图层拆分](https://ark.volcengine.com/docs/seedream-5-0-pro#layer-decomposition)。本节仅介绍 Seedream-5.5 的升级能力。
 
 | 升级能力 | 说明 |
 | --- | --- |

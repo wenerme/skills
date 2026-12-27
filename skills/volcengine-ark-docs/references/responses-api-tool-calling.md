@@ -12,7 +12,7 @@ markdown: https://ark.volcengine.com/region:cn-beijing/docs/responses-api-tool-c
 html: https://ark.volcengine.com/region:cn-beijing/docs/responses-api-tool-calling —— 最后兜底；只保留文章标题、正文、代码块、表格和链接，忽略导航、脚本、样式、页脚和交互控件。
 
 Responses API 支持使用方舟大模型内置工具、函数调用 Function Calling 等工具来扩展模型的功能。这些功能使模型能够搜索网络资料、图片处理、私域知识库搜索或者调用自定义函数。
-<span id="07456946"></span>
+<span id="quick-start"></span>
 ## 快速开始
 
 以天气查询场景为例，介绍使用函数调用 Function Calling 的方法。

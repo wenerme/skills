@@ -1786,9 +1786,9 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 160 skills, 63613 files, 692 MiB total
+> 160 skills, 63616 files, 692 MiB total
 >
-> Updated: 2026-12-27 05:47 UTC
+> Updated: 2026-12-27 17:15 UTC
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1911,7 +1911,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [portkey-docs](./skills/portkey-docs/SKILL.md) | 9 | 217 KiB |
 | [powerdns-docs](./skills/powerdns-docs/SKILL.md) | 164 | 1.5 MiB |
 | [ppio-docs](./skills/ppio-docs/SKILL.md) | 12 | 70 KiB |
-| [ppt-master](./skills/ppt-master/SKILL.md) | 13259 | 43 MiB |
+| [ppt-master](./skills/ppt-master/SKILL.md) | 13262 | 43 MiB |
 | [pytorch-docs](./skills/pytorch-docs/SKILL.md) | 328 | 2.3 MiB |
 | [react-resizable-panels-v3-to-v4](./skills/react-resizable-panels-v3-to-v4/SKILL.md) | 1 | 9.2 KiB |
 | [requesting-code-review](./skills/requesting-code-review/SKILL.md) | 2 | 8.8 KiB |
@@ -1919,7 +1919,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [siliconflow-docs](./skills/siliconflow-docs/SKILL.md) | 8 | 222 KiB |
 | [skill-writer](./skills/skill-writer/SKILL.md) | 4 | 28 KiB |
 | [sling-cli](./skills/sling-cli/SKILL.md) | 3 | 14 KiB |
-| [slopus-happy-docs](./skills/slopus-happy-docs/SKILL.md) | 79 | 909 KiB |
+| [slopus-happy-docs](./skills/slopus-happy-docs/SKILL.md) | 79 | 916 KiB |
 | [stash-docs](./skills/stash-docs/SKILL.md) | 83 | 400 KiB |
 | [stepfun-docs](./skills/stepfun-docs/SKILL.md) | 88 | 771 KiB |
 | [storybook-docs](./skills/storybook-docs/SKILL.md) | 853 | 4.0 MiB |

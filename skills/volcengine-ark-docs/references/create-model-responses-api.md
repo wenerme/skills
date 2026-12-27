@@ -41,8 +41,8 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/create-model-responses-a
 > **说明**
 >
 > - 当前仅 Responses API 支持通过该 header 开启数据上报。
-> - SDK 设置 header 的示例参见 [开启数据上报](https://ark.volcengine.com/docs/sdk-common-examples#d5f5495b)。
-> - 支持统计分析的数据范围参见 [分析统计](https://ark.volcengine.com/docs/manage-inference-endpoints#db0a7d46)。
+> - SDK 设置 header 的示例参见 [开启数据上报](https://ark.volcengine.com/docs/sdk-common-examples#data)。
+> - 支持统计分析的数据范围参见 [分析统计](https://ark.volcengine.com/docs/manage-inference-endpoints#analytics-statistics)。
 
 ### Body 参数
 
@@ -120,7 +120,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/create-model-responses-a
 
 > **说明**
 >
-> 不同模型默认取值及对应的具体像素区间，参见 [控制图片理解的精细度](https://ark.volcengine.com/docs/image-understanding#bf4d9224)。
+> 不同模型默认取值及对应的具体像素区间，参见 [控制图片理解的精细度](https://ark.volcengine.com/docs/image-understanding#precision-control-of-image-understanding)。
 
 **file_id** `string` | 文件 ID
 
@@ -780,7 +780,7 @@ Base64 编码的文件内容。
 
 > **说明**
 >
-> 不同模型默认取值及对应的具体像素区间，参见 [控制图片理解的精细度](https://ark.volcengine.com/docs/image-understanding#bf4d9224)。
+> 不同模型默认取值及对应的具体像素区间，参见 [控制图片理解的精细度](https://ark.volcengine.com/docs/image-understanding#precision-control-of-image-understanding)。
 
 **file_id** `string` | 文件 ID
 
@@ -2042,7 +2042,7 @@ MCP 工具调用 `object`
 
 > **说明**
 >
-> 支持该字段的模型、默认取值、参数兼容映射规则，以及与 `thinking.type` 字段的关系，详见 [文档](https://ark.volcengine.com/docs/responses-api-deep-thinking#dc4c1547)。
+> 支持该字段的模型、默认取值、参数兼容映射规则，以及与 `thinking.type` 字段的关系，详见 [文档](https://ark.volcengine.com/docs/responses-api-deep-thinking#adjust-chain-of-thought-length)。
 
 **service_tier** `string` | 推理模式
 
@@ -4482,7 +4482,7 @@ AI 搜索过程中对本轮搜索结果的总结性文字，概括从搜索结�
 
 > **说明**
 >
-> 支持该字段的模型、默认取值、参数兼容映射规则，以及与 `thinking.type` 字段的关系，详见 [文档](https://ark.volcengine.com/docs/responses-api-deep-thinking#dc4c1547)。
+> 支持该字段的模型、默认取值、参数兼容映射规则，以及与 `thinking.type` 字段的关系，详见 [文档](https://ark.volcengine.com/docs/responses-api-deep-thinking#adjust-chain-of-thought-length)。
 
 **service_tier** `string` | 推理模式
 

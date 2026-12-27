@@ -138,7 +138,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/error-codes —— 最�
 | 503  | ServiceUnavailable  | ServiceConnectionRefused  | Connection to service is refused: it may happen on the service has stopped by the administrator: please retry later or contact with administrator if not work afterwards Request id: {id}.  | 服务连接或依赖调用失败。固定提示不能单独证明服务被管理员关闭，持续发生时请检查服务可用性。  |
 | 503  | ServiceUnavailable  | NoAvailableService  | No available service Request id: {id}.  | 下游没有可用服务实例。请等待服务恢复，或检查模型服务状态。  |
 
-<span id="9b1548df"></span>
+<span id="fine-tuning-error-codes"></span>
 ## 精调错误码
 
 本部分将介绍模型精调相关的错误码信息及其建议的解决方案。
@@ -366,7 +366,7 @@ data: {"type": "session.error", "id": "sevt-...", "processed_at": "2026-07-17T15
 |运行时 |output_lost |输出丢失 |
 |容量 |shared_session_capacity_exceeded |共享实例同时运行的会话数达到上限 |
 
-<span id="d674f4be"></span>
+<span id="common-error-codes"></span>
 ## 公共错误码
 
 查询火山引擎的 [公共错误码](https://docs.volcengine.com/docs/6369/68677?lang=zh)。

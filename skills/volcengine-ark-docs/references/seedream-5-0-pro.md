@@ -13,18 +13,18 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-0-pro —— 
 
 Doubao-Seedream-5.0-pro 与 Doubao-Seedream-5.0-flash 支持文生图、单张图生图、多参考图生图等基础生图能力，同时支持通过交互编辑实现精准坐标定位和任意标记编辑、将单张图片拆分为底图与多个图层等特色能力。本文重点介绍两款模型的专属能力，帮助您快速实现 [Image generation API](https://ark.volcengine.com/docs/image-generation-api) 调用。
 
-<span id="pro_featured"></span>
+<span id="pro-featured"></span>
 ## 特色能力
 
 Seedream-5.0-pro 与 Seedream-5.0-flash 支持的特色功能如下：
 
 |特色能力 |能力介绍 |效果预览 |
 |---|---|---|
-|[交互编辑](#interactive_edit) |支持通过坐标、框选、箭头等多种方式指定编辑位置，精准编辑图片，实现局部元素替换、物品定位、区域生成等精细化操作。 |[视频](https://asset.ark-doc-resources.cn/videos/image-generation/edite-model.mov) |
-|[图层拆分](#layer_decomposition) |支持将单张图片的主体、背景、文字、装饰元素等内容自动拆解为 1 张底图和最多 16 个独立且带透明通道的图层，便于移动、缩放、替换、调色等二次编辑。 |![](https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_output2.gif) |
+|[交互编辑](#interactive-edit) |支持通过坐标、框选、箭头等多种方式指定编辑位置，精准编辑图片，实现局部元素替换、物品定位、区域生成等精细化操作。 |[视频](https://asset.ark-doc-resources.cn/videos/image-generation/edite-model.mov) |
+|[图层拆分](#layer-decomposition) |支持将单张图片的主体、背景、文字、装饰元素等内容自动拆解为 1 张底图和最多 16 个独立且带透明通道的图层，便于移动、缩放、替换、调色等二次编辑。 |![](https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro_layer_output2.gif) |
 |原生多语种生成 |新增支持俄语、阿拉伯语、菲律宾语、泰语、土耳其语、韩语、马来语、西班牙语、葡萄牙语、印尼语、法语、德语、越南语、日语等 14 种语言的原生文字生成能力。 |![](https://asset.ark-doc-resources.cn/images/image-generation/seedream_50_pro-part2-tab3-group1-input1.png) |
 
-<span id="pro_overview"></span>
+<span id="pro-overview"></span>
 ## 能力概述
 
 Seedream-5.0-pro 与 Seedream-5.0-flash 均支持通过坐标、框选、箭头等多种方式指定编辑位置来精准编辑图片；支持将单张图片拆分为 1 张底图和最多 16 个独立图层；支持原生多语种生成等特色能力。两款模型的定位区别如下：
@@ -35,10 +35,10 @@ Seedream-5.0-pro 与 Seedream-5.0-flash 均支持通过坐标、框选、箭头�
 |模型 / 能力 |[Seedream-5.0-pro](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-pro) |[Seedream-5.0-flash](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedream-5-0-flash) |
 |---|---|---|
 |**模型 ID (Model ID)** |doubao-seedream-5-0-pro-260628 |doubao-seedream-5-0-flash-260915 |
-|**[文生图](https://ark.volcengine.com/docs/image-generation-tutorial#9695d195)** |◉ |◉ |
-|**[单 / 多图生图](https://ark.volcengine.com/docs/image-generation-tutorial#8bc49063)** |◉ |◉ |
-|**[交互编辑](#interactive_edit)** |◉ |◉ |
-|**[图层拆分](#layer_decomposition)** |◉ |◉ |
+|**[文生图](https://ark.volcengine.com/docs/image-generation-tutorial#text-to-image)** |◉ |◉ |
+|**[单 / 多图生图](https://ark.volcengine.com/docs/image-generation-tutorial#image-to-image)** |◉ |◉ |
+|**[交互编辑](#interactive-edit)** |◉ |◉ |
+|**[图层拆分](#layer-decomposition)** |◉ |◉ |
 |**原生多语种生成** |◉ |◉ |
 |**模型参数** |1K, 1.5K, 2K |1K, 1.5K, 2K | \
 |**↳ 分辨率** | | |
@@ -50,7 +50,7 @@ Seedream-5.0-pro 与 Seedream-5.0-flash 均支持通过坐标、框选、箭头�
 |**↳ 生成数量限制** |多张图层( 1张底图+16张图层) |多张图层( 1张底图+16张图层) |
 |**限流 IPM（张 / 分钟）** |500 |500 |
 
-<span id="pro_basic_usage"></span>
+<span id="pro-basic-usage"></span>
 ## 基础使用
 
 Seedream-5.0-pro / flash 的基础使用方式（文生图、图文生图、多图融合）与其他 Seedream 模型一致，只需将 `model` 参数替换为对应的 Model ID：
@@ -58,11 +58,11 @@ Seedream-5.0-pro / flash 的基础使用方式（文生图、图文生图、多�
 * Seedream-5.0-flash：`doubao-seedream-5-0-flash-260915`
 
 详细代码示例和说明请参考：
-* [文生图](https://ark.volcengine.com/docs/image-generation-tutorial#9695d195)
-* [图文生图](https://ark.volcengine.com/docs/image-generation-tutorial#8bc49063)
-* [多图融合](https://ark.volcengine.com/docs/image-generation-tutorial#4a35e28f)
+* [文生图](https://ark.volcengine.com/docs/image-generation-tutorial#text-to-image)
+* [图文生图](https://ark.volcengine.com/docs/image-generation-tutorial#image-to-image)
+* [多图融合](https://ark.volcengine.com/docs/image-generation-tutorial#multi-image-blending)
 
-<span id="interactive_edit"></span>
+<span id="interactive-edit"></span>
 ## 交互编辑
 
 Seedream-5.0-pro 与 Seedream-5.0-flash 支持通过**框选、点位、箭头、标注框、坐标**等方式指定编辑位置，实现对局部区域的精准生成或修改。详细操作说明请参考 [Seedream-5.0-pro / flash 交互编辑指南](https://ark.volcengine.com/docs/seedream-5-0-pro-editing-guide)。
@@ -264,7 +264,7 @@ print(imagesResponse.data[0].url)
 
 准备好输入要素后，将 **待编辑图片** 和 **prompt** 一起传入 API 接口即可生成图片编辑结果。
 
-<span id="layer_decomposition"></span>
+<span id="layer-decomposition"></span>
 ## 图层拆分
 
 Seedream-5.0-pro 与 Seedream-5.0-flash 均支持将单张输入图片中的主体、背景、文字、装饰元素等内容自动拆解为 1 张底图和最多 16 个可独立编辑的图层。每个图层均为带透明通道的 PNG 图片，模型还会返回图层的坐标、层级顺序和内容说明，便于在设计工具、前端画布中继续移动、缩放、替换、调色和重新组合。
@@ -766,7 +766,7 @@ h = (bottom - top) / 1000 × H
 
 > **说明**
 >
-> 如果希望编辑后的图层继续保留透明背景，可在请求中配置 `background=transparent`、`output_format=png`。透明背景模式的使用限制请参见 [透明通道设置](#transparent-channel)。
+> 如果希望编辑后的图层继续保留透明背景，可在请求中配置 `background=transparent`、`output_format=png`。透明背景模式的使用限制请参见 [透明通道设置](#transparent-background)。
 
 |提示词 |输入图层 |输出 |
 |---|---|---|
@@ -906,7 +906,7 @@ public class ImageGenerationsExample {
 }
 ```
 
-<span id="pro_prompt_optimize"></span>
+<span id="pro-prompt-optimize"></span>
 ## 提升图片生成速度配置
 
 如果您希望**提升图片生成速度**，可以通过 `optimize_prompt_options.mode` 参数选择更快的提示词优化模式。**对于时延敏感的业务，建议您使用 Seedream-5.0-pro 的 `fast` 模式或直接使用 Seedream-5.0-flash 以获得更快的生成速度**。
@@ -922,7 +922,7 @@ public class ImageGenerationsExample {
 }
 ```
 
-<span id="pro_output_spec"></span>
+<span id="pro-output-spec"></span>
 ## 自定义图片输出规格
 
 您可以配置以下参数来控制图片输出规格：
@@ -1016,7 +1016,7 @@ public class ImageGenerationsExample {
 > * 若输入图片小于 1K，按 1K 输出底图与每个图层，且各自保持其在原图中的宽高比。
 > * 若输入图片大于 2K，按 2K 输出底图与每个图层，且各自保持其在原图中的宽高比。
 
-模型实际映射的宽高像素参考值同 [图片生成场景的分辨率映射表](#pro_output_spec)
+模型实际映射的宽高像素参考值同 [图片生成场景的分辨率映射表](#pro-output-spec)
 
 ### 图像输出方式
 
@@ -1046,7 +1046,7 @@ public class ImageGenerationsExample {
 >
 > 图层拆分场景下，`output_format` 仅控制底图的输出格式，图层始终以 `png` 格式输出。
 
-<span id="transparent-channel"></span>
+<span id="transparent-background"></span>
 ### 透明通道设置
 
 设置 `background` 参数，控制是否生成带透明通道的图片：
@@ -1077,7 +1077,7 @@ public class ImageGenerationsExample {
 }
 ```
 
-<span id="pro_limits"></span>
+<span id="pro-limits"></span>
 ## 使用限制
 
 **SDK 版本升级**

@@ -13,7 +13,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/api-key —— 最后兜
 
 您调用方舟平台的模型之前，您需要 API Key 来进行鉴权。同时因为 API Key 信息较为敏感，泄露 API Key 会导致您的模型用量被其他人花费，造成一定的损失，因此我们会给出配置 API Key 进环境变量的方法，方便您合理安全地使用 API Key。
 
-<span id="20bdcc68"></span>
+<span id="get-an-api-key"></span>
 ## 获取 API Key
 
 1. 登录控制台。
@@ -21,13 +21,13 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/api-key —— 最后兜
 3. 单击 **创建 API Key** 按钮。
 4. 在弹出框的 **名称** 文本框中确认/更改 API Key 名称，单击创建。
    您可以在 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey) 页面的 **API Key 列表** 中查看刚创建的 API Key 信息。
-<span id="f1908ee9"></span>
+<span id="configure-the-api-key"></span>
 ## 配置 API Key
 
 推荐将 API Key 配置在环境变量中，而不是硬编码进代码中，避免 API Key 随代码泄露，导致配额被他人使用，产生额外花费。
 配置方法见：[环境变量配置指南](https://ark.volcengine.com/docs/environment-variable-configuration-guide)。
 
-<span id="64cf3cd0"></span>
+<span id="instructions"></span>
 ## 使用说明
 
 * API Key 配额：一个主账号下支持创建 50 个 API Key，如需更多配额请提交 [工单](https://console.volcengine.com/workorder/create?step=2&SubProductID=P00001166) 申请。

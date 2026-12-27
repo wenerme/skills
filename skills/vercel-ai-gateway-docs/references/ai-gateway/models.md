@@ -2,7 +2,7 @@
 
 > List of all 539 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
 > The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 574 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `zai/glm-5.4`, `deepseek/deepseek-v4.1-flash-1017`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `amazon/ergo-1.0`, `moonshotai/kimi-k3`.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `zai/glm-5.4`, `deepseek/deepseek-v4.1-flash`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `amazon/ergo-1.0`, `moonshotai/kimi-k3`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -202,8 +202,8 @@
 | google/gemini-4-argon | chat | 1M | $4.00/1M | $20.00/1M | google, vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
 | google/gemini-4-carbon | chat | 1M | $4.00/1M | $20.00/1M | google, vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
 | google/gemini-4-hydrogen | chat | 1M | $1.50/1M | $7.50/1M | google, vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
-| google/gemini-4-neon | chat | 1M | $3.00/1M | $15.00/1M | vertex, google | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, fast, web-search |
-| google/gemini-4-neon-fast | chat | 1M | $6.00/1M | $30.00/1M | vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
+| google/gemini-4-neon | chat | 1.0M | $3.00/1M | $15.00/1M | vertex, google | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, fast, web-search |
+| google/gemini-4-neon-fast | chat | 1.0M | $6.00/1M | $30.00/1M | vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
 | google/gemini-decision-1 | decision | 262.1K | $0.10/1M | $0.00/1M | google | decision, vision, file-input |
 | google/gemini-decision-2 | decision | 262.1K | $0.10/1M | $0.00/1M | google, vertex | decision, vision, file-input |
 | google/gemini-embedding-001 | embedding | 0 | $0.15/1M | $0.00/1M | google, vertex |  |
@@ -2147,7 +2147,7 @@ Gemini 4 Hydrogen is Google's fast multimodal model for reasoning, coding, and a
 
 Gemini 4 Neon is Google's fast multimodal reasoning model for coding, agentic workflows, and complex tasks, delivering high-quality results with low latency. It accepts text, images, video, and documents, with tool calling and structured outputs for building responsive applications.
 
-- **Max output tokens:** 1M
+- **Max output tokens:** 1.0M
 - **Cached input cost:** $0.15/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
@@ -2157,7 +2157,7 @@ Gemini 4 Neon is Google's fast multimodal reasoning model for coding, agentic wo
 
 Gemini 4 Neon is Google's fast multimodal reasoning model for coding, agentic workflows, and complex tasks, delivering high-quality results with low latency. It accepts text, images, video, and documents, with tool calling and structured outputs for building responsive applications.
 
-- **Max output tokens:** 1M
+- **Max output tokens:** 1.0M
 - **Cached input cost:** $0.27/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
