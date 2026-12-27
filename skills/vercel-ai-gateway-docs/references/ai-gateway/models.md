@@ -47,7 +47,7 @@
 | alibaba/wan-v2.7-t2v | video | 0 | $0.00/1M | $0.00/1M | alibaba | text-to-video |
 | alibaba/wan-v3.0-video | video | 0 | $0.00/1M | $0.00/1M | alibaba | text-to-video, image-to-video, reference-to-video, audio-generation, vision, video-input, audio-input |
 | alibaba/wan-v3.0-video-prime | video | 0 | $0.00/1M | $0.00/1M | alibaba | text-to-video, image-to-video, reference-to-video, audio-generation, vision, video-input, audio-input |
-| amazon/ergo-1.0 | chat | 1.0M | $0.77/1M | $2.29/1M | bedrock, morph, inference-net, boundless, wafer | explicit-caching, implicit-caching, reasoning, structured-output, tool-use, open-weights |
+| amazon/ergo-1.0 | chat | 1.0M | $0.77/1M | $2.10/1M | bedrock, morph, inference-net, boundless, wafer | explicit-caching, implicit-caching, reasoning, structured-output, tool-use, open-weights |
 | amazon/nova-2-lite | chat | 1M | $0.33/1M | $2.75/1M | bedrock | file-input, reasoning, tool-use, vision, structured-output |
 | amazon/nova-lite | chat | 300K | $0.06/1M | $0.24/1M | bedrock | file-input, tool-use, vision, structured-output |
 | amazon/nova-micro | chat | 128K | $0.04/1M | $0.14/1M | bedrock | tool-use, structured-output |
@@ -62,8 +62,7 @@
 | anthropic/claude-opus-4.5 | chat | 200K | $5.00/1M | $25.00/1M | anthropic, bedrock, vertexAnthropic | explicit-caching, file-input, reasoning, tool-use, vision, structured-output, web-search |
 | anthropic/claude-opus-4.6 | chat | 1M | $5.00/1M | $25.00/1M | anthropic, bedrock, vertexAnthropic | tool-use, reasoning, vision, file-input, explicit-caching, structured-output, web-search |
 | anthropic/claude-opus-4.7 | chat | 1M | $5.00/1M | $25.00/1M | anthropic, bedrock, vertexAnthropic | tool-use, reasoning, vision, file-input, explicit-caching, structured-output, web-search |
-| anthropic/claude-opus-4.8 | chat | 1M | $5.00/1M | $25.00/1M | anthropic, bedrock, vertexAnthropic, claudeaws | tool-use, reasoning, vision, file-input, explicit-caching, fast, structured-output, web-search |
-| anthropic/claude-opus-4.8-fast | chat | 1M | $10.00/1M | $50.00/1M | anthropic | tool-use, reasoning, vision, file-input, explicit-caching, structured-output, web-search |
+| anthropic/claude-opus-4.8 | chat | 1M | $5.00/1M | $25.00/1M | anthropic, bedrock, vertexAnthropic, claudeaws | tool-use, reasoning, vision, file-input, explicit-caching, structured-output, web-search |
 | anthropic/claude-opus-5 | chat | 1M | $5.00/1M | $25.00/1M | anthropic, bedrock, vertexAnthropic, claudeaws | tool-use, reasoning, vision, file-input, explicit-caching, fast, structured-output, web-search |
 | anthropic/claude-opus-5-fast | chat | 1M | $10.00/1M | $50.00/1M | anthropic | tool-use, reasoning, vision, file-input, explicit-caching, structured-output, web-search |
 | anthropic/claude-opus-5.5 | chat | 1M | $4.00/1M | $20.00/1M | anthropic, vertexAnthropic, claudeaws, bedrock | explicit-caching, fast, file-input, reasoning, tool-use, vision, structured-output, web-search |
@@ -144,8 +143,8 @@
 | deepseek/deepseek-v4-flash-vision-exp | chat | 1.0M | $0.22/1M | $0.65/1M | deepinfra | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | deepseek/deepseek-v4-pro | chat | 1.0M | $0.66/1M | $1.98/1M | deepseek, novita, deepinfra, baseten, azure, alibaba | reasoning, tool-use, implicit-caching, open-weights |
 | deepseek/deepseek-v4-pro-0813 | chat | 1.0M | $0.66/1M | $1.98/1M | deepseek, baseten, alibaba, parasail, digitalocean, streamlake, deepinfra, novita, tencent | reasoning, tool-use, implicit-caching, structured-output, open-weights |
-| deepseek/deepseek-v4.1-flash | chat | 1.0M | $0.04/1M | $0.30/1M | deepseek, novita, deepinfra, morph, fireworks, parasail, baseten, wafer, modal, particle, togetherai, alibaba, relace, inference-net, vertex, pareto, digitalocean, tencent | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
-| deepseek/deepseek-v4.1-flash-1017 | chat | 1.0M | $0.05/1M | $0.29/1M | deepinfra, inference-net, morph, parasail, baseten, relace, pareto, fireworks, alibaba, wafer, novita, togetherai, particle, runware, boundless, digitalocean, streamlake, sail-research, nebius, telnyx, mistral, vertex, subconscious | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| deepseek/deepseek-v4.1-flash | chat | 1.0M | $0.04/1M | $0.20/1M | deepseek, novita, deepinfra, morph, fireworks, parasail, baseten, wafer, modal, particle, togetherai, alibaba, relace, inference-net, vertex, pareto, digitalocean, tencent | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
+| deepseek/deepseek-v4.1-flash-1017 | chat | 1.0M | $0.05/1M | $0.23/1M | deepinfra, inference-net, morph, parasail, baseten, relace, pareto, fireworks, alibaba, wafer, novita, togetherai, particle, runware, boundless, digitalocean, streamlake, sail-research, nebius, telnyx, mistral, vertex, subconscious | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-ultrafast | chat | 1.0M | $1.20/1M | $4.80/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1214 | chat | 1.0M | $0.05/1M | $0.22/1M | deepseek, relace, inference-net, parasail, boundless, fireworks, pareto, deepinfra, particle, baseten, modal, wafer, runware, togetherai, subconscious, digitalocean, sail-research | reasoning, tool-use, implicit-caching, file-input, vision, open-weights |
@@ -335,6 +334,7 @@
 | morph/morph-v3-fast | chat | 81.9K | $0.80/1M | $1.20/1M | morph | structured-output |
 | morph/morph-v3-large | chat | 81.9K | $0.90/1M | $1.90/1M | morph | structured-output |
 | nace-ai/drex-max-v2 | decision | 262.1K | $0.04/1M | $0.00/1M | nace-ai | decision, vision |
+| nace-ai/drex-max-v2.5 | decision | 262.1K | $0.04/1M | $0.00/1M | nace-ai | decision, vision |
 | nvidia/nemotron-3-super-120b-a12b | chat | 256K | $0.15/1M | $0.65/1M | bedrock | reasoning, tool-use, structured-output, open-weights |
 | nvidia/nemotron-3-ultra-550b-a55b | chat | 1M | $0.50/1M | $2.20/1M | deepinfra, baseten, fireworks | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | nvidia/nemotron-3.5-lightning | chat | 262.1K | $0.06/1M | $0.16/1M | deepinfra | reasoning, tool-use, implicit-caching, structured-output, open-weights |
@@ -496,7 +496,7 @@
 | tencent/hy4 | chat | 1.0M | $0.42/1M | $1.25/1M | tencent, togetherai, deepinfra | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | tencent/hy4-flash | chat | 262.1K | $0.07/1M | $0.28/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | tencent/hy4-preview | chat | 1.0M | $0.83/1M | $2.50/1M | tencent | reasoning, tool-use, implicit-caching, open-weights |
-| tencent/hy4.1-flash | chat | 1.0M | $0.07/1M | $0.28/1M | tencent | implicit-caching, reasoning, structured-output, tool-use, video-input, vision, open-weights |
+| tencent/hy4.1-flash | chat | 1.0M | $0.06/1M | $0.22/1M | fireworks, tencent, deepinfra | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | thinkingmachines/inkling-2-mini | chat | 1.0M | $0.03/1M | $0.14/1M | deepinfra, fireworks, boundless | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | thinkingmachines/inkling-2-small | chat | 1.0M | $0.30/1M | $1.00/1M | togetherai, modal, nebius, deepinfra, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | thinkingmachines/inkling-small | chat | 1M | $0.30/1M | $1.20/1M | deepinfra, thinkingmachines | reasoning, tool-use, vision, file-input, implicit-caching, structured-output, open-weights |
@@ -1037,16 +1037,6 @@ Opus 4.8 is a focused upgrade to Opus 4.7 and is Anthropic's best generally avai
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/anthropic/claude-opus-4.8>
-
-### anthropic/claude-opus-4.8-fast
-
-Opus 4.8 is a focused upgrade to Opus 4.7 and is Anthropic's best generally available model for coding, agentic tasks, and enterprise workflows. It builds on the strengths of previous Opus models with stronger performance on complex, multi-step coding tasks. Anthropic recommends using it on long-horizon coding and agentic tasks. It is also stronger on professional work, including document drafting, data analysis, and presentations.
-
-- **Max output tokens:** 128K
-- **Cached input cost:** $0.50/1M
-- **Zero data retention:** available
-- **Audited zero data retention:** available
-- **Details:** <https://vercel.com/ai-gateway/models/anthropic/claude-opus-4.8-fast>
 
 ### anthropic/claude-opus-5
 
@@ -3229,6 +3219,12 @@ Drex Max v2 is Nace AI's multimodal evaluation model for boolean, choice, and sc
 
 - **Details:** <https://vercel.com/ai-gateway/models/nace-ai/drex-max-v2>
 
+### nace-ai/drex-max-v2.5
+
+Drex Max v2.5 is Nace AI's current multimodal decision model for boolean, choice, and score questions over text and images, such as reading a screenshot to choose an agent's next action. It returns structured answers and probability distributions. Its 262,144-token limit applies to the whole packed request, including shared state, images, all questions, formatting, and decision markers.
+
+- **Details:** <https://vercel.com/ai-gateway/models/nace-ai/drex-max-v2.5>
+
 ### nvidia/nemotron-3-super-120b-a12b
 
 NVIDIA Nemotron 3 Super is a 120B-parameter open hybrid MoE model, activating just 12B parameters for maximum compute efficiency and accuracy in complex multi-agent applications. It delivers up to 7x higher throughput, providing fast, cost-efficient inference for agentic tasks. Additionally, a long context window gives the model long-term memory, preventing AI agents from losing focus on long, multi-step tasks and ensuring high-accuracy results. Fully open with weights, datasets, and recipes, Super allows easy customization and secure deployment anywhere.
@@ -4606,10 +4602,11 @@ Tencent Hy4 preview is Tencent Hy’s open-source large language model, featurin
 
 ### tencent/hy4.1-flash
 
-Tencent Hy4.1 Flash is the upgraded Hy4 Flash: scaled-up post-training brings major gains in knowledge work, frontend development and computer use. With roughly a quarter of the active parameters of the flagship Hy4, it runs faster and costs less while performing on par with flagship open-source models on everyday tasks, and suits high-volume workloads such as coding assistance, agent workflows, document and chart understanding, and daily office work. It supports deep reasoning, tool calling, structured outputs, prompt caching, and image and video input, with a 1M-token context window.
+Tencent Hy4.1 Flash is the upgraded Hy4 Flash, a 220B-parameter mixture-of-experts model with about 12B active parameters, built for coding, agent workflows, document and chart understanding, frontend generation and computer use. It takes text and image input with a 524,288-token context window, reasons by default, and supports tool calling, structured outputs and implicit prompt caching.
 
-- **Max output tokens:** 64K
-- **Cached input cost:** $0.003/1M
+- **Max output tokens:** 524.3K
+- **Cached input cost:** $0.0024/1M
+- **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/tencent/hy4.1-flash>
 
 ### thinkingmachines/inkling-2-mini

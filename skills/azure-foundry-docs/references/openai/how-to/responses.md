@@ -3374,6 +3374,8 @@ By default, the Responses API requires explicit approval before any data is shar
 
 We recommend reviewing all data being shared with remote MCP servers and optionally logging it for auditing purposes.
 
+Your model's [deployment type](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types), such as Global or Data Zone, doesn't control where a remote MCP server is hosted. Data that the model sends to a remote MCP server, such as tool call arguments, goes to the server at `server_url`, wherever that server is hosted. Check where each remote MCP server runs and how it handles data before you connect to it.
+
 When an approval is required, the model returns a `mcp_approval_request` item in the response output. This object contains the details of the pending request and allows you to inspect or modify the data before proceeding.
 
 ```json

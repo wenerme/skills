@@ -665,7 +665,11 @@ In these lists, `example.com` includes all subdomains, while `*.example.com` and
 | `UPDATE_AVATAR` | false | Refresh the avatar from the provider at sign-in. |
 | `ACCOUNT_LINKING` | login | On a username or email match, require sign-in (`login`), show an error (`disabled`) or link automatically (`auto`). |
 
-Use `auto` only if you trust the provider to identify users by username or email alone.
+Use `auto` only if you trust the provider to identify users by username or email alone:
+
+- The provider must verify email addresses and must not let users choose the address of someone else.
+- With `USERNAME = nickname` or `preferred_username`, users must not be able to change that value at the provider. For some providers, such as Google and Azure AD, `nickname` is a display name that users can often edit.
+- With `USERNAME = email`, only the part before `@` is compared. All users of the provider must have addresses in the same domain.
 
 ## Service (`service`)
 

@@ -210,7 +210,7 @@ This process follows these steps:
 
 [YOLOv5 grid overlap]
 
-- Assign the matched anchor to the appropriate cells, keeping in mind that due to the revised center point offset, a ground truth box can be assigned to more than one anchor because the center point offset range is adjusted from (0, 1) to (-0.5, 1.5), making additional matches possible.
+- Assign the matched anchor to the appropriate cells, keeping in mind that due to the revised center point offset, a ground truth box can be assigned to more than one grid cell because the center point offset range is adjusted from (0, 1) to (-0.5, 1.5), making additional matches possible.
 
 [YOLOv5 anchor selection]
 

@@ -46,26 +46,40 @@ Checked 2026-12-18. HappyWan and Wan 3.0 are separate product lines with distinc
 
 | Exact model IDs | Routing and output constraints |
 | --- | --- |
-| `happywan`, `happywan-prime`, `happywan-prime-us` | HappyWan can generate up to 45 seconds and supports multimodal references. Use a workspace-specific endpoint, not the generic DashScope host. `happywan-prime` supports 4K and HDR; check availability and supported modes per ID. |
+| `happywan`, `happywan-prime`, `happywan-prime-us` | HappyWan can generate up to 45 seconds and supports multimodal references. Use a workspace-specific endpoint, not the generic DashScope host. Both Prime IDs support 4K and HDR (HDR requires 4K); the standard `happywan` rejects 4K. |
 | `wan3.0-video`, `wan3.0-video-prime` | Wan 3.0 supports up to 30 seconds; when a reference video is supplied, input plus output video must fit within that limit. Prime may run at standard speed under load, in which case `usage.served_model` identifies the standard billing tier. |
 
 Official sources: [HappyWan API](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference), [Wan 3.0 API](https://help.aliyun.com/zh/model-studio/wan3-video-generation-api-reference), [Model Studio pricing](https://help.aliyun.com/zh/model-studio/model-pricing).
 
+HappyWan 4K/HDR and MOV checked 2026-12-27. The [request reference](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference#hwcreate-body) says 4K MOV defaults to no watermark and 12-bit ProRes 4444. Setting `watermark: true` re-encodes that output as H.265. Verify the codec before passing the result to a ProRes-only workflow.
+
 PixVerse V7, checked 2026-12-22: the [Beijing release notes](https://help.aliyun.com/zh/model-studio/newly-released-models#region-0-2026-12-15) list `pixverse/pixverse-v7-t2v`, `pixverse/pixverse-v7-it2v`, and `pixverse/pixverse-v7-r2v` for 3–60 second clips with audio at 480p to 2K. Reference-to-video [billing](https://help.aliyun.com/zh/model-studio/model-pricing#pxr002a0h3001) includes both reference-video time and output time. The listing does not establish availability in other regions or access for a particular account.
+
+Kling video, checked 2026-12-27: the [December 25 Beijing model listing](https://help.aliyun.com/zh/model-studio/newly-released-models#region-0-2026-12-25-kling-v4-flash) documents these IDs. Verify workspace access and pricing in Model Studio; Kling's direct API IDs and billing do not apply.
+
+| Exact Beijing model ID | Output and routing constraints |
+| --- | --- |
+| `kling/kling-v4.5-preview-video-generation` | Preview; text, first frame, or first/last frames. 3–45 seconds with audio; 480p draft or 1080p final. |
+| `kling/kling-v4-flash-video-generation` | Text or first frame; 3–20 seconds at 720p with audio. |
+| `kling/kling-v4-flash-omni-reference-video-generation` | Includes reference input and video editing; 3–20 seconds at 720p, with an option to preserve source audio. |
 
 ### ComfyUI Partner Nodes
 
-Standard Seedance 2.6 and HappyWan checked 2026-12-20; PixVerse and its pricing checked 2026-12-22; Seedance 2.6 Flash and Muse Video 2 checked 2026-12-24. Partner Nodes use a Comfy account and credits, not direct API credentials or locally downloaded weights.
+Standard Seedance 2.6 and HappyWan checked 2026-12-20; PixVerse and its pricing checked 2026-12-22; Muse Video 2 checked 2026-12-24; Seedance 2.6 Flash checked 2026-12-27. Partner Nodes use a Comfy account and credits, not direct API credentials or locally downloaded weights.
 
 | Comfy model or node | Output and routing notes |
 | --- | --- |
 | ByteDance Seedance 2.6 | Use the Seedance 2.6 templates for text, first/last-frame, or reference input. Generates 4–30 second clips in 720p, 1080p, or native 4K with synchronized audio. Editing preserves the input clip's length and aspect ratio. |
-| ByteDance Seedance 2.6 Flash | Added in [ComfyUI v0.50.0](https://docs.comfy.org/changelog#v0-50-0) as a lower-cost option at 720p or 1080p. Do not assume it exposes the same resolutions or billing as either direct Flash API. |
+| ByteDance Seedance 2.6 Flash | Added in [ComfyUI v0.50.0](https://docs.comfy.org/changelog#v0-50-0). The [current node guide](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-6#flash) lists 480p, 720p, and 1080p, up to 30 seconds. Use Comfy credit pricing, not the direct Flash API rates. |
 | Meta Muse Video 2 | Added in v0.50.0. Supports generation from text, images, or reference media, and has separate edit and extend nodes. |
 | HappyWan `happywan-prime` | Select `4K` or `4K HDR` in the HappyWan node. Use SDR for reference video even when selecting HDR output. The standard `happywan` option does not list 4K. |
 | PixVerse V7 | Text, image, or reference input; 3–60 second clips with audio at up to 2K. On Reference to Video, connected reference clips add to the [billable duration](https://docs.comfy.org/tutorials/partner-nodes/pricing#pixverse-v7). |
 
 Official sources: [ComfyUI changelog](https://docs.comfy.org/changelog), [Seedance 2.6 node guide](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-6), [HappyWan node update](https://github.com/Comfy-Org/ComfyUI/pull/18545), [PixVerse V7 node guide](https://docs.comfy.org/tutorials/partner-nodes/pixverse/pixverse-v7.md), [Partner Node requirements](https://docs.comfy.org/tutorials/partner-nodes/overview).
+
+### Comfy Router (API)
+
+Checked 2026-12-27. The [Router model catalog](https://docs.comfy.org/development/comfy-router/models#videorebirth) lists `videorebirth/bach-1.0-pro`, `videorebirth/bach-1.0-pro-ads`, and `videorebirth/bach-1.0-pro-film` for video with audio from text, image, video, or audio inputs. All three are [queued-only](https://docs.comfy.org/development/comfy-router/limitations): submit to `POST /v2/models/{provider}/{model}/requests` and poll for the result. The synchronous route returns `403` / `not_enabled`. Router charges workspace Comfy Credits; use the [Router price list](https://router.comfy.org/pricing/) rather than assuming Partner Node or direct provider rates.
 
 ### Kling 4.5 Preview (Direct Overseas API)
 

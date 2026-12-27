@@ -30,7 +30,7 @@ keywords: Ultralytics, TensorRT export, ONNX export, PyTorch to ONNX, quantizati
 
 <hr>
 
-## ::: ultralytics.utils.export.engine.modelopt_quantize_onnx
+## ::: ultralytics.utils.export.engine.check_tensorrt_11
 
 <hr>
 

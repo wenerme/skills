@@ -35,6 +35,7 @@ aliases:
 
 Request [API scopes](#scopes) without `all` to limit access.
 Requesting only OpenID Connect (OIDC) scopes (`openid`, `email`, `profile`, `groups`) grants full API access.
+If a site administrator authorizes such an app, full access includes the admin API and `sudo`.
 
 For single sign-on without API access, request `openid public-only`.
 Add `email`, `profile` or `groups` to include those claims in the ID token.

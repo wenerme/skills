@@ -11,6 +11,8 @@ aliases:
 2. Select the users and teams who can create, update or delete matching tags. An empty allowlist grants no access.
 3. Select **Protect Tag**.
 
+Protection covers the Git tag, not the release. Users with write access to **Releases** can still publish a release for an existing protected tag, edit its title, notes and files, and delete the release.
+
 ## Tag patterns
 
 Enclose regular expressions in slashes.

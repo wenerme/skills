@@ -66,6 +66,8 @@ Pushes require `code: write` and must follow [branch protection rules](../access
 Fork pull requests get at most read access to repository contents.
 They cannot request OpenID Connect tokens or access other private repositories.
 
+If a run that needs approval was canceled, rerunning it also approves it. Both need write access to **Actions**.
+
 ## Cross-repository access
 
 By default, the token can access the job's repository and read public repositories.

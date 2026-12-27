@@ -685,6 +685,19 @@ python3 scripts/svg_authoring_view.py <authoring-dir> --refresh-summary
 For new SVGs and templates see [`shared-standards-core.md`](../../references/shared-standards-core.md)
 §1.5 and the [registry checks](./svg-contract.md#15-authored-native-powerpoint-presets--machine-contract).
 
+## `edit_native_ops.py`
+
+Compact object query, run-level inspection, and preflighted conditional text edits for `edit-native-pptx` (`authoring-svg-flat/`) workspaces.
+
+```bash
+python3 scripts/edit_native_ops.py query <workspace> [--page <name_or_index>] [--kind <kind>] [--contains <substr>] [--editable-only] [--json]
+python3 scripts/edit_native_ops.py inspect <workspace> --page <name_or_index> (--ref <source_ref> | --id <element_id>) [--json]
+python3 scripts/edit_native_ops.py apply <workspace> (--ops-file <path.json> | --ops-json <json>) [--dry-run] [--json]
+```
+
+- `query` lists slide objects in compact one-line form (`page  ref  kind  editable  text_preview` plus total count) without reading full SVG XML; `inspect` surfaces paragraph/run boundaries, editable operations, native source locks/fields, and measured text width.
+- `apply` runs whole-batch preflight before any write: requires explicit page + unique `source_ref`/`element_id`, checks `expected`, `expected_matches`, and optional `source_sha256`, blocks non-slide scopes, opaque proxies, source locks/fields, and cross-run style-boundary replacements, then byte-splices only changed text runs via `guarded_svg_batch` so untouched pages stay `passthrough` during `svg_to_pptx.py --roundtrip`.
+
 ## Native connector bindings
 
 In `svg_slide.py`, give each target an `id` and draw shapes and connectors in either order.
@@ -1672,6 +1685,19 @@ python3 scripts/visual_review.py <project_path> [--pages <token> ...] [--contact
 - Pillow flags nearly uniform renders (over 98.5% within 8 levels of the median in every RGB channel) and extreme saturation (channel spread ≥200 on over 55% of pixels). Sparse, high-contrast lettering can clear a blank-page match. The new warnings never set `all_background`, change `ok` or exit status, or block export. Only affected pages get `pixel_warnings` and one `[WARN]` line on stderr.
 - Renders are serialized by `<project>/.preview/.render.lock`, so concurrent invocation is safe.
 - Exit codes: `0` all requested pages rendered; `2` live-preview server unreachable or serving a different project; `3` playwright/chromium missing or unable to launch; `4` page-level render failure (details on stderr, partial output on disk).
+
+## `deck_rhythm.py`
+
+Read-only advisory review of a deck's title progression, per-slide framing/carrier rhythm, and consecutive body-layout similarity.
+
+```bash
+python3 scripts/deck_rhythm.py <project_or_svg_dir> [--preview-dir <dir>] [--with-preview] [--json]
+```
+
+- Automatically detects and strips running chrome (shared top headers, footers, page numbers across `>= 50%` of content slides) before scoring body composition similarity, so shared brand headers never trigger false layout-repetition runs.
+- Reuses `svg_quality/frame_density.py` for per-slide and deck-wide framing metrics without duplicating box counters.
+- With `--with-preview` or `--preview-dir <dir>` (when Pillow is installed), blends SVG spatial occupancy cosine similarity with chrome-cropped preview PNG edge correlation; works offline with stdlib only when previews or Pillow are absent.
+- Strictly advisory: consecutive similar content runs are reported for author judgment with zero composition quotas and exit code `0` for valid SVG rosters.
 
 ## `total_md_split.py`
 

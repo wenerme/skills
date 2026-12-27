@@ -18,6 +18,8 @@ Mirrors sync periodically. For an immediate sync, select **Synchronize Now** in 
 2. Enter the repository URL and any required credentials.
 3. Check **This repository will be a mirror** and select **Migrate Repository**.
 
+Actions is off by default for pull mirrors. If you enable it, workflows from the remote repository run on your runners with the secrets available to the mirror. Enable it only if you trust everyone who can push to the remote.
+
 ## Pushing to a remote repository
 
 > **warning**: Push mirrors force-push and overwrite changes on the remote.
