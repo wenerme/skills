@@ -85,6 +85,8 @@ Checked 2026-12-27. The [Router model catalog](https://docs.comfy.org/developmen
 
 Checked 2026-12-18. The overseas Kling API launched `kling-4.5-preview` in beta on December 15. Text-to-video and image-to-video support 3–45 seconds at 480p or 1080p. Draft mode makes a 480p draft first, then uses its unexpired `draft_id` for a 1080p finish; those steps are billed separately. Use the direct API's model path and pricing, not the Comfy Router model ID or Comfy credits.
 
+Multi-image reference, checked 2026-12-28: Kling's December 25 update documents 1–9 `refer_image` inputs on [`/image-to-video/kling-4.5-preview`](https://kling.ai/document-api/api/video/4-5-preview/image-to-video/create-image-to-video.md). Do not combine them with `first_frame` or `last_frame` in the same request. A supported fixed `settings.aspect_ratio` takes priority. If omitted or set to `adaptive`, an explicit ratio in the prompt takes priority over the 16:9 fallback. This applies to Kling's overseas direct API; verify other channels separately.
+
 Official sources: [Kling API updates](https://kling.ai/document-api/updates/api.md), [video pricing](https://kling.ai/document-api/pricing/base/video.md).
 
 ### Together AI Serverless (Scheduled Removals)
