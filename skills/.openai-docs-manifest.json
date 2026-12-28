@@ -186,10 +186,10 @@
   "openai-docs/guides/agents-api/environments/lifecycle.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md",
     "skill": "openai-docs",
-    "etag": "W/\"ef22a1d24361b51581355ecd75b6387a\"",
-    "lastModified": "Wed, 16 Dec 2026 20:00:00 GMT",
-    "size": 6675,
-    "updatedAt": "2026-12-16T20:00:00.733Z"
+    "etag": "W/\"6a757e29b915a4cebcc2b9c79a9de8c3\"",
+    "lastModified": "Mon, 28 Dec 2026 20:30:22 GMT",
+    "size": 6747,
+    "updatedAt": "2026-12-28T20:55:53.668Z"
   },
   "openai-docs/guides/agents-api/environments/openai-hosted.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md",
@@ -210,82 +210,82 @@
   "openai-docs/guides/agents-api/environments/providers/aws.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/aws.md",
     "skill": "openai-docs",
-    "etag": "W/\"8bd5bf3cd7799e37ee0efd6fd6c1b1c8\"",
-    "lastModified": "Wed, 16 Dec 2026 20:00:01 GMT",
-    "size": 16337,
-    "updatedAt": "2026-12-16T20:00:01.449Z"
+    "etag": "W/\"afc4d97567b44ac11b9503b5c50cb51e\"",
+    "lastModified": "Mon, 28 Dec 2026 20:30:22 GMT",
+    "size": 16373,
+    "updatedAt": "2026-12-28T20:55:54.356Z"
   },
   "openai-docs/guides/agents-api/environments/providers/blaxel.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/blaxel.md",
     "skill": "openai-docs",
-    "etag": "W/\"bd8dccb5af0ea382a38fe6037055287c\"",
-    "lastModified": "Fri, 11 Dec 2026 03:04:08 GMT",
-    "size": 4023,
-    "updatedAt": "2026-12-11T03:23:20.339Z"
+    "etag": "W/\"9718859d7820332ad2e8268abb93a9ca\"",
+    "lastModified": "Mon, 28 Dec 2026 20:30:22 GMT",
+    "size": 4095,
+    "updatedAt": "2026-12-28T20:55:54.583Z"
   },
   "openai-docs/guides/agents-api/environments/providers/cloudflare.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/cloudflare.md",
     "skill": "openai-docs",
-    "etag": "W/\"2fc5c89aa3fda9aa115d85bd47a2b2ab\"",
-    "lastModified": "Fri, 11 Dec 2026 03:04:08 GMT",
-    "size": 13616,
-    "updatedAt": "2026-12-11T03:23:20.572Z"
+    "etag": "W/\"206079f3d0cb71243a428e9fb4fcc7dc\"",
+    "lastModified": "Mon, 28 Dec 2026 20:30:22 GMT",
+    "size": 13688,
+    "updatedAt": "2026-12-28T20:55:54.814Z"
   },
   "openai-docs/guides/agents-api/environments/providers/databricks.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/databricks.md",
     "skill": "openai-docs",
-    "etag": "W/\"5b068811755cd6a18d563648502e9917\"",
-    "lastModified": "Fri, 11 Dec 2026 03:04:08 GMT",
-    "size": 2287,
-    "updatedAt": "2026-12-11T03:23:20.798Z"
+    "etag": "W/\"f43bc4e028f25013a03f53b331edaea2\"",
+    "lastModified": "Mon, 28 Dec 2026 20:30:22 GMT",
+    "size": 2323,
+    "updatedAt": "2026-12-28T20:55:55.092Z"
   },
   "openai-docs/guides/agents-api/environments/providers/daytona.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/daytona.md",
     "skill": "openai-docs",
-    "etag": "W/\"09c88b3e56c91ca314e08f5b1f277fe2\"",
-    "lastModified": "Fri, 11 Dec 2026 03:04:08 GMT",
-    "size": 4285,
-    "updatedAt": "2026-12-11T03:23:21.022Z"
+    "etag": "W/\"b970fb16a92d8b29daf2cd2fa17059e9\"",
+    "lastModified": "Mon, 28 Dec 2026 20:30:22 GMT",
+    "size": 4357,
+    "updatedAt": "2026-12-28T20:55:55.327Z"
   },
   "openai-docs/guides/agents-api/environments/providers/digitalocean.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/digitalocean.md",
     "skill": "openai-docs",
-    "etag": "W/\"a55ea99d42c0812b3b9de76c245b2499\"",
-    "lastModified": "Wed, 16 Dec 2026 20:00:02 GMT",
-    "size": 10856,
-    "updatedAt": "2026-12-16T20:00:02.540Z"
+    "etag": "W/\"56473cfd2b97cc15c4c39a9c95400f74\"",
+    "lastModified": "Mon, 28 Dec 2026 20:30:22 GMT",
+    "size": 10928,
+    "updatedAt": "2026-12-28T20:55:55.556Z"
   },
   "openai-docs/guides/agents-api/environments/providers/e2b.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/e2b.md",
     "skill": "openai-docs",
-    "etag": "W/\"c18372f418c1011a3515c5a6c175d58a\"",
-    "lastModified": "Fri, 11 Dec 2026 03:04:08 GMT",
-    "size": 3064,
-    "updatedAt": "2026-12-11T03:23:21.476Z"
+    "etag": "W/\"f087d3e2954b145fb59c95a0079b10e2\"",
+    "lastModified": "Mon, 28 Dec 2026 20:30:22 GMT",
+    "size": 3136,
+    "updatedAt": "2026-12-28T20:55:55.784Z"
   },
   "openai-docs/guides/agents-api/environments/providers/modal.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/modal.md",
     "skill": "openai-docs",
-    "etag": "W/\"c9e2c9cdb95281d8a9d17b65559c9c2a\"",
-    "lastModified": "Fri, 11 Dec 2026 03:04:08 GMT",
-    "size": 2690,
-    "updatedAt": "2026-12-11T03:23:21.705Z"
+    "etag": "W/\"2a0df14ebcf629c537bafcbbdc5d8333\"",
+    "lastModified": "Mon, 28 Dec 2026 20:30:23 GMT",
+    "size": 2762,
+    "updatedAt": "2026-12-28T20:55:56.013Z"
   },
   "openai-docs/guides/agents-api/environments/providers/oci.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/oci.md",
     "skill": "openai-docs",
-    "etag": "W/\"b0088ccd4b7c32f1b82023a36ebe2758\"",
-    "lastModified": "Fri, 11 Dec 2026 03:04:08 GMT",
-    "size": 5656,
-    "updatedAt": "2026-12-11T03:23:21.940Z"
+    "etag": "W/\"a239ea01d6a33a47a3d66325824bf3e0\"",
+    "lastModified": "Mon, 28 Dec 2026 20:30:23 GMT",
+    "size": 5692,
+    "updatedAt": "2026-12-28T20:55:56.249Z"
   },
   "openai-docs/guides/agents-api/environments/providers/vercel.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/vercel.md",
     "skill": "openai-docs",
-    "etag": "W/\"fd6ef8c02cc6fd6ec021a9cd2be96fab\"",
-    "lastModified": "Fri, 11 Dec 2026 03:04:08 GMT",
-    "size": 2988,
-    "updatedAt": "2026-12-11T03:23:22.176Z"
+    "etag": "W/\"dd33ebf788bf8b675a8fd6bb72de69f9\"",
+    "lastModified": "Mon, 28 Dec 2026 20:30:22 GMT",
+    "size": 3060,
+    "updatedAt": "2026-12-28T20:55:56.477Z"
   },
   "openai-docs/guides/agents-api/environments/security.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/security.md",
@@ -330,10 +330,10 @@
   "openai-docs/guides/agents-api/overview.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/overview.md",
     "skill": "openai-docs",
-    "etag": "W/\"bdbc3558b03b0d131048bb18666b0714\"",
-    "lastModified": "Sat, 19 Dec 2026 05:01:25 GMT",
-    "size": 15610,
-    "updatedAt": "2026-12-19T05:01:25.154Z"
+    "etag": "W/\"e50cd247aa68657529e18ce5cfe63fdf\"",
+    "lastModified": "Mon, 28 Dec 2026 20:19:49 GMT",
+    "size": 15682,
+    "updatedAt": "2026-12-28T20:55:57.874Z"
   },
   "openai-docs/guides/agents-api/prebuilt-agents/ci-diagnosis.md": {
     "url": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/ci-diagnosis.md",

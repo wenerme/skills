@@ -137,7 +137,7 @@ curl https://api.moonshot.cn/anthropic/v1/messages \
 
 > [accordion] 哪些模型支持缓存写入？
 >
-> `kimi-k3.1-pro`、`kimi-k3` 支持 Cache Write。
+> K3 系列模型均支持 Cache Write（缓存写入），价格见 [模型推理价格说明](../pricing/chat.md)。
 
 > [accordion] 缓存命中后怎么计费？续期收费吗？
 >

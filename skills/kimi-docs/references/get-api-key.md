@@ -38,7 +38,7 @@ export MOONSHOT_API_KEY="你的_KIMI_API_KEY"
 
 **2. 选择模型**
 
-作为快速开始入口，建议优先从 Kimi K3.1 Pro 开始；追求更高输出速度时可选择 Kimi K3.1 Pro 高速版。
+高难度编程、深度推理与复杂 Agent 任务建议选择旗舰 Kimi K3.1 Pro；文档处理、信息抽取等日常高频任务，以及实时助手、浏览器操作等低延迟场景，建议选择 Kimi K3.2 Flash。
 
 > [card] [Kimi K3.1 Pro](guide/kimi-k3-1-pro-quickstart.md)
 >
@@ -153,7 +153,7 @@ Kimi API 兼容 OpenAI 与 Anthropic API 格式，你可以根据项目技术栈
 
 ## 模型参数补充说明
 
-本页示例默认使用最新模型 `kimi-k3.1-pro`。K3.1 Pro 使用请求顶层 `reasoning_effort` 配置推理强度（支持 `"low"` / `"high"` / `"max"`，默认 `"max"`）。换用 `kimi-k3.1-pro-highspeed` 等其他模型时，需要替换 `model` 字段，并根据模型支持情况调整参数配置，详见[模型参数参考](api/models-overview.md)。
+本页示例默认使用旗舰模型 `kimi-k3.1-pro`。K3.1 Pro 使用请求顶层 `reasoning_effort` 配置推理强度（支持 `"low"` / `"high"` / `"max"`，默认 `"max"`）。换用 `kimi-k3.1-pro-highspeed` 等其他模型时，需要替换 `model` 字段，并根据模型支持情况调整参数配置，详见[模型参数参考](api/models-overview.md)。
 
 ## 探索更多功能
 
@@ -167,7 +167,7 @@ Kimi API 兼容 OpenAI 与 Anthropic API 格式，你可以根据项目技术栈
 
 > [card] [多模态输入](guide/use-kimi-vision-model.md)
 >
-> Kimi K3.1 Pro 和 Kimi K3 均支持文本、图片与视频输入。
+> K3 系列模型均支持文本、图片与视频输入。
 
 > [card] [工具调用](guide/use-kimi-api-to-complete-tool-calls.md)
 >

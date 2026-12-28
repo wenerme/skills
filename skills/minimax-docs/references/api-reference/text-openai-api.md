@@ -208,6 +208,9 @@ OpenAI API 兼容接口支持以下 Chat Completions 参数：
 | `max_tokens` | 旧版生成长度限制参数。思考 token 也计入此上限，设置过小会导致 `finish_reason` 为 `length` 且 `content` 为空。 |
 | `max_completion_tokens` | 生成长度限制参数，新接入建议使用此字段。 |
 | `tools` | 函数工具定义。 |
+| `tool_choice` | 工具选择策略，支持 `none`、`auto`、`required` 或指定函数 `{"type": "function", "function": {"name": "..."}}`。完整策略仅 `MiniMax-M4` 支持，详见下方 [工具选择控制](#tool-choice)。 |
+| `parallel_tool_calls` | 是否允许单轮并行调用多个工具，默认 `true`；设为 `false` 时限制单轮最多调用一个工具。仅 `MiniMax-M4` 支持，详见下方 [工具选择控制](#tool-choice)。 |
+| `response_format` | 输出格式控制，支持 `{"type": "text"}`（默认）和 `{"type": "json_object"}`。`json_object` 模式仅 `MiniMax-M4` 支持，详见下方 [JSON 模式](#json-object)。 |
 | `temperature` | MiniMax 系列固定为 `1`；`DeepSeek-Flash` 关思考时支持 `[0, 2]`，详见[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md)。 |
 | `top_p` | MiniMax 系列固定为 `0.95`；`DeepSeek-Flash` 开思考时支持 `[0.95, 1]`，详见[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md)。 |
 
@@ -312,6 +315,60 @@ response = client.chat.completions.create(
     model="MiniMax-M4",
     reasoning_effort="max",
     messages=[{"role": "user", "content": "Hi, how are you?"}],
+)
+```
+
+### JSON 模式（json\_object）
+
+仅 `MiniMax-M4` 支持通过 `response_format: {"type": "json_object"}` 开启 JSON 模式，约束模型输出合法的 JSON 对象；其他模型传入该参数会被忽略。
+
+```python Python theme={null}
+response = client.chat.completions.create(
+    model="MiniMax-M4",
+    messages=[
+        {"role": "system", "content": "You are a helpful assistant designed to output JSON."},
+        {"role": "user", "content": "Return the capital and population of France in JSON format."},
+    ],
+    response_format={"type": "json_object"},
+)
+```
+
+### 工具选择控制（tool\_choice）
+
+仅 `MiniMax-M4` 支持完整的 `tool_choice` 工具选择策略；其他模型仅支持默认的 `auto` 行为，传入其他值不生效。
+
+| 取值 | 说明 |
+| :- | :- |
+| `"none"` | 不调用任何工具，直接生成回复（仅 `MiniMax-M4` 支持） |
+| `"auto"` | 由模型自主决定是否调用工具（传入 `tools` 时默认） |
+| `"required"` | 强制模型至少调用一个 `tools` 中声明的函数工具（仅 `MiniMax-M4` 支持） |
+| `{"type": "function", "function": {"name": "<tool_name>"}}` | 强制模型调用指定名称的函数工具（仅 `MiniMax-M4` 支持） |
+
+`MiniMax-M4` 还支持通过 `parallel_tool_calls`（默认 `true`）控制是否允许单轮并行调用多个工具；设为 `false` 时限制单轮最多调用一个工具（`tool_choice` 为 `"none"` 时不生效）。
+
+> [!NOTE]
+>
+> 使用 `MiniMax-M4` 时，传入不支持的 `tool_choice` 值、函数名为空，或使用 `required` / 指定函数但未在 `tools` 中声明对应函数，将返回参数错误（`2013`）。
+
+```python Python theme={null}
+response = client.chat.completions.create(
+    model="MiniMax-M4",
+    messages=[{"role": "user", "content": "What is the weather in San Francisco?"}],
+    tools=[
+        {
+            "type": "function",
+            "function": {
+                "name": "get_weather",
+                "description": "Get weather of a location",
+                "parameters": {
+                    "type": "object",
+                    "properties": {"location": {"type": "string"}},
+                    "required": ["location"],
+                },
+            },
+        }
+    ],
+    tool_choice={"type": "function", "function": {"name": "get_weather"}},
 )
 ```
 

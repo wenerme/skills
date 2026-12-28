@@ -206,7 +206,11 @@ Send the token request as `application/json` or `application/x-www-form-urlencod
 }
 ```
 
-Use `access_token` for [API requests](./api-usage.md#oauth2-provider).
+Use `access_token` for [API requests](./api-usage.md#oauth2-provider). It expires after `expires_in` seconds.
+
+To get a new one, send `refresh_token` to the access token endpoint with `"grant_type": "refresh_token"`, your `client_id` and, for a confidential client, your `client_secret`. Use the `refresh_token` from the response next time.
+
+Administrators can change both lifetimes with `ACCESS_TOKEN_EXPIRATION_TIME` and `REFRESH_TOKEN_EXPIRATION_TIME` under [`[oauth2]`](../administration/config-cheat-sheet.md#oauth2-oauth2) in `app.ini`.
 
 ### Device authorization
 

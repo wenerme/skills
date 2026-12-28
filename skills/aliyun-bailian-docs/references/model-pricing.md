@@ -14059,11 +14059,11 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            20.98元
+            20.984元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            65.95元
+            65.948元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -15351,11 +15351,11 @@
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            2元
+            0.5元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
-            6元
+            1.5元
           </td>
 
           <td style={{ verticalAlign: "top" }}>
@@ -18507,7 +18507,7 @@ Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话�
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.4%" }} /><col style={{ width: "33.4%" }} /><col style={{ width: "33.2%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-rerank</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>0.74942元</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.4%" }} /><col style={{ width: "33.4%" }} /><col style={{ width: "33.2%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3-rerank</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>0.749元</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 

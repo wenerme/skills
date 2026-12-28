@@ -8,7 +8,7 @@ agent:
 
 # Models
 
-> Browse 200+ open-source models available on DeepInfra.
+> Browse 200+ open-source and frontier models available on DeepInfra.
 
 DeepInfra hosts a large number of the most popular machine learning models. You can find [the full list here](https://deepinfra.com/models), conveniently split into categories based on their functionality.
 
@@ -58,7 +58,7 @@ You can browse the current list of available models at [deepinfra.com/models](ht
 
 ## Suggest a model
 
-If you think there is a model that we should run, let us know at [info@deepinfra.com](mailto:info@deepinfra.com). We read every email.
+If you think there is a model that we should run, let us know at [feedback@deepinfra.com](mailto:feedback@deepinfra.com). We read every email.
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

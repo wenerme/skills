@@ -4,8 +4,6 @@
 
 
 
-
-
 <strong>相较于OpenAI Chat Completions API 的优势：</strong>
 
 - <strong>内置工具</strong>：内置联网搜索、网页抓取、代码解释器、文搜图、图搜图、知识库搜索等工具，可在处理复杂任务时获得更优效果，详情参考[工具调用](https://help.aliyun.com/zh/model-studio/tool-calls)。
@@ -180,7 +178,7 @@
 
               <strong>input\_file</strong> `{ type, file_url }`
 
-              文件输入，仅 `user` 角色。目前 `qwen4-max`、`qwen4-35b-a3b`、`qwen3.8-flash`、`qwen3.8-max`、`qwen3.5-ocr` 支持此类型。
+              `input_file` 仅用于 `user` 消息。支持 PDF 理解的模型包括 qwen4-max、qwen4-35b-a3b、qwen3.8-max、qwen3.8-flash 和 qwen3.8-27b。使用 OCR 解析 PDF 时，请选择 qwen3.5-ocr。
 
               <Accordion title="属性">
                 <strong>type</strong> `string` <strong>（必选）</strong>
@@ -191,7 +189,7 @@
 
                 PDF 文件的公网 URL，文件最大 100 MB。
 
-                PDF 的页数上限取决于 `ocr_options` 中的 `task`：设置为 `document_parsing` 时最大 50 页；未设置 `task` 或设置为其他任务时，最大 10 页。
+                [OCR 解析 PDF](/zh/model-studio/qwen-vl-ocr#qwen35ocr_pdf_h2) 的页数上限取决于 `ocr_options.task`。设为 `document_parsing` 时最多 50 页，其他情况最多 10 页。普通 PDF 理解的建议页数请参见[限制说明](/zh/model-studio/pdf-understanding#pdf-limits-h2)。
 
                 <strong>prompt\_cache\_breakpoint</strong> `object` (可选)
 
@@ -2522,9 +2520,9 @@
               </Accordion>
             </Accordion>
 
-            <strong>input\_tokens\_details</strong> `object`
+            <strong>prompt\_tokens\_details</strong> `object`
 
-            输入 Token 的缓存详情。启用 Session 缓存后返回；含图像输入但未命中缓存时可能返回空对象。
+            启用 Session 缓存时，`usage.x_details[].prompt_tokens_details` 提供分项缓存详情。输入包含图像但未命中缓存时，该字段可能为空对象。
 
             <Accordion title="属性">
               <strong>cached\_tokens</strong> `integer`

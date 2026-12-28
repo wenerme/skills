@@ -661,7 +661,7 @@ You can also use a React Hook library such as [SWR](https://swr.vercel.app).
 import useSWR from 'swr'
 import { hc } from 'hono/client'
 import type { InferRequestType } from 'hono/client'
-import type { AppType } from '../functions/api/[[route]]'
+import type { AppType } from './server'
 
 const App = () => {
   const client = hc<AppType>('/api')
@@ -670,6 +670,9 @@ const App = () => {
   const fetcher =
     (arg: InferRequestType<typeof $get>) => async () => {
       const res = await $get(arg)
+      if (!res.ok) {
+        throw new Error(`Failed to fetch: ${res.status}`)
+      }
       return await res.json()
     }
 

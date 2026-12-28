@@ -12,6 +12,14 @@ agent:
 
 本文不定期更新 Kimi 开放平台的产品功能和对应的文档动态。
 
+**2026年12月**
+
+### 🚀 Kimi K3.2 Flash 模型上线
+
+Kimi 首个 Flash 模型 `kimi-k3.2-flash` 发布，支持 100 万 tokens 上下文窗口与原生图片、视频输入，主打速度、成本和性能平衡。
+
+详见 [Kimi K3.2 Flash 模型介绍](../guide/kimi-k3-2-flash-quickstart.md) 与 [模型推理价格说明](../pricing/chat.md)。
+
 **2026年11月**
 
 ### 🤖 托管智能体新增 GitHub 仓库资源

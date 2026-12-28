@@ -8,9 +8,9 @@ agent:
 
 # 推理强度
 
-> 使用 `reasoning_effort` 在 `low`、`high` 和 `max` 之间调节 Kimi K3.1 Pro 的推理深度、延迟与 token 消耗。
+> 使用 `reasoning_effort` 调节模型的推理强度，控制推理深度、延迟与 token 消耗。
 
-Kimi K3.1 Pro 始终进行推理，并通过请求顶层 `reasoning_effort` 配置 **推理强度**。该字段支持 `"low"` / `"high"` / `"max"` 三档，默认 `"max"`。
+支持 `reasoning_effort` 的思考模型通过请求顶层 `reasoning_effort` 配置 **推理强度**，默认值均为 `"max"`：`kimi-k3`、`kimi-k3.1-pro` 与 `kimi-k3.1-pro-highspeed` 支持 `"low"` / `"high"` / `"max"` 三档；`kimi-k3.2-flash` 支持 `"low"` / `"medium"` / `"high"` / `"xhigh"` / `"max"` 五档。档位越高推理越充分，通常延迟与推理 token 消耗也越高；更多参数差异见 [模型参数参考](../api/models-overview.md)。
 
 ## 设置推理强度
 
@@ -24,7 +24,7 @@ Kimi K3.1 Pro 始终进行推理，并通过请求顶层 `reasoning_effort` 配�
 }
 ```
 
-从 K2.x 迁移到 `kimi-k3.1-pro` 时，移除 K2.x 的 `thinking` 配置，并按需使用顶层 `reasoning_effort`。
+从 K2.x 迁移到支持 `reasoning_effort` 的模型时，移除 K2.x 的 `thinking` 配置，按需改用顶层 `reasoning_effort`。
 
 > [tab] curl
 >
@@ -73,9 +73,9 @@ Kimi K3.1 Pro 始终进行推理，并通过请求顶层 `reasoning_effort` 配�
 
 | 字段 | 类型 | 必填 | 说明 |
 | - | - | - | - |
-| `reasoning_effort` | string | 否 | K3 的顶层推理强度字段，支持 `"low"` / `"high"` / `"max"`，默认 `"max"`。 |
+| `reasoning_effort` | string | 否 | 顶层推理强度字段，默认 `"max"`。`kimi-k3`、`kimi-k3.1-pro` 与 `kimi-k3.1-pro-highspeed` 支持 `"low"` / `"high"` / `"max"`；`kimi-k3.2-flash` 支持 `"low"` / `"medium"` / `"high"` / `"xhigh"` / `"max"`。 |
 
-K3 的多轮对话和工具调用必须将 API 返回的完整 assistant message 原样回传到 `messages`，包括 `reasoning_content` 和 `tool_calls`。
+使用 `reasoning_effort` 的模型在多轮对话和工具调用时，必须将 API 返回的完整 assistant message 原样回传到 `messages`，包括 `reasoning_content` 和 `tool_calls`。
 
 ## 相关阅读
 
