@@ -556,7 +556,6 @@ For LevelDB, use `leveldb://relative/path?option=value` or `leveldb:///absolute/
 | Setting | Default | Description |
 | --- | --- | --- |
 | `DISABLE_WEBHOOKS` | false | Disable webhooks. |
-| `ONLY_ALLOW_PUSH_IF_GITEA_ENVIRONMENT_SET` | true | Require the Gitea environment for local pushes. |
 | `INTERNAL_TOKEN` | Random at installation unless a URI is set | Authenticate internal Gitea requests. |
 | `INTERNAL_TOKEN_URI` | _empty_ | Token file URI, e.g. `file:/etc/gitea/internal_token`. |
 | `PASSWORD_HASH_ALGO` | pbkdf2 | Password hash algorithm. |

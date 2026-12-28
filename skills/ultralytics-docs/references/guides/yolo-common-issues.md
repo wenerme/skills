@@ -7,7 +7,7 @@ keywords: YOLO, YOLO26, troubleshooting, installation errors, model training, GP
 # Troubleshooting Common YOLO Issues
 
 <p align="center">
-  [YOLO common training and deployment issues]
+  [The four groups of YOLO issues: installation, training, prediction and deployment]
 </p>
 
 This guide covers the most common problems you'll hit when working with Ultralytics YOLO26, grouped by where they occur: [installation](#installation-errors), [model training](#model-training-issues), [prediction](#issues-related-to-model-predictions), and [deployment](#deployment-challenges). Jump to the category that matches your error, or scan the [FAQ](#faq) for quick answers. Each entry states the issue and a concrete fix you can apply directly.

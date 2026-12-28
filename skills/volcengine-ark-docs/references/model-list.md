@@ -111,21 +111,21 @@ low/medium/high/minimal
 
 |模型 ID (Model ID) |**能力支持** |**长度限制（token）** |  限流 |
 |---|---|---|---|
-|[doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving) |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
-|> 快速迭代模型 |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
+|[doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving)<blockquote>快速迭代模型</blockquote> |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
+| |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
 | |多模态理解 |最大输出: 256K | | \
 | |GUI 任务处理 |最大思维链: 256K | | \
 | |工具调用 | | | \
 | |结构化输出 | | |
 |[doubao-seed-2-2-turbo-261215](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-2-2-turbo) |深度思考 |上下文窗口: 1024K |最大 RPM: 30000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
-| |多模态理解 |最大输出: 256K | | \
+| |多模态理解 |最大输出: 256K |最大并发（每 1M TPM）: 30 | \
 | |GUI 任务处理 |最大思维链: 256K | | \
 | |工具调用 | | | \
 | |结构化输出 | | |
 |[coze-2-2-turbo-261215](https://console.volcengine.com/ark/region:cn-beijing/model/detail?name=coze-2-2-turbo) |深度思考 |上下文窗口: 1024K |最大 RPM: 30000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
-| |多模态理解 |最大输出: 256K | | \
+| |多模态理解 |最大输出: 256K |最大并发（每 1M TPM）: 15 | \
 | |GUI 任务处理 |最大思维链: 256K | | \
 | |工具调用 | | | \
 | |结构化输出 | | |
@@ -259,21 +259,21 @@ low/medium/high/minimal
 
 |模型 ID (Model ID) |**能力支持** |**长度限制（token）** |限流 |
 |---|---|---|---|
-|[doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving) |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
-|> 快速迭代模型 |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
+|[doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving)<blockquote>快速迭代模型</blockquote> |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
+| |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
 | |多模态理解 |最大输出: 256K | | \
 | |GUI 任务处理 |最大思维链: 256K | | \
 | |工具调用 | | | \
 | |结构化输出 | | |
 |[doubao-seed-2-2-turbo-261215](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-2-2-turbo) |深度思考 |上下文窗口: 1024K |最大 RPM: 30000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
-| |多模态理解 |最大输出: 256K | | \
+| |多模态理解 |最大输出: 256K |最大并发（每 1M TPM）: 30 | \
 | |GUI 任务处理 |最大思维链: 256K | | \
 | |工具调用 | | | \
 | |结构化输出 | | |
 |[coze-2-2-turbo-261215](https://console.volcengine.com/ark/region:cn-beijing/model/detail?name=coze-2-2-turbo) |深度思考 |上下文窗口: 1024K |最大 RPM: 30000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
-| |多模态理解 |最大输出: 256K | | \
+| |多模态理解 |最大输出: 256K |最大并发（每 1M TPM）: 15 | \
 | |GUI 任务处理 |最大思维链: 256K | | \
 | |工具调用 | | | \
 | |结构化输出 | | |
@@ -387,14 +387,20 @@ low/medium/high/minimal
 
 |模型 ID (Model ID) |**能力支持** |**长度限制（token）** |  限流 |
 |---|---|---|---|
+|[doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving)<blockquote>快速迭代模型</blockquote> |深度思考 |上下文窗口：1024K |最大 RPM：500 | \
+| |文本生成 |最大输入：1024K |最大 TPM：1000000 | \
+| |多模态理解 |最大输出：256K | | \
+| |GUI 任务处理 |最大思维链：256K | | \
+| |工具调用 | | | \
+| |结构化输出 | | |
 |[doubao-seed-2-2-turbo-261215](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-2-2-turbo) |深度思考 |上下文窗口: 1024K |最大 RPM: 30000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
-| |多模态理解 |最大输出: 256K | | \
+| |多模态理解 |最大输出: 256K |最大并发（每 1M TPM）: 30 | \
 | |工具调用 |最大思维链: 256K | | \
 | |结构化输出 | | |
 |[coze-2-2-turbo-261215](https://console.volcengine.com/ark/region:cn-beijing/model/detail?name=coze-2-2-turbo) |深度思考 |上下文窗口: 1024K |最大 RPM: 30000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
-| |多模态理解 |最大输出: 256K | | \
+| |多模态理解 |最大输出: 256K |最大并发（每 1M TPM）: 15 | \
 | |工具调用 |最大思维链: 256K | | \
 | |结构化输出 | | |
 |[doubao-seed-2-1-lite-260915](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-1-lite) |深度思考 |上下文窗口: 1024K |最大 RPM: 30000 | \
@@ -436,21 +442,21 @@ low/medium/high/minimal
 
 |模型 ID (Model ID) |**能力支持** |**长度限制（token）** |  限流 |
 |---|---|---|---|
-|[doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving) |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
-|> 快速迭代模型 |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
+|[doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving)<blockquote>快速迭代模型</blockquote> |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
+| |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
 | |多模态理解 |最大输出: 256K | | \
 | |GUI 任务处理 |最大思维链: 256K | | \
 | |工具调用 | | | \
 | |结构化输出 | | |
 |[doubao-seed-2-2-turbo-261215](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-2-2-turbo) |深度思考 |上下文窗口: 1024K |最大 RPM: 30000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
-| |多模态理解 |最大输出: 256K | | \
+| |多模态理解 |最大输出: 256K |最大并发（每 1M TPM）: 30 | \
 | |GUI 任务处理 |最大思维链: 256K | | \
 | |工具调用 | | | \
 | |结构化输出 | | |
 |[coze-2-2-turbo-261215](https://console.volcengine.com/ark/region:cn-beijing/model/detail?name=coze-2-2-turbo) |深度思考 |上下文窗口: 1024K |最大 RPM: 30000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
-| |多模态理解 |最大输出: 256K | | \
+| |多模态理解 |最大输出: 256K |最大并发（每 1M TPM）: 15 | \
 | |GUI 任务处理 |最大思维链: 256K | | \
 | |工具调用 | | | \
 | |结构化输出 | | |
@@ -509,8 +515,7 @@ low/medium/high/minimal
 
 |**模型 ID（Model ID）** |**函数调用** |**知识库** |**MCP** |**联网内容插件** |**豆包搜索** |**图像处理** |**豆包助手** |**Apply Patch** |
 |---|---|---|---|---|---|---|---|---|
-| [doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving) | ◉ | ◉ | ◉ | ◉ | ◉ | ◉ | ◉ | ◉ | \
-| <span style="display: block; margin-top: 8px; padding-left: 8px; border-left: 3px solid #d0d7de; color: #6a737d;">快速迭代模型</span> |  |  |  |  |  |  |  |  |
+| [doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving)<blockquote>快速迭代模型</blockquote> | ◉ | ◉ | ◉ | ◉ | ◉ | ◉ | ◉ | ◉ |
 |[doubao-seed-2-2-turbo-261215](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-2-2-turbo) |◉ |◉ |◉ |◉ |◉ |◉ |◉ |◉ |
 |[coze-2-2-turbo-261215](https://console.volcengine.com/ark/region:cn-beijing/model/detail?name=coze-2-2-turbo) |◉ |◉ |◉ |◉ |◉ |◉ |◉ |◉ |
 |[doubao-seed-2-1-pro-260915](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-1-pro) |◉ |◉ |◉ |◉ |◉ |◉ |◉ |◉ |
@@ -559,8 +564,8 @@ low/medium/high/minimal
 
 |模型 ID（Model ID） |隐式缓存 |显式缓存 | |
 |---|---|---|---|
-|[doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving) |[Responses API](https://ark.volcengine.com/docs/create-model-responses-api) |[Responses API](https://ark.volcengine.com/docs/create-model-responses-api) | | \
-|> 快速迭代模型 |[Chat API](https://ark.volcengine.com/docs/chat-api) |前缀缓存 | | \
+|[doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving)<blockquote>快速迭代模型</blockquote> |[Responses API](https://ark.volcengine.com/docs/create-model-responses-api) |[Responses API](https://ark.volcengine.com/docs/create-model-responses-api) | | \
+| |[Chat API](https://ark.volcengine.com/docs/chat-api) |前缀缓存 | | \
 | |[Messages API](https://ark.volcengine.com/docs/messages-api) |Session 缓存 | |
 |[doubao-seed-2-2-turbo-261215](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-2-2-turbo) |[Responses API](https://ark.volcengine.com/docs/create-model-responses-api) |[Responses API](https://ark.volcengine.com/docs/create-model-responses-api) | | \
 | |[Chat API](https://ark.volcengine.com/docs/chat-api) |前缀缓存 | | \
@@ -649,19 +654,19 @@ low/medium/high/minimal
 
 |模型 ID (Model ID) |能力支持 |**长度限制（token）** |  限流 |
 |---|---|---|---|
-|[doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving) |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
-|> 快速迭代模型 |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
+|[doubao-seed-evolving](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-evolving)<blockquote>快速迭代模型</blockquote> |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
+| |文本生成 |最大输入: 1024K |最大 TPM: 1000000 | \
 | |多模态理解 |最大输出: 256K | | \
 | |工具调用 |最大思维链: 256K | | \
 | |结构化输出 | | |
 |[doubao-seed-2-2-turbo-261215](https://ark.volcengine.com/region:cn-beijing/model/detail?name=doubao-seed-2-2-turbo) |深度思考 |上下文窗口: 1024K |最大 RPM: 30000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
-| |多模态理解 |最大输出: 256K | | \
+| |多模态理解 |最大输出: 256K |最大并发（每 1M TPM）: 30 | \
 | |工具调用 |最大思维链: 256K | | \
 | |结构化输出 | | |
 |[coze-2-2-turbo-261215](https://console.volcengine.com/ark/region:cn-beijing/model/detail?name=coze-2-2-turbo) |深度思考 |上下文窗口: 1024K |最大 RPM: 30000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
-| |多模态理解 |最大输出: 256K | | \
+| |多模态理解 |最大输出: 256K |最大并发（每 1M TPM）: 15 | \
 | |工具调用 |最大思维链: 256K | | \
 | |结构化输出 | | |
 |[doubao-seed-2-1-pro-260915](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seed-2-1-pro) |深度思考 |上下文窗口: 1024K |最大 RPM: 500 | \
