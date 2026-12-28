@@ -151,8 +151,9 @@ components:
         model:
           type: string
           description: 模型 ID
-          default: kimi-k3.1-pro
+          default: kimi-k3.2-flash
           enum:
+            - kimi-k3.2-flash
             - kimi-k3.1-pro
             - kimi-k3.1-pro-highspeed
             - kimi-k3

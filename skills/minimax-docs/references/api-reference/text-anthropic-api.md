@@ -169,7 +169,7 @@ for block in message.content:
 | `max_tokens` | 支持 | 最大生成 token 数。思考 token 也计入此上限，设置过小会导致 `stop_reason` 为 `max_tokens` 且无文本输出 |
 | `stream` | 支持 | 流式响应 |
 | `system` | 支持 | 系统提示词 |
-| `tool_choice` | 部分支持 | 工具选择策略，仅支持 `auto` |
+| `tool_choice` | 按模型而异 | 工具选择策略，支持 `auto`、`any`、`tool`、`none` 及 `disable_parallel_tool_use`。完整策略仅 `MiniMax-M4` 支持，其他模型仅支持 `auto`，详见下方 [工具选择控制](#tool-choice) |
 | `tools` | 支持 | 工具定义 |
 | `thinking` | 支持 | 控制 thinking 行为（`adaptive` / `enabled` / `disabled`），各模型差异见下方 [Thinking 控制](#thinking-控制) |
 | `output_config.effort` | 部分支持 | 调节思考深度（`low`、`medium`、`high`、`xhigh`、`max`，`DeepSeek-Flash` 另支持 `none`），详见[模型对比](https://platform.minimaxi.com/docs/guides/text-models-matrix.md) |
@@ -281,6 +281,43 @@ curl https://api.minimax.cn/anthropic/v1/messages \
     "output_config": { "effort": "max" },
     "messages": [{ "role": "user", "content": "Hi, how are you?" }]
   }'
+```
+
+### 工具选择控制（tool\_choice）
+
+仅 `MiniMax-M4` 支持完整的 `tool_choice` 工具选择策略；其他模型仅支持默认的 `auto` 行为，传入其他策略不生效。
+
+| 取值 | 说明 |
+| :- | :- |
+| `{"type": "auto"}` | 由模型自主决定是否调用工具（默认） |
+| `{"type": "any"}` | 强制模型至少调用一个 `tools` 中声明的工具（仅 `MiniMax-M4` 支持） |
+| `{"type": "tool", "name": "<tool_name>"}` | 强制模型调用指定名称的工具（仅 `MiniMax-M4` 支持） |
+| `{"type": "none"}` | 不调用任何工具（仅 `MiniMax-M4` 支持） |
+
+在 `auto`、`any`、`tool` 模式下，`MiniMax-M4` 还支持可选字段 `disable_parallel_tool_use: true`，限制单轮最多调用一个工具。
+
+> [!NOTE]
+>
+> 使用 `MiniMax-M4` 时，传入不支持的 `tool_choice`、`type: "tool"` 时 `name` 为空、使用 `any` / `tool` 但未在 `tools` 中声明对应工具，或将 `any` / `tool` 与 `thinking: {"type": "enabled"}` 同时使用，将返回参数错误（`2013`）。
+
+```python Python theme={null}
+message = client.messages.create(
+    model="MiniMax-M4",
+    max_tokens=2048,
+    messages=[{"role": "user", "content": "What is the weather in San Francisco?"}],
+    tools=[
+        {
+            "name": "get_weather",
+            "description": "Get weather of a location",
+            "input_schema": {
+                "type": "object",
+                "properties": {"location": {"type": "string"}},
+                "required": ["location"],
+            },
+        }
+    ],
+    tool_choice={"type": "tool", "name": "get_weather"},
+)
 ```
 
 ### Messages 字段支持

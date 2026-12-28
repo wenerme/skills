@@ -138,6 +138,29 @@ paths:
                     type: auto
                   output_config:
                     effort: max
+              工具选择:
+                value:
+                  model: MiniMax-M4
+                  max_tokens: 512
+                  output_config:
+                    effort: low
+                  messages:
+                    - role: user
+                      content: 旧金山现在天气怎么样？
+                  tools:
+                    - name: get_weather
+                      description: Get the current weather for a given location.
+                      input_schema:
+                        type: object
+                        properties:
+                          location:
+                            type: string
+                            description: The city and state/country, e.g. San Francisco, US
+                        required:
+                          - location
+                  tool_choice:
+                    type: tool
+                    name: get_weather
         required: true
       responses:
         '200':
@@ -340,162 +363,6 @@ paths:
                       cache_creation_input_tokens: 0
                       cache_read_input_tokens: 1894
                     stop_reason: end_turn
-                流式:
-                  value:
-                    - type: message_start
-                      message:
-                        id: 066a38a98a4ffbf5554a468fe0cbedf6
-                        type: message
-                        role: assistant
-                        content: []
-                        model: MiniMax-M4
-                        stop_reason: null
-                        stop_sequence: null
-                        usage:
-                          input_tokens: 0
-                          output_tokens: 0
-                          cache_creation_input_tokens: 0
-                          cache_read_input_tokens: 1365
-                    - type: ping
-                    - type: content_block_start
-                      index: 0
-                      content_block:
-                        type: thinking
-                        thinking: ''
-                    - type: content_block_delta
-                      index: 0
-                      delta:
-                        type: thinking_delta
-                        thinking: The user
-                    - type: content_block_delta
-                      index: 0
-                      delta:
-                        type: thinking_delta
-                        thinking: |2-
-                           is asking in Chinese what the content of this image is. Let me describe it in Chinese.
-
-                          The
-                    - type: content_block_delta
-                      index: 0
-                      delta:
-                        type: thinking_delta
-                        thinking: ' image shows a close-up portrait of a young girl with curly/wavy brown hair and bangs.'
-                    - type: content_block_delta
-                      index: 0
-                      delta:
-                        type: thinking_delta
-                        thinking: ' She has brown eyes and is smiling slightly at the camera. She''s wearing a cream/iv'
-                    - type: content_block_delta
-                      index: 0
-                      delta:
-                        type: thinking_delta
-                        thinking: >-
-                          ory colored dress with lace details and ruffles. The
-                          lighting is soft and warm, creating a classic
-                    - type: content_block_delta
-                      index: 0
-                      delta:
-                        type: thinking_delta
-                        thinking: ' portrait photography feel. The background is a neutral olive/grayish color, blurred to keep focus'
-                    - type: content_block_delta
-                      index: 0
-                      delta:
-                        type: thinking_delta
-                        thinking: ' on the subject.'
-                    - type: content_block_delta
-                      index: 0
-                      delta:
-                        type: signature_delta
-                        signature: >-
-                          6deea14a039646c64cff2cdc13db8e1aa093c3f7334bfd4941ee1eee8663b214
-                    - type: content_block_stop
-                      index: 0
-                    - type: content_block_start
-                      index: 1
-                      content_block:
-                        type: text
-                        text: ''
-                    - type: content_block_delta
-                      index: 1
-                      delta:
-                        type: text_delta
-                        text: 这张图片是一张温馨的儿童人像摄影作品，主要内容如下
-                    - type: content_block_delta
-                      index: 1
-                      delta:
-                        type: text_delta
-                        text: |-
-                          ：
-
-                          **人物：**
-                          - 一个大约5-7岁的小女孩
-                          - 有着卷曲蓬
-                    - type: content_block_delta
-                      index: 1
-                      delta:
-                        type: text_delta
-                        text: |-
-                          松的棕色头发，留着刘海
-                          - 有着明亮的棕色大眼睛
-                          - 微微
-                    - type: content_block_delta
-                      index: 1
-                      delta:
-                        type: text_delta
-                        text: |-
-                          带着甜美的微笑看向镜头
-
-                          **服装：**
-                          - 身穿一件米白色/象牙色的
-                    - type: content_block_delta
-                      index: 1
-                      delta:
-                        type: text_delta
-                        text: |-
-                          连衣裙
-                          - 衣领和肩部有精致的蕾丝花边和褶
-                    - type: content_block_delta
-                      index: 1
-                      delta:
-                        type: text_delta
-                        text: |-
-                          皱装饰
-
-                          **拍摄风格：**
-                          - 经典的近距离肖像构图
-                          - 柔和的暖色调
-                    - type: content_block_delta
-                      index: 1
-                      delta:
-                        type: text_delta
-                        text: |-
-                          光线，营造出温馨的氛围
-                          - 背景是模糊的橄榄灰色调，使人物更加突出
-                    - type: content_block_delta
-                      index: 1
-                      delta:
-                        type: text_delta
-                        text: |-
-
-                          - 整体呈现出专业的人像摄影质感，光影处理细腻
-
-                          这是一张
-                    - type: content_block_delta
-                      index: 1
-                      delta:
-                        type: text_delta
-                        text: 很有艺术感的儿童写真照，捕捉到了小女孩天真可爱的瞬间。
-                    - type: content_block_stop
-                      index: 1
-                    - type: message_delta
-                      delta:
-                        stop_reason: end_turn
-                      usage:
-                        input_tokens: 1251
-                        output_tokens: 264
-                        cache_creation_input_tokens: 0
-                        cache_read_input_tokens: 114
-                    - type: message_stop
                 工具调用:
                   value:
                     id: 066b13de1224099141792cd806ed4f56
@@ -522,6 +389,23 @@ paths:
                       output_tokens: 79
                       cache_creation_input_tokens: 0
                       cache_read_input_tokens: 397
+                    stop_reason: tool_use
+                工具选择:
+                  value:
+                    id: 07819bd7d2c6c6346b99751a010bbe4e
+                    type: message
+                    role: assistant
+                    model: MiniMax-M4
+                    content:
+                      - type: tool_use
+                        id: call_function_9joyqikudrmq_1
+                        name: get_weather
+                        input:
+                          location: San Francisco, US
+                    usage:
+                      input_tokens: 4
+                      output_tokens: 31
+                      cache_read_input_tokens: 496
                     stop_reason: tool_use
             text/event-stream:
               schema:
@@ -682,6 +566,71 @@ paths:
                         output_tokens: 264
                         cache_creation_input_tokens: 0
                         cache_read_input_tokens: 114
+                    - type: message_stop
+                流式工具调用:
+                  value:
+                    - type: message_start
+                      message:
+                        id: 066b13de1224099141792cd806ed4f56
+                        type: message
+                        role: assistant
+                        content: []
+                        model: MiniMax-M4
+                        stop_reason: null
+                        stop_sequence: null
+                        usage:
+                          input_tokens: 14
+                          output_tokens: 0
+                          cache_creation_input_tokens: 0
+                          cache_read_input_tokens: 397
+                    - type: ping
+                    - type: content_block_start
+                      index: 0
+                      content_block:
+                        type: thinking
+                        thinking: ''
+                    - type: content_block_delta
+                      index: 0
+                      delta:
+                        type: thinking_delta
+                        thinking: >-
+                          The user is asking about the current weather in San
+                          Francisco. I should call the get_weather tool.
+                    - type: content_block_delta
+                      index: 0
+                      delta:
+                        type: signature_delta
+                        signature: >-
+                          ca8010ef1c5606561a17158c090bd20f33a8a8ac5f3b6cfb4326408395cbff39
+                    - type: content_block_stop
+                      index: 0
+                    - type: content_block_start
+                      index: 1
+                      content_block:
+                        type: tool_use
+                        id: call_function_debp7sfnk20c_1
+                        name: get_weather
+                        input: {}
+                    - type: content_block_delta
+                      index: 1
+                      delta:
+                        type: input_json_delta
+                        partial_json: '{"location":'
+                    - type: content_block_delta
+                      index: 1
+                      delta:
+                        type: input_json_delta
+                        partial_json: ' "San Francisco, US"}'
+                    - type: content_block_stop
+                      index: 1
+                    - type: message_delta
+                      delta:
+                        stop_reason: tool_use
+                      usage:
+                        input_tokens: 14
+                        output_tokens: 79
+                        cache_creation_input_tokens: 0
+                        cache_read_input_tokens: 397
                     - type: message_stop
         '400':
           description: 请求参数非法（必填缺失、type 不在白名单、tool_use.input 非 JSON 对象等）
@@ -947,96 +896,18 @@ components:
         usage:
           $ref: '#/components/schemas/Usage'
     StreamEvent:
-      type: object
-      description: ''
-      required:
-        - type
-      properties:
-        type:
-          type: string
-          description: |-
-            事件类型：
-            - `message_start`: 消息开始，包含完整的消息元数据
-            - `ping`: 心跳事件
-            - `content_block_start`: 内容块开始
-            - `content_block_delta`: 内容块增量更新
-            - `content_block_stop`: 内容块结束
-            - `message_delta`: 消息级别的增量更新（如 stop_reason）
-            - `message_stop`: 消息结束
-          enum:
-            - message_start
-            - ping
-            - content_block_start
-            - content_block_delta
-            - content_block_stop
-            - message_delta
-            - message_stop
-        message:
-          type: object
-          description: 消息对象（`type` 为 `message_start` 时返回）
-          properties:
-            id:
-              type: string
-              description: 消息的唯一 ID
-            type:
-              type: string
-              enum:
-                - message
-            role:
-              type: string
-              enum:
-                - assistant
-            content:
-              type: array
-              description: 内容块列表，初始为空数组
-              items:
-                $ref: '#/components/schemas/ResponseContentBlock'
-            model:
-              type: string
-              description: 模型 ID
-            stop_reason:
-              type: string
-              nullable: true
-              description: 停止原因，流式开始时为 null
-            stop_sequence:
-              type: string
-              nullable: true
-              description: 停止序列，流式开始时为 null
-            usage:
-              $ref: '#/components/schemas/Usage'
-        index:
-          type: integer
-          description: >-
-            内容块的索引（`content_block_start`、`content_block_delta`、`content_block_stop`
-            时返回）
-        content_block:
-          $ref: '#/components/schemas/ResponseContentBlock'
-          description: 内容块对象（`type` 为 `content_block_start` 时返回）
-        delta:
-          type: object
-          description: 增量更新内容（`content_block_delta` 或 `message_delta` 时返回）
-          properties:
-            type:
-              type: string
-              description: 增量类型，例如 text_delta、thinking_delta 或 signature_delta。
-              enum:
-                - text_delta
-                - thinking_delta
-                - signature_delta
-            text:
-              type: string
-              description: 增量文本内容
-            stop_reason:
-              type: string
-              description: 模型停止生成的原因。
-              enum:
-                - end_turn
-                - max_tokens
-                - tool_use
-                - pause_turn
-        usage:
-          $ref: '#/components/schemas/Usage'
-          description: Token 使用情况（`message_delta` 时返回）
+      description: >-
+        流式响应（SSE）事件体，按顶层 `type` 区分。其中 `content_block_delta` 的 `delta` 字段随
+        `delta.type` 变化（并非总含 `text`），`message_delta` 的 `delta` 仅承载消息级更新。
+      oneOf:
+        - $ref: '#/components/schemas/MessageStartEvent'
+        - $ref: '#/components/schemas/PingEvent'
+        - $ref: '#/components/schemas/ContentBlockStartEvent'
+        - $ref: '#/components/schemas/ContentBlockDeltaEvent'
+        - $ref: '#/components/schemas/ContentBlockStopEvent'
+        - $ref: '#/components/schemas/MessageDeltaEvent'
+        - $ref: '#/components/schemas/MessageStopEvent'
+        - $ref: '#/components/schemas/ErrorResponse'
     ErrorResponse:
       type: object
       description: >-
@@ -1125,13 +996,34 @@ components:
         - input_schema
     ToolChoice:
       type: object
-      description: 工具选择策略。仅支持 `auto`，由模型自动判断是否调用工具。
+      description: >-
+        工具选择策略。完整策略（`auto`、`any`、`tool`、`none` 及 `disable_parallel_tool_use`）仅
+        `MiniMax-M4` 支持；其他模型仅支持默认的 `auto` 行为，传入其他策略不生效。使用 `MiniMax-M4` 时，传入不支持的
+        `tool_choice`、`type: "tool"` 时 `name` 为空、使用 `any`/`tool` 但未在 `tools`
+        中声明对应工具，或将 `any`/`tool` 与 `thinking.type: "enabled"`
+        同时使用，将返回参数错误（`2013`）。
       properties:
         type:
           type: string
           enum:
             - auto
-          description: 工具选择类型。
+            - any
+            - tool
+            - none
+          description: >-
+            工具选择类型：`auto`（由模型自主决定，默认）、`any`（强制至少调用一个已声明工具，仅 `MiniMax-M4`
+            支持）、`tool`（强制调用 `name` 指定的工具，仅 `MiniMax-M4` 支持）、`none`（不调用任何工具，仅
+            `MiniMax-M4` 支持）。
+        name:
+          type: string
+          description: >-
+            要强制调用的工具名称。仅当 `type` 为 `tool` 时必填，且须在 `tools` 中已声明（仅 `MiniMax-M4`
+            支持）。
+        disable_parallel_tool_use:
+          type: boolean
+          description: >-
+            是否禁用并行工具调用，默认 `false`。设为 `true` 时限制单轮最多调用一个工具，适用于 `type` 为
+            `auto`、`any`、`tool`（仅 `MiniMax-M4` 支持）。
       required:
         - type
     ResponseContentBlock:
@@ -1187,6 +1079,154 @@ components:
         cache_read_input_tokens:
           type: integer
           description: 命中 prompt cache 的输入 token 数。
+    MessageStartEvent:
+      type: object
+      title: message_start
+      description: 消息开始事件，包含初始消息元数据与空 `content` 数组。
+      required:
+        - type
+        - message
+      properties:
+        type:
+          type: string
+          enum:
+            - message_start
+          description: 固定为 `message_start`。
+        message:
+          type: object
+          description: 初始消息对象。
+          properties:
+            id:
+              type: string
+              description: 消息的唯一 ID
+            type:
+              type: string
+              enum:
+                - message
+            role:
+              type: string
+              enum:
+                - assistant
+            content:
+              type: array
+              description: 内容块列表，初始为空数组
+              items:
+                $ref: '#/components/schemas/ResponseContentBlock'
+            model:
+              type: string
+              description: 模型 ID
+            stop_reason:
+              type: string
+              nullable: true
+              description: 停止原因，流式开始时为 null
+            stop_sequence:
+              type: string
+              nullable: true
+              description: 停止序列，流式开始时为 null
+            usage:
+              $ref: '#/components/schemas/Usage'
+    PingEvent:
+      type: object
+      title: ping
+      description: 心跳事件。
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - ping
+          description: 固定为 `ping`。
+    ContentBlockStartEvent:
+      type: object
+      title: content_block_start
+      description: 内容块开始事件。
+      required:
+        - type
+        - index
+        - content_block
+      properties:
+        type:
+          type: string
+          enum:
+            - content_block_start
+          description: 固定为 `content_block_start`。
+        index:
+          type: integer
+          description: 内容块的索引。
+        content_block:
+          $ref: '#/components/schemas/ResponseContentBlock'
+          description: 内容块初始对象。
+    ContentBlockDeltaEvent:
+      type: object
+      title: content_block_delta
+      description: >-
+        内容块增量更新事件。`delta` 的具体字段取决于 `delta.type`：`text_delta` 含
+        `text`、`thinking_delta` 含 `thinking`、`signature_delta` 含
+        `signature`、`input_json_delta` 含 `partial_json`。
+      required:
+        - type
+        - index
+        - delta
+      properties:
+        type:
+          type: string
+          enum:
+            - content_block_delta
+          description: 固定为 `content_block_delta`。
+        index:
+          type: integer
+          description: 内容块的索引。
+        delta:
+          $ref: '#/components/schemas/ContentBlockDelta'
+          description: 内容块增量对象，不同 `type` 对应的载荷字段不同。
+    ContentBlockStopEvent:
+      type: object
+      title: content_block_stop
+      description: 内容块结束事件。
+      required:
+        - type
+        - index
+      properties:
+        type:
+          type: string
+          enum:
+            - content_block_stop
+          description: 固定为 `content_block_stop`。
+        index:
+          type: integer
+          description: 结束的内容块索引。
+    MessageDeltaEvent:
+      type: object
+      title: message_delta
+      description: 消息级增量更新事件，包含最终停止原因与累计 Token 用量。
+      required:
+        - type
+        - delta
+      properties:
+        type:
+          type: string
+          enum:
+            - message_delta
+          description: 固定为 `message_delta`。
+        delta:
+          $ref: '#/components/schemas/MessageDelta'
+          description: 消息级增量更新内容（不含 `type` 或 `text` 等内容块增量字段）。
+        usage:
+          $ref: '#/components/schemas/Usage'
+          description: Token 使用情况。
+    MessageStopEvent:
+      type: object
+      title: message_stop
+      description: 消息结束事件。
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - message_stop
+          description: 固定为 `message_stop`。
     RequestContentBlock:
       type: object
       description: 请求消息中可用的内容块，支持文本、图片、视频和工具相关块。thinking 仅在多轮对话中将上一轮 assistant 输出原样回带时使用。
@@ -1300,6 +1340,26 @@ components:
           description: 回带的 thinking 内容签名，多轮续写时需要原样回带。
         cache_control:
           $ref: '#/components/schemas/CacheControl'
+    ContentBlockDelta:
+      description: 内容块增量载荷，按 `type` 区分以下 4 种互斥结构。
+      oneOf:
+        - $ref: '#/components/schemas/TextDelta'
+        - $ref: '#/components/schemas/ThinkingDelta'
+        - $ref: '#/components/schemas/SignatureDelta'
+        - $ref: '#/components/schemas/InputJsonDelta'
+    MessageDelta:
+      type: object
+      title: message_delta
+      description: 消息级增量载荷。
+      properties:
+        stop_reason:
+          type: string
+          description: 模型停止生成的原因。
+          enum:
+            - end_turn
+            - max_tokens
+            - tool_use
+            - pause_turn
     MediaSource:
       type: object
       description: 图片或视频内容块的媒体来源。
@@ -1363,6 +1423,72 @@ components:
           description: 图片或视频帧最长边像素约束。
       required:
         - type
+    TextDelta:
+      type: object
+      title: text_delta
+      description: 文本内容块的增量片段（对应 `content_block.type = "text"`）。
+      required:
+        - type
+        - text
+      properties:
+        type:
+          type: string
+          enum:
+            - text_delta
+          description: 固定为 `text_delta`。
+        text:
+          type: string
+          description: 增量文本内容。
+    ThinkingDelta:
+      type: object
+      title: thinking_delta
+      description: 思考内容块的增量片段（对应 `content_block.type = "thinking"`）。
+      required:
+        - type
+        - thinking
+      properties:
+        type:
+          type: string
+          enum:
+            - thinking_delta
+          description: 固定为 `thinking_delta`。
+        thinking:
+          type: string
+          description: 增量思考内容。
+    SignatureDelta:
+      type: object
+      title: signature_delta
+      description: 思考内容块的签名增量（在 `thinking` 块结束前下发，多轮对话回带 `thinking` 块时需原样保留）。
+      required:
+        - type
+        - signature
+      properties:
+        type:
+          type: string
+          enum:
+            - signature_delta
+          description: 固定为 `signature_delta`。
+        signature:
+          type: string
+          description: 思考内容块的签名字符串。
+    InputJsonDelta:
+      type: object
+      title: input_json_delta
+      description: >-
+        工具调用参数的 JSON 增量片段（对应 `content_block.type =
+        "tool_use"`）。客户端需按顺序拼接同一内容块的所有 `partial_json` 后再解析完整 JSON。
+      required:
+        - type
+        - partial_json
+      properties:
+        type:
+          type: string
+          enum:
+            - input_json_delta
+          description: 固定为 `input_json_delta`。
+        partial_json:
+          type: string
+          description: 工具输入参数的 JSON 字符串片段。
   securitySchemes:
     bearerAuth:
       type: http

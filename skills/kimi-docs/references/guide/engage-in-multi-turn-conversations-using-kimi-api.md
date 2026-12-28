@@ -12,7 +12,7 @@ agent:
 
 与 Kimi 智能助手不同，Kimi API 是 **无状态** 的，本身没有记忆功能：多次请求之间，模型不知道你前一次请求的内容，也不会记住任何上下文——上一次你告诉它今年 27 岁，下一次请求它并不知情。要实现多轮对话，需要手动维护每次请求的上下文（Context），把历史消息随下一次请求一起发送，让模型能看到此前聊过的内容。
 
-本页示例默认使用最新模型 `kimi-k3.1-pro`。K3.1 Pro 使用请求顶层 `reasoning_effort` 配置推理强度（支持 `"low"` / `"high"` / `"max"`，默认 `"max"`）。换用 `kimi-k3.1-pro-highspeed` 等其他模型时，需要替换 `model` 字段，并根据模型支持情况调整参数配置，详见[模型参数参考](../api/models-overview.md)。
+本页示例默认使用旗舰模型 `kimi-k3.1-pro`。K3.1 Pro 使用请求顶层 `reasoning_effort` 配置推理强度（支持 `"low"` / `"high"` / `"max"`，默认 `"max"`）。换用 `kimi-k3.1-pro-highspeed` 等其他模型时，需要替换 `model` 字段，并根据模型支持情况调整参数配置，详见[模型参数参考](../api/models-overview.md)。
 
 ## 用 messages 列表为模型补上记忆
 

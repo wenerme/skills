@@ -104,13 +104,48 @@ components:
           items:
             $ref: '#/components/schemas/Tool'
         tool_choice:
-          type: string
-          enum:
-            - auto
-          description: 工具选择策略：`auto` 表示由模型自动判断是否调用工具
+          description: >-
+            工具选择策略。完整策略（`none`、`auto`、`required` 及指定函数 `{"type": "function",
+            "name": "..."}`）仅 `MiniMax-M4` 支持；其他模型仅支持默认的 `auto` 行为，传入其他值不生效。使用
+            `MiniMax-M4` 时，传入不支持的 `tool_choice` 值、函数名为空，或使用 `required`/指定函数但未在
+            `tools` 中声明对应函数，将返回参数错误（`2013`）。
+          oneOf:
+            - title: 模式字符串
+              type: string
+              enum:
+                - none
+                - auto
+                - required
+              description: >-
+                `none`：不调用任何工具，直接生成回复（仅 `MiniMax-M4`
+                支持）；`auto`：由模型自主决定是否调用工具（默认）；`required`：强制模型至少调用一个 `tools`
+                中声明的函数工具（仅 `MiniMax-M4` 支持）。
+            - title: 指定函数
+              type: object
+              description: 强制模型调用指定名称的函数工具（扁平结构，仅 `MiniMax-M4` 支持）。该函数必须在 `tools` 中已声明。
+              required:
+                - type
+                - name
+              properties:
+                type:
+                  type: string
+                  enum:
+                    - function
+                  description: 固定为 `function`。
+                name:
+                  type: string
+                  description: 要强制调用的函数名称，须在 `tools` 中已声明。
+        parallel_tool_calls:
+          type: boolean
+          default: true
+          description: >-
+            是否允许模型在单轮回复中并行调用多个工具，默认 `true`。设为 `false` 时限制单轮最多调用一个工具（当
+            `tool_choice` 为 `none` 时不生效）。仅 `MiniMax-M4` 支持；其他模型传入会被忽略。
         text:
           type: object
-          description: 输出格式控制
+          description: >-
+            输出格式控制。`json_object` 模式仅 `MiniMax-M4` 支持，开启后约束模型输出合法的 JSON 对象；其他模型传入
+            `json_object` 会被忽略。
           properties:
             format:
               type: object
@@ -119,8 +154,11 @@ components:
                   type: string
                   enum:
                     - text
+                    - json_object
                   default: text
-                  description: 输出格式类型
+                  description: >-
+                    输出格式类型：`text` 为默认文本输出；`json_object` 为 JSON 对象输出（仅
+                    `MiniMax-M4` 支持）。
         reasoning:
           type: object
           description: >-

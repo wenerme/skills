@@ -16,13 +16,14 @@ agent:
 
 本页使用以下思考模型：
 
+* **`kimi-k3.2-flash`**：支持 1M token 上下文，始终进行推理且保留式思考（Preserved Thinking）始终开启；通过顶层 `reasoning_effort` 配置推理强度，支持 `"low"` / `"medium"` / `"high"` / `"xhigh"` / `"max"`（默认 `"max"`）。
 * **`kimi-k3.1-pro`**：旗舰思考模型，始终进行推理且保留式思考（Preserved Thinking）始终开启，并可能返回 `reasoning_content`；请求通过顶层 `reasoning_effort` 配置推理强度，支持 `"low"` / `"high"` / `"max"`（默认 `"max"`）。
 * **`kimi-k3`**：支持 1M token 上下文，思考行为与 K3.1 Pro 一致。
 
-| 请求字段 | `kimi-k3.1-pro` | `kimi-k3` |
-| - | - | - |
-| `reasoning_effort` | `"low"` / `"high"` / `"max"`（默认 `"max"`） | `"low"` / `"high"` / `"max"`（默认 `"max"`） |
-| `thinking` | 不支持 | 不支持 |
+| 请求字段 | `kimi-k3.2-flash` | `kimi-k3.1-pro` | `kimi-k3` |
+| - | - | - | - |
+| `reasoning_effort` | `"low"` / `"medium"` / `"high"` / `"xhigh"` / `"max"`（默认 `"max"`） | `"low"` / `"high"` / `"max"`（默认 `"max"`） | `"low"` / `"high"` / `"max"`（默认 `"max"`） |
+| `thinking` | 不支持 | 不支持 | 不支持 |
 
 如果您使用 kimi api 进行基准测试，请参考这篇 [基准测试最佳实践](benchmark-best-practice.md)
 
@@ -75,9 +76,9 @@ agent:
 
 ## 控制思考行为
 
-### K3.1 Pro：用 `reasoning_effort` 调节推理强度
+### K3 系列模型：用 `reasoning_effort` 调节推理强度
 
-`kimi-k3.1-pro` 始终进行推理，不支持 `thinking` 参数。通过请求顶层 `reasoning_effort` 调节推理强度，支持 `"low"` / `"high"` / `"max"` 三档（默认 `"max"`），用法与示例见[推理强度](use-reasoning-effort.md)。
+K3 系列模型始终进行推理，不支持 `thinking` 参数。通过请求顶层 `reasoning_effort` 调节推理强度，`kimi-k3` 和 `kimi-k3.1-pro`（含高速版）支持 `"low"` / `"high"` / `"max"` 三档，`kimi-k3.2-flash` 额外支持 `"medium"` 和 `"xhigh"` 共五档，默认值均为 `"max"`。用法与示例见 [推理强度](use-reasoning-effort.md)。
 
 ## 从响应中读取 reasoning\_content
 
@@ -92,9 +93,9 @@ agent:
 
 思考模型支持通过深度推理进行多步工具调用，进而完成复杂任务。为确保最佳效果，**使用思考模型时请务必按以下方式配置调用：**
 
-* 单轮任务和多轮对话中，均应原样回传完整 assistant message，包括 `reasoning_content`。`kimi-k3.1-pro` 和 `kimi-k3` 始终启用 Preserved Thinking。
+* 单轮任务和多轮对话中，均应原样回传完整 assistant message，包括 `reasoning_content`，详见下方 [保留式思考](#preserved-thinking)。
 * 设置 `max_tokens>=16000` 以避免无法输出完整的 `reasoning_content` 和 `content`。
-* **无需设置 `temperature`。** `kimi-k3.1-pro` 和 `kimi-k3` 的 `temperature` 固定为 `1.0`，请勿显式传入（详见[模型参数参考](../api/models-overview.md)）。
+* **无需设置 `temperature`。** K3 系列模型的 `temperature` 固定为 `1.0`，请勿显式传入（详见[模型参数参考](../api/models-overview.md)）。
 * 使用流式输出（`stream=True`）：思考模型的输出内容包含了 `reasoning_content`，相比普通模型其输出内容更多，启用流式输出能获得更好的用户体验，同时一定程度避免网络超时问题。
 
 ### 完整示例：生成今日新闻报告
@@ -305,7 +306,7 @@ client.close()
 
 保留式思考指在多轮对话中，把历史轮次的 `reasoning_content` 一并透传给模型，让模型在本轮推理时能延续之前的思考脉络。
 
-`kimi-k3.1-pro` 和 `kimi-k3` 始终启用 Preserved Thinking。多轮对话和工具调用中，请把 API 返回的完整 assistant message 原样追加到 `messages`，包括 `reasoning_content`，不要只保留最终回答文本。
+K3 系列模型始终启用 Preserved Thinking。多轮对话和工具调用中，请把 API 返回的完整 assistant message 原样追加到 `messages`，包括 `reasoning_content`，不要只保留最终回答文本。
 
 > [!WARNING]
 >
@@ -315,7 +316,7 @@ client.close()
 
 ### Q1: 为什么需要保留 `reasoning_content`？
 
-A: 保留 `reasoning_content` 可以确保多步推理的连贯性，特别是在工具调用过程中。对 K3.1 Pro 和 K3，多轮对话和工具调用都必须把 API 返回的完整 assistant message 原样回传到 `messages`。
+A: 保留 `reasoning_content` 可以确保多步推理的连贯性，特别是在工具调用过程中。对 K3 系列模型，多轮对话和工具调用都必须把 API 返回的完整 assistant message 原样回传到 `messages`。
 
 ### Q2: `reasoning_content` 会消耗额外的 token 吗？
 

@@ -246,7 +246,7 @@ Agent finished.
 <span id="full_script"></span>
 ## 完整脚本
 
-将上面 4 步合并为一个可直接运行的脚本，开头加 `set -euo pipefail`，任一步失败立即终止。
+将上面 4 步合并为一个可直接运行的脚本，开头加 `set -euo pipefail`，任一步失败立即终止。脚本不会删除本次创建的 Agent、Environment 和 Session。
 
 **用法：**
 
@@ -403,6 +403,12 @@ trap - EXIT
 
 ### SDK 完整示例
 
+SDK 示例与上方的 cURL 完整脚本一致，运行结束后会保留本次创建的 Session、Environment 和 Agent，便于在控制台查看结果或继续复用。
+
+需要清理时，按 Session、Agent、Environment 的顺序删除，删除前确认资源不再需要。删除 Session 会永久移除 Session 记录、所有事件和内置沙箱；删除 Agent 或 Environment 后无法恢复。
+
+删除影响详情参见 [数据保留与删除影响](https://ark.volcengine.com/docs/manage-session#checkpoint-retention)。
+
 **选项：Python**
 
 ```Python
@@ -439,59 +445,54 @@ session = client.sessions.create(
     title="Quickstart session",
 )
 
-try:
-    stream_url = "https://ark.cn-beijing.volces.com/api/v3/sessions/{}/events/stream".format(session.id)
-    stream_headers = {
-        "Authorization": "Bearer {}".format(os.environ["ARK_API_KEY"]),
-        "Accept": "text/event-stream",
-    }
-    with httpx.stream(
-        "GET", stream_url, headers=stream_headers, timeout=None
-    ) as response:
-        response.raise_for_status()
-        lines = response.iter_lines()
-        for line in lines:
-            if line == ": ready":
-                break
-        else:
-            raise RuntimeError("SSE stream closed before it was ready.")
+stream_url = "https://ark.cn-beijing.volces.com/api/v3/sessions/{}/events/stream".format(session.id)
+stream_headers = {
+    "Authorization": "Bearer {}".format(os.environ["ARK_API_KEY"]),
+    "Accept": "text/event-stream",
+}
+with httpx.stream(
+    "GET", stream_url, headers=stream_headers, timeout=None
+) as response:
+    response.raise_for_status()
+    lines = response.iter_lines()
+    for line in lines:
+        if line == ": ready":
+            break
+    else:
+        raise RuntimeError("SSE stream closed before it was ready.")
 
-        client.sessions.events.send(
-            session.id,
-            events=[
-                {
-                    "type": "user.message",
-                    "content": [
-                        {
-                            "type": "text",
-                            "text": "用 Python 输出前 20 个斐波那契数。",
-                        }
-                    ],
-                }
-            ],
-        )
+    client.sessions.events.send(
+        session.id,
+        events=[
+            {
+                "type": "user.message",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": "用 Python 输出前 20 个斐波那契数。",
+                    }
+                ],
+            }
+        ],
+    )
 
-        agent_finished = False
-        for line in lines:
-            if not line.startswith("data:"):
-                continue
-            data = line.removeprefix("data:").strip()
-            if not data:
-                continue
-            event = json.loads(data)
-            print(event)
-            if event["type"] in {
-                "session.status_idle",
-                "session.status_terminated",
-            }:
-                agent_finished = True
-                break
-        if not agent_finished:
-            raise RuntimeError("SSE stream closed before the Agent finished.")
-finally:
-    client.sessions.delete(session.id)
-    client.environments.delete(environment.id)
-    client.agents.delete(agent.id)
+    agent_finished = False
+    for line in lines:
+        if not line.startswith("data:"):
+            continue
+        data = line.removeprefix("data:").strip()
+        if not data:
+            continue
+        event = json.loads(data)
+        print(event)
+        if event["type"] in {
+            "session.status_idle",
+            "session.status_terminated",
+        }:
+            agent_finished = True
+            break
+    if not agent_finished:
+        raise RuntimeError("SSE stream closed before the Agent finished.")
 ```
 
 **选项：Go**
@@ -550,9 +551,6 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	defer client.DeleteAgent(ctx, agent.ID)
-	defer client.DeleteEnvironment(ctx, environment.ID)
-	defer client.DeleteSession(ctx, session.ID)
 
 	content := sessionmodel.ManagedAgentsMessageContentBlock{
 		OneOf: sessionmodel.NewManagedAgentsTextBlockManagedAgentsMessageContentBlockSum(
@@ -703,7 +701,7 @@ public class ManagedAgentsQuickStart {
                     }
                     String data = line.substring(5).trim();
                     System.out.println(data);
-                    // 用顶层 type 字段判定终态，避免子串匹配误命中 Agent 回复文本
+                    // Match the top-level type field to detect terminal states and avoid matching Agent reply text by substring
                     if (data.contains("\"type\":\"session.status_idle\"")
                             || data.contains("\"type\":\"session.status_terminated\"")) {
                         agentFinished = true;
@@ -716,9 +714,6 @@ public class ManagedAgentsQuickStart {
                 }
             }
         } finally {
-            service.deleteSession(session.getId());
-            service.deleteEnvironment(environment.getId());
-            service.deleteAgent(agent.getId());
             service.shutdownExecutor();
         }
     }

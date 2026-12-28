@@ -178,6 +178,66 @@
                     ],
                     "reasoning_effort": "max"
                   }
+                },
+                "JSON 模式": {
+                  "value": {
+                    "model": "MiniMax-M4",
+                    "reasoning_effort": "low",
+                    "max_completion_tokens": 512,
+                    "messages": [
+                      {
+                        "role": "system",
+                        "content": "你是一个严格输出 JSON 格式结果的助手。"
+                      },
+                      {
+                        "role": "user",
+                        "content": "请用 JSON 返回法国的首都和货币。"
+                      }
+                    ],
+                    "response_format": {
+                      "type": "json_object"
+                    }
+                  }
+                },
+                "工具选择": {
+                  "value": {
+                    "model": "MiniMax-M4",
+                    "reasoning_effort": "low",
+                    "max_completion_tokens": 512,
+                    "messages": [
+                      {
+                        "role": "user",
+                        "content": "旧金山现在天气怎么样？"
+                      }
+                    ],
+                    "tools": [
+                      {
+                        "type": "function",
+                        "function": {
+                          "name": "get_weather",
+                          "description": "Get the current weather for a given location.",
+                          "parameters": {
+                            "type": "object",
+                            "properties": {
+                              "location": {
+                                "type": "string",
+                                "description": "The city and state/country, e.g. San Francisco, US"
+                              }
+                            },
+                            "required": [
+                              "location"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "tool_choice": {
+                      "type": "function",
+                      "function": {
+                        "name": "get_weather"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -310,333 +370,6 @@
                       }
                     }
                   },
-                  "流式": {
-                    "value": [
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "index": 0,
-                            "delta": {
-                              "reasoning_content": "The user",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      },
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "index": 0,
-                            "delta": {
-                              "reasoning_content": " is asking in Chinese what the content of this image is. Let me describe the image in detail.",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      },
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "index": 0,
-                            "delta": {
-                              "content": "这张图片是一个小女孩的肖像特写照片。\n\n**图片内容描述：**\n\n- **",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      },
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "index": 0,
-                            "delta": {
-                              "content": "人物**：照片中是一个大约3-5岁的小女孩，她正面面对镜头\n",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      },
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "index": 0,
-                            "delta": {
-                              "content": "- **外貌特征**：\n  - 棕色的波浪卷发，前面有",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      },
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "index": 0,
-                            "delta": {
-                              "content": "齐刘海，头发似乎在顶部扎了起来\n  - 大大的浅褐色/",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      },
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "index": 0,
-                            "delta": {
-                              "content": "榛色眼睛，眼神清澈明亮\n  - 皮肤白皙，脸颊微微泛红\n ",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      },
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "index": 0,
-                            "delta": {
-                              "content": " - 嘴角带着温柔、腼腆的微笑\n- **服装**：身穿一件白色",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      },
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "index": 0,
-                            "delta": {
-                              "content": "或米色的连衣裙，肩部有精致的蕾丝褶皱装饰，领口也",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      },
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "index": 0,
-                            "delta": {
-                              "content": "带有蕾丝花边\n- **背景**：背景是柔和的暖灰色调，营造出温馨",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      },
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "index": 0,
-                            "delta": {
-                              "content": "的氛围\n- **光线**：采用了柔和的暖色调光线，类似于经典肖像画的",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      },
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "index": 0,
-                            "delta": {
-                              "content": "打光方式（类似伦勃朗光），光从一侧照在女孩脸上",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      },
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "index": 0,
-                            "delta": {
-                              "content": "，突出了她的面部轮廓和发丝的光泽\n- **整体风格**：照片具有油画般的质感",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      },
-                      {
-                        "id": "066a2db7cb70134c45f5d6443d434c2c",
-                        "choices": [
-                          {
-                            "finish_reason": "stop",
-                            "index": 0,
-                            "delta": {
-                              "content": "，色彩温暖，是一张非常经典的儿童肖像摄影作品",
-                              "role": "assistant",
-                              "name": "MiniMax AI",
-                              "audio_content": ""
-                            }
-                          }
-                        ],
-                        "created": 1780153015,
-                        "model": "MiniMax-M4",
-                        "object": "chat.completion.chunk",
-                        "usage": null,
-                        "input_sensitive": false,
-                        "output_sensitive": false,
-                        "input_sensitive_type": 0,
-                        "output_sensitive_type": 0,
-                        "output_sensitive_int": 0
-                      }
-                    ]
-                  },
                   "工具调用": {
                     "value": {
                       "id": "066b13db03518f86c2e3c9b073c04272",
@@ -674,6 +407,96 @@
                         "completion_tokens": 66,
                         "prompt_tokens_details": {
                           "cached_tokens": 114
+                        }
+                      },
+                      "input_sensitive": false,
+                      "output_sensitive": false,
+                      "input_sensitive_type": 0,
+                      "output_sensitive_type": 0,
+                      "output_sensitive_int": 0,
+                      "base_resp": {
+                        "status_code": 0,
+                        "status_msg": ""
+                      }
+                    }
+                  },
+                  "JSON 模式": {
+                    "value": {
+                      "id": "07819bd3f5ec07f05db7bc2e4c8066ea",
+                      "choices": [
+                        {
+                          "finish_reason": "stop",
+                          "index": 0,
+                          "message": {
+                            "content": "{\"首都\":\"巴黎\",\"货币\":\"欧元\"}",
+                            "role": "assistant",
+                            "name": "MiniMax AI",
+                            "audio_content": "",
+                            "reasoning_content": "We need answer Chinese JSON. Capital Paris, currency euro. Strict single object."
+                          }
+                        }
+                      ],
+                      "created": 1798465747,
+                      "model": "MiniMax-M4",
+                      "object": "chat.completion",
+                      "usage": {
+                        "total_tokens": 272,
+                        "total_characters": 0,
+                        "prompt_tokens": 245,
+                        "completion_tokens": 27,
+                        "completion_tokens_details": {
+                          "reasoning_tokens": 18
+                        },
+                        "prompt_tokens_details": {
+                          "cached_tokens": 180
+                        }
+                      },
+                      "input_sensitive": false,
+                      "output_sensitive": false,
+                      "input_sensitive_type": 0,
+                      "output_sensitive_type": 0,
+                      "output_sensitive_int": 0,
+                      "base_resp": {
+                        "status_code": 0,
+                        "status_msg": ""
+                      }
+                    }
+                  },
+                  "工具选择": {
+                    "value": {
+                      "id": "0781b11792a197ef312cb1b388375d5a",
+                      "choices": [
+                        {
+                          "finish_reason": "tool_calls",
+                          "index": 0,
+                          "message": {
+                            "role": "assistant",
+                            "name": "MiniMax AI",
+                            "tool_calls": [
+                              {
+                                "id": "call_function_8m8pir5e7wus_1",
+                                "type": "function",
+                                "function": {
+                                  "name": "get_weather",
+                                  "arguments": "{\"location\": \"San Francisco, US\"}"
+                                },
+                                "index": 0
+                              }
+                            ],
+                            "audio_content": ""
+                          }
+                        }
+                      ],
+                      "created": 1798471191,
+                      "model": "MiniMax-M4",
+                      "object": "chat.completion",
+                      "usage": {
+                        "total_tokens": 531,
+                        "total_characters": 0,
+                        "prompt_tokens": 500,
+                        "completion_tokens": 31,
+                        "prompt_tokens_details": {
+                          "cached_tokens": 496
                         }
                       },
                       "input_sensitive": false,
@@ -1018,6 +841,127 @@
                         "input_sensitive_type": 0,
                         "output_sensitive_type": 0,
                         "output_sensitive_int": 0
+                      },
+                      {
+                        "id": "066a2db7cb70134c45f5d6443d434c2c",
+                        "choices": [],
+                        "created": 1780153015,
+                        "model": "MiniMax-M4",
+                        "object": "chat.completion.chunk",
+                        "usage": {
+                          "total_tokens": 1528,
+                          "prompt_tokens": 1251,
+                          "completion_tokens": 277,
+                          "prompt_tokens_details": {
+                            "cached_tokens": 114
+                          },
+                          "completion_tokens_details": {
+                            "reasoning_tokens": 70
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "流式工具调用": {
+                    "value": [
+                      {
+                        "id": "066b13db03518f86c2e3c9b073c04272",
+                        "choices": [
+                          {
+                            "index": 0,
+                            "delta": {
+                              "role": "assistant",
+                              "reasoning_content": "The user is asking about the current weather in San Francisco. I should call the get_weather tool."
+                            }
+                          }
+                        ],
+                        "created": 1780211931,
+                        "model": "MiniMax-M4",
+                        "object": "chat.completion.chunk",
+                        "usage": null
+                      },
+                      {
+                        "id": "066b13db03518f86c2e3c9b073c04272",
+                        "choices": [
+                          {
+                            "index": 0,
+                            "delta": {
+                              "role": "assistant",
+                              "tool_calls": [
+                                {
+                                  "index": 0,
+                                  "id": "call_function_p4iiqtpnh5bj_1",
+                                  "type": "function",
+                                  "function": {
+                                    "name": "get_weather",
+                                    "arguments": "{\"location\":"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "created": 1780211931,
+                        "model": "MiniMax-M4",
+                        "object": "chat.completion.chunk",
+                        "usage": null
+                      },
+                      {
+                        "id": "066b13db03518f86c2e3c9b073c04272",
+                        "choices": [
+                          {
+                            "index": 0,
+                            "delta": {
+                              "role": "assistant",
+                              "tool_calls": [
+                                {
+                                  "index": 0,
+                                  "function": {
+                                    "arguments": " \"San Francisco, US\"}"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "created": 1780211931,
+                        "model": "MiniMax-M4",
+                        "object": "chat.completion.chunk",
+                        "usage": null
+                      },
+                      {
+                        "id": "066b13db03518f86c2e3c9b073c04272",
+                        "choices": [
+                          {
+                            "index": 0,
+                            "delta": {
+                              "role": "assistant"
+                            },
+                            "finish_reason": "tool_calls"
+                          }
+                        ],
+                        "created": 1780211931,
+                        "model": "MiniMax-M4",
+                        "object": "chat.completion.chunk",
+                        "usage": null
+                      },
+                      {
+                        "id": "066b13db03518f86c2e3c9b073c04272",
+                        "choices": [],
+                        "created": 1780211931,
+                        "model": "MiniMax-M4",
+                        "object": "chat.completion.chunk",
+                        "usage": {
+                          "total_tokens": 489,
+                          "prompt_tokens": 418,
+                          "completion_tokens": 71,
+                          "prompt_tokens_details": {
+                            "cached_tokens": 114
+                          },
+                          "completion_tokens_details": {
+                            "reasoning_tokens": 28
+                          }
+                        }
                       }
                     ]
                   }
@@ -1160,6 +1104,74 @@
               ]
             }
           },
+          "tool_choice": {
+            "description": "控制模型调用工具的策略。完整工具选择策略（`none`、`auto`、`required` 及指定函数）仅 `MiniMax-M4` 支持；其他模型仅支持默认的 `auto` 行为，传入其他值不生效。使用 `MiniMax-M4` 时，传入不支持的 `tool_choice` 值、函数名为空，或使用 `required`/指定函数但未在 `tools` 中声明对应函数，将返回参数错误（`2013`）。",
+            "oneOf": [
+              {
+                "title": "模式字符串",
+                "type": "string",
+                "enum": [
+                  "none",
+                  "auto",
+                  "required"
+                ],
+                "description": "`none`：不调用任何工具，直接生成回复（仅 `MiniMax-M4` 支持）；`auto`：由模型自主决定是否调用工具（传入 `tools` 时默认）；`required`：强制模型至少调用一个 `tools` 中声明的函数工具（仅 `MiniMax-M4` 支持）。"
+              },
+              {
+                "title": "指定函数",
+                "type": "object",
+                "description": "强制模型调用指定名称的函数工具（仅 `MiniMax-M4` 支持）。该函数必须在 `tools` 中已声明。",
+                "required": [
+                  "type",
+                  "function"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "function"
+                    ],
+                    "description": "固定为 `function`。"
+                  },
+                  "function": {
+                    "type": "object",
+                    "required": [
+                      "name"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "要强制调用的函数名称，须在 `tools` 中已声明。"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "parallel_tool_calls": {
+            "type": "boolean",
+            "default": true,
+            "description": "是否允许模型在单轮回复中并行调用多个工具，默认 `true`。设为 `false` 时限制单轮最多调用一个工具（当 `tool_choice` 为 `none` 时不生效）。仅 `MiniMax-M4` 支持；其他模型传入会被忽略。"
+          },
+          "response_format": {
+            "type": "object",
+            "description": "控制模型输出格式。`json_object` 模式仅 `MiniMax-M4` 支持，开启后约束模型输出合法的 JSON 对象；其他模型传入 `json_object` 会被忽略。",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "json_object"
+                ],
+                "default": "text",
+                "description": "输出格式类型：`text` 为默认文本输出；`json_object` 为 JSON 对象输出（仅 `MiniMax-M4` 支持）。"
+              }
+            }
+          },
           "max_tokens": {
             "type": "integer",
             "format": "int64",
@@ -1242,10 +1254,9 @@
           },
           "object": {
             "type": "string",
-            "description": "对象类型。非流式为 `chat.completion`，流式为 `chat.completion.chunk`",
+            "description": "对象类型，非流式固定为 `chat.completion`。",
             "enum": [
-              "chat.completion",
-              "chat.completion.chunk"
+              "chat.completion"
             ]
           },
           "usage": {
@@ -1483,60 +1494,72 @@
       },
       "Usage": {
         "type": "object",
-        "description": "本次请求的 Token 使用情况统计",
+        "description": "本次请求的 Token 使用情况统计。",
         "properties": {
+          "prompt_tokens": {
+            "type": "integer",
+            "description": "输入消耗的 Token 数。"
+          },
+          "completion_tokens": {
+            "type": "integer",
+            "description": "输出消耗的 Token 数（含思考 Token）。"
+          },
           "total_tokens": {
             "type": "integer",
-            "description": "消耗的总 Token 数"
+            "description": "消耗的总 Token 数。"
+          },
+          "prompt_tokens_details": {
+            "type": "object",
+            "description": "输入 Token 细分统计。",
+            "properties": {
+              "cached_tokens": {
+                "type": "integer",
+                "description": "命中 Prompt 缓存的输入 Token 数。"
+              }
+            }
+          },
+          "completion_tokens_details": {
+            "type": "object",
+            "description": "输出 Token 细分统计。",
+            "properties": {
+              "reasoning_tokens": {
+                "type": "integer",
+                "description": "深度思考消耗的 Token 数。"
+              }
+            }
           }
         }
       },
       "ChatCompletionChunk": {
         "type": "object",
-        "description": "",
+        "description": "流式响应（SSE）单个事件体，每帧以 `data: {...}` 推送。正常分片中 `choices` 含增量 `delta` 且 `usage` 为 `null`；当请求设置 `stream_options.include_usage: true` 时，会在 `finish_reason` 帧之后额外推送一个 `choices` 为空数组 `[]` 且包含完整 `usage` 的统计尾帧。",
         "properties": {
           "id": {
             "type": "string",
-            "description": "本次响应的唯一 ID"
+            "description": "本次响应的唯一 ID。"
           },
           "choices": {
             "type": "array",
-            "description": "流式响应选择列表",
+            "description": "流式响应选择列表。当开启 `stream_options.include_usage: true` 时，最后一条仅承载 `usage` 的统计尾帧中该数组为空 `[]`。",
             "items": {
               "type": "object",
               "properties": {
                 "index": {
                   "type": "integer",
-                  "description": "选项的索引，从 0 开始"
+                  "description": "选项的索引，从 0 开始。"
                 },
                 "delta": {
-                  "type": "object",
-                  "description": "增量内容",
-                  "properties": {
-                    "role": {
-                      "type": "string",
-                      "description": "角色，固定为 `assistant`",
-                      "enum": [
-                        "assistant"
-                      ]
-                    },
-                    "content": {
-                      "type": "string",
-                      "description": "增量文本内容"
-                    },
-                    "reasoning_content": {
-                      "type": "string",
-                      "description": "增量思考内容；未生成思考内容时不返回。"
-                    }
-                  }
+                  "$ref": "#/components/schemas/ChatCompletionChunkDelta"
                 },
                 "finish_reason": {
                   "type": "string",
                   "nullable": true,
-                  "description": "生成停止的原因，未结束时为 null：`stop`（自然结束），`length`（达到 `max_completion_tokens` 上限）",
+                  "description": "生成停止的原因，未结束时省略或为 `null`：`stop`（自然结束）、`length`（达到 `max_completion_tokens` 上限）、`tool_calls`（模型发起工具调用）、`content_filter`（命中内容安全过滤）。",
                   "enum": [
                     "stop",
-                    "length"
+                    "length",
+                    "content_filter",
+                    "tool_calls"
                   ]
                 }
               }
@@ -1545,36 +1568,163 @@
           "created": {
             "type": "integer",
             "format": "int64",
-            "description": "响应创建的 Unix 时间戳（秒）"
+            "description": "响应创建的 Unix 时间戳（秒）。"
           },
           "model": {
             "type": "string",
-            "description": "本次请求使用的模型 ID"
+            "description": "本次请求使用的模型 ID。"
           },
           "object": {
             "type": "string",
-            "description": "对象类型，固定为 `chat.completion.chunk`",
+            "description": "对象类型，固定为 `chat.completion.chunk`。",
             "enum": [
               "chat.completion.chunk"
             ]
           },
           "usage": {
-            "$ref": "#/components/schemas/Usage",
-            "description": "Token 使用情况（仅在最后一个 chunk 中返回）"
+            "description": "Token 使用情况。普通增量帧中为 `null`；仅当请求开启 `stream_options.include_usage: true` 时，在最终 `choices: []` 尾帧中返回完整统计。",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Usage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "input_sensitive": {
+            "type": "boolean",
+            "description": "输入内容是否命中敏感词。"
           },
           "input_sensitive_type": {
             "type": "integer",
             "format": "int64",
-            "description": "输入命中敏感词类型"
+            "description": "输入命中敏感词类型。"
           },
           "output_sensitive": {
             "type": "boolean",
-            "description": "输出内容是否命中敏感词"
+            "description": "输出内容是否命中敏感词。"
           },
           "output_sensitive_type": {
             "type": "integer",
             "format": "int64",
-            "description": "输出命中敏感词类型"
+            "description": "输出命中敏感词类型。"
+          }
+        }
+      },
+      "ToolCallDelta": {
+        "type": "object",
+        "required": [
+          "index"
+        ],
+        "description": "流式工具调用增量项。同一个工具调用通过 `index` 关联：首个分片携带 `id`、`type` 与 `function.name`，后续分片仅携带 `index` 与 `function.arguments` 增量片段，客户端需按 `index` 拼接后再解析 JSON。",
+        "properties": {
+          "index": {
+            "type": "integer",
+            "description": "当前工具调用在本次回复中的索引，从 0 开始。"
+          },
+          "id": {
+            "type": "string",
+            "description": "工具调用 ID（仅在首个分片返回）。"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "function"
+            ],
+            "description": "工具调用类型，固定为 `function`（仅在首个分片返回）。"
+          },
+          "function": {
+            "type": "object",
+            "description": "函数调用增量信息。",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "待调用函数名称（仅在首个分片返回）。"
+              },
+              "arguments": {
+                "type": "string",
+                "description": "函数入参的 JSON 字符串片段。"
+              }
+            }
+          }
+        }
+      },
+      "ReasoningDetail": {
+        "type": "object",
+        "description": "结构化思考内容块（开启思考分离或特定模型策略时返回）。",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "reasoning.text",
+              "reasoning.summary",
+              "reasoning.encrypted"
+            ],
+            "description": "思考块类型。"
+          },
+          "id": {
+            "type": "string",
+            "description": "思考块 ID。"
+          },
+          "format": {
+            "type": "string",
+            "description": "思考块格式标识。"
+          },
+          "index": {
+            "type": "integer",
+            "description": "思考块索引。"
+          },
+          "text": {
+            "type": "string",
+            "description": "思考文本内容（`type` 为 `reasoning.text` 时返回）。"
+          },
+          "signature": {
+            "type": "string",
+            "description": "思考块签名（如适用）。"
+          },
+          "summary": {
+            "type": "string",
+            "description": "思考摘要内容（`type` 为 `reasoning.summary` 时返回）。"
+          },
+          "data": {
+            "type": "string",
+            "description": "加密思考载荷（`type` 为 `reasoning.encrypted` 时返回）。"
+          }
+        }
+      },
+      "ChatCompletionChunkDelta": {
+        "type": "object",
+        "description": "流式单帧增量对象。不同阶段只包含对应的载荷字段，并非每一帧都有 `content`：思考阶段返回 `reasoning_content`（或 `reasoning_details`），正文阶段返回 `content`，工具调用阶段返回 `tool_calls`，终止帧可能仅含 `role` 或为空对象。",
+        "properties": {
+          "role": {
+            "type": "string",
+            "description": "角色，固定为 `assistant`。",
+            "enum": [
+              "assistant"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "description": "增量文本内容；仅在正文输出阶段返回，思考或工具调用帧中通常省略。"
+          },
+          "reasoning_content": {
+            "type": "string",
+            "description": "增量思考内容；仅在深度思考阶段返回，未思考或其他阶段省略。"
+          },
+          "reasoning_details": {
+            "type": "array",
+            "description": "结构化思考详情增量列表；仅在对应模型/配置返回思考详情时出现。",
+            "items": {
+              "$ref": "#/components/schemas/ReasoningDetail"
+            }
+          },
+          "tool_calls": {
+            "type": "array",
+            "description": "增量工具调用列表；仅在模型触发工具调用时返回。",
+            "items": {
+              "$ref": "#/components/schemas/ToolCallDelta"
+            }
           }
         }
       }

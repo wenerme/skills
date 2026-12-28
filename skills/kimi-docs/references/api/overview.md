@@ -28,11 +28,9 @@ Kimi API 兼容三种 API 格式，您可以直接复用对应的官方 SDK 和�
 | OpenAI Responses | `https://api.moonshot.cn/v1` | [`/responses`](responses.md) | OpenAI 官方 SDK（Python / Node.js） |
 | Anthropic Messages | `https://api.moonshot.cn/anthropic` | [`/messages`](messages.md) | Anthropic 官方 SDK、Claude Code 等工具 |
 
-如果您的项目原本在使用 OpenAI 或 Anthropic 的官方 API，只需将 `base_url` 和 API Key 替换为 Kimi 的配置即可迁移，无需修改其他代码。
+如果您的项目原本在使用 OpenAI 或 Anthropic 的官方 API，将 `base_url` 和 API Key 替换为 Kimi 的配置后即可发起调用；部分参数有固定值或使用限制（见 [模型参数参考](models-overview.md)），如有冲突需按目标模型的要求调整参数。
 
-> [!NOTE]
->
-> 使用 OpenAI 兼容接口时，部分参数为 Kimi 专有扩展：`thinking` 参数需要通过 SDK 的 `extra_body` 传递；`partial` 是写在 messages 中 assistant 消息上的字段（`"partial": true`），不是顶层请求参数。详见[工具调用](https://platform.kimi.com/docs/api/tool-use)和 [Partial Mode](https://platform.kimi.com/docs/api/partial)。
+使用 OpenAI 兼容接口时，部分参数为 Kimi 专有扩展。支持 `thinking` 的 K2 系列模型需要通过 SDK 的 `extra_body` 传递该参数，当前 K3 系列模型不支持 `thinking`。`partial` 是写在 messages 中 assistant 消息上的字段（`"partial": true`），不是顶层请求参数；`prompt_cache_options` 是用于控制上下文缓存写入的顶层参数。各模型支持的参数见 [模型参数参考](models-overview.md)，工具调用见 [工具调用](https://platform.kimi.com/docs/api/tool-use)，Partial Mode 用法见 [Partial Mode](../guide/use-partial-mode-feature-of-kimi-api.md)。
 
 ## 认证
 
@@ -108,6 +106,7 @@ const client = new Anthropic({
 | `/v1/models` | GET | OpenAI | [列出模型](list-models.md) |
 | `/v1/tokenizers/estimate-token-count` | POST | OpenAI | [计算 Token](estimate.md) |
 | `/v1/users/me/balance` | GET | OpenAI | [查询余额](balance.md) |
+| `/v1/signatures/verify` | POST | Kimi | [校验请求签名](signatures-verify.md) |
 | `/v1/tools/search` | POST | Kimi | [联网搜索 Basic](tools-search.md) |
 | `/v1/tools/search_pro` | POST | Kimi | [联网搜索 Pro](tools-search-pro.md) |
 | `/v1/tools/fetch` | POST | Kimi | [网页抓取](tools-fetch.md) |
@@ -123,9 +122,9 @@ const client = new Anthropic({
 
 ## 下一步
 
-> [card] [快速开始](https://platform.kimi.com/docs/api/quickstart)
+> [card] [快速开始](../get-api-key.md)
 >
-> 发送第一个 API 请求
+> 从创建 API Key 到完成第一次调用
 
 > [card] [Responses API](responses.md)
 >

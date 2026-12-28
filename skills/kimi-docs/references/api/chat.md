@@ -241,7 +241,7 @@ agent:
 
 > [accordion] 上下文缓存（Cache Write）
 >
-> Cache Write 适用于 `kimi-k3.1-pro`、`kimi-k3.1-pro-highspeed` 和 `kimi-k3`。Kimi API 会对重复的请求前缀自动启用上下文缓存，命中部分以更低价格计费且响应更快。通过 `prompt_cache_options` 可以控制缓存写入行为：
+> Cache Write 适用于 K3 系列模型。Kimi API 会对重复的请求前缀自动启用上下文缓存，命中部分以更低价格计费且响应更快。通过 `prompt_cache_options` 可以控制缓存写入行为：
 >
 > | 参数 | 类型 | 说明 |
 > | - | - | - |
@@ -406,7 +406,7 @@ agent:
 
 > [accordion] 思考模式与 Preserved Thinking
 >
-> Kimi K3 系列始终开启思考与 Preserved Thinking，使用顶层 `reasoning_effort`（支持 `"low"`、`"high"`、`"max"`，默认 `"max"`），不使用 `thinking` 参数。
+> Kimi K3 系列始终开启思考与 Preserved Thinking，使用顶层 `reasoning_effort`（默认 `"max"`），不使用 `thinking` 参数。`kimi-k3.2-flash` 支持 `"low"` / `"medium"` / `"high"` / `"xhigh"` / `"max"` 五档；其他 K3 系列模型（`kimi-k3`、`kimi-k3.1-pro` 和 `kimi-k3.1-pro-highspeed`）支持 `"low"` / `"high"` / `"max"` 三档。详见 [模型参数参考](models-overview.md)。
 >
 > **Kimi K2.6 和 Kimi K2.7 Code 请求参数**
 >
@@ -577,6 +577,7 @@ paths:
           application/json:
             schema:
               oneOf:
+                - $ref: '#/components/schemas/KimiK32FlashChatRequest'
                 - $ref: '#/components/schemas/KimiK31ProChatRequest'
                 - $ref: '#/components/schemas/KimiK3ChatRequest'
                 - $ref: '#/components/schemas/KimiK27CodeChatRequest'
@@ -584,6 +585,7 @@ paths:
               discriminator:
                 propertyName: model
                 mapping:
+                  kimi-k3.2-flash: '#/components/schemas/KimiK32FlashChatRequest'
                   kimi-k3.1-pro: '#/components/schemas/KimiK31ProChatRequest'
                   kimi-k3.1-pro-highspeed: '#/components/schemas/KimiK31ProChatRequest'
                   kimi-k3: '#/components/schemas/KimiK3ChatRequest'
@@ -639,6 +641,32 @@ paths:
         - bearerAuth: []
 components:
   schemas:
+    KimiK32FlashChatRequest:
+      title: kimi-k3.2-flash
+      allOf:
+        - $ref: '#/components/schemas/KimiK3ChatRequestBase'
+        - type: object
+          properties:
+            model:
+              type: string
+              description: 模型 ID
+              enum:
+                - kimi-k3.2-flash
+              default: kimi-k3.2-flash
+            reasoning_effort:
+              type: string
+              enum:
+                - low
+                - medium
+                - high
+                - xhigh
+                - max
+              default: max
+              description: >-
+                kimi-k3.2-flash 始终启用思考，并开启 Preserved Thinking。推理强度支持
+                low、medium、high、xhigh 和 max，默认为 max。
+          required:
+            - model
     KimiK31ProChatRequest:
       title: kimi-k3.1-pro 系列
       allOf:
@@ -652,6 +680,16 @@ components:
                 - kimi-k3.1-pro
                 - kimi-k3.1-pro-highspeed
               default: kimi-k3.1-pro
+            reasoning_effort:
+              type: string
+              enum:
+                - low
+                - high
+                - max
+              default: max
+              description: >-
+                Kimi K3.1 Pro 系列始终启用思考，并开启 Preserved Thinking。推理强度支持 low、high 和
+                max，默认为 max。
           required:
             - model
     KimiK3ChatRequest:
@@ -666,6 +704,16 @@ components:
               enum:
                 - kimi-k3
               default: kimi-k3
+            reasoning_effort:
+              type: string
+              enum:
+                - low
+                - high
+                - max
+              default: max
+              description: >-
+                kimi-k3 始终启用思考，并开启 Preserved Thinking。推理强度支持 low、high 和 max，默认为
+                max。
           required:
             - model
     KimiK27CodeChatRequest:
@@ -963,16 +1011,6 @@ components:
               description: 对话消息列表。
               items:
                 $ref: '#/components/schemas/KimiK3Message'
-            reasoning_effort:
-              type: string
-              enum:
-                - low
-                - high
-                - max
-              default: max
-              description: >-
-                Kimi K3 系列始终启用思考，并开启 Preserved Thinking。推理强度支持 low、high 和
-                max，默认为 max。
           required:
             - messages
     ChatRequestBase:
@@ -1025,10 +1063,10 @@ components:
           type: integer
           description: >-
             聊天补全生成的最大 Token 数量。默认值因模型而异：Kimi K3
-            系列（kimi-k3.1-pro、kimi-k3.1-pro-highspeed、kimi-k3）默认为 131072，最大可设置为
-            1048576。如果结果达到最大 Token 数而未结束，finish reason 将为 "length"；否则为
-            "stop"。此值为期望返回的 Token 长度，而非输入加输出的总长度。如果输入 Token 数（`prompt_tokens`）与
-            `max_completion_tokens` 之和超过模型上下文窗口，API
+            系列（kimi-k3.2-flash、kimi-k3.1-pro、kimi-k3.1-pro-highspeed、kimi-k3）默认为
+            131072，最大可设置为 1048576。如果结果达到最大 Token 数而未结束，finish reason 将为
+            "length"；否则为 "stop"。此值为期望返回的 Token 长度，而非输入加输出的总长度。如果输入 Token
+            数（`prompt_tokens`）与 `max_completion_tokens` 之和超过模型上下文窗口，API
             会根据剩余上下文空间自动调低本次请求的生成上限，并继续处理请求。输入 Token 数本身必须小于模型上下文窗口。
         response_format:
           type: object
@@ -1259,10 +1297,10 @@ components:
           type: integer
           description: >-
             聊天补全生成的最大 Token 数量。默认值因模型而异：Kimi K3
-            系列（kimi-k3.1-pro、kimi-k3.1-pro-highspeed、kimi-k3）默认为 131072，最大可设置为
-            1048576。如果结果达到最大 Token 数而未结束，finish reason 将为 "length"；否则为
-            "stop"。此值为期望返回的 Token 长度，而非输入加输出的总长度。如果输入 Token 数（`prompt_tokens`）与
-            `max_completion_tokens` 之和超过模型上下文窗口，API
+            系列（kimi-k3.2-flash、kimi-k3.1-pro、kimi-k3.1-pro-highspeed、kimi-k3）默认为
+            131072，最大可设置为 1048576。如果结果达到最大 Token 数而未结束，finish reason 将为
+            "length"；否则为 "stop"。此值为期望返回的 Token 长度，而非输入加输出的总长度。如果输入 Token
+            数（`prompt_tokens`）与 `max_completion_tokens` 之和超过模型上下文窗口，API
             会根据剩余上下文空间自动调低本次请求的生成上限，并继续处理请求。输入 Token 数本身必须小于模型上下文窗口。
         response_format:
           type: object

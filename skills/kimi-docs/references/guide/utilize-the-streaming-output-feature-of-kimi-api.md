@@ -28,7 +28,7 @@ Kimi 大模型收到问题后会先进行推理，再逐个 Token 生成回答�
 
 在请求中设置 `stream=True`（JSON 请求体中为 `"stream": true`）即可开启流式输出。此时 OpenAI SDK 返回一个可迭代对象，用循环逐个读取数据块（chunk）：每个 chunk 的结构与非流式响应相似，但 `message` 字段被替换为增量 `delta` 字段。以下示例读取 `delta.content`，逐块打印正文：
 
-本页示例默认使用最新模型 `kimi-k3.1-pro`。K3.1 Pro 使用请求顶层 `reasoning_effort` 配置推理强度（支持 `"low"` / `"high"` / `"max"`，默认 `"max"`）。换用 `kimi-k3.1-pro-highspeed` 等其他模型时，需要替换 `model` 字段，并根据模型支持情况调整参数配置，详见[模型参数参考](../api/models-overview.md)。
+本页示例默认使用旗舰模型 `kimi-k3.1-pro`。K3.1 Pro 使用请求顶层 `reasoning_effort` 配置推理强度（支持 `"low"` / `"high"` / `"max"`，默认 `"max"`）。换用 `kimi-k3.1-pro-highspeed` 等其他模型时，需要替换 `model` 字段，并根据模型支持情况调整参数配置，详见[模型参数参考](../api/models-overview.md)。
 
 > [tab] python
 >
@@ -606,7 +606,7 @@ for chunk in stream:
 
 > [!NOTE]
 >
-> `kimi-k3.1-pro` 和 `kimi-k3` 的 `n` 固定为 `1`，暂不支持一次请求返回多个回复；传入大于 1 的 `n` 会返回 400 错误（`invalid n: only 1 is allowed for this model`），流式与非流式请求均如此。各模型的参数约束详见[模型参数参考](../api/models-overview.md)。
+> K3 系列模型的 `n` 固定为 `1`，暂不支持一次请求返回多个回复；传入大于 1 的 `n` 会返回 400 错误（`invalid n: only 1 is allowed for this model`），流式与非流式请求均如此。各模型的参数约束详见[模型参数参考](../api/models-overview.md)。
 
 ## Messages API
 

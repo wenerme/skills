@@ -12,6 +12,14 @@ agent:
 
 All
 
+**2026-12-28**
+
+Inference
+
+# Spot now available on GLM 5.4
+
+Spot is now available on **[GLM 5.4](https://app.fireworks.ai/models/fireworks/glm-5p4)** at 50% of the Standard price (\$0.70 input / \$0.13 cached input / \$2.20 output per 1M tokens). Send `service_tier: "spot"` on `accounts/fireworks/models/glm-5p4`, or use `accounts/fireworks/routers/glm-5p4-spot`. See [Spot Serverless](https://docs.fireworks.ai/guides/spot-serverless.md) and [Serverless pricing](../serverless/pricing.md).
+
 **2026-12-24**
 
 Platform

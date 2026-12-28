@@ -24,7 +24,7 @@ This example provisions Claude apps gateway on Google Cloud with Google Cloud's 
 
 This diagram shows how the parts of the example deployment connect:
 
-![Diagram of Claude apps gateway on Google Cloud: Claude Code clients connect over HTTPS to the gateway (Cloud Run or GKE), which runs inside a VPC alongside a private-IP Cloud SQL database for session state. The gateway signs users in via OIDC against Google Workspace, reads config and secrets from Secret Manager, forwards model requests to Google Cloud's Agent Platform, and pulls its image from Artifact Registry at deploy.](https://mintcdn.com/claude-code/-uq-4JE0W_JO5Er5/images/claude-gateway-gcp-architecture.svg?fit=max\&auto=format\&n=-uq-4JE0W_JO5Er5\&q=85\&s=cb705151c69128ac0da235852d5600ab)
+![Diagram of Claude apps gateway on Google Cloud: Claude Code clients connect over HTTPS to the gateway (Cloud Run or GKE), which runs inside a VPC alongside a private-IP Cloud SQL database for session state. The gateway signs users in via OIDC against Google Workspace, reads config and secrets from Secret Manager, forwards model requests to Google Cloud's Agent Platform, and pulls its image from Artifact Registry at deploy.](https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/claude-gateway-gcp-architecture.svg?fit=max\&auto=format\&n=gL7ZNMqlDOLl_1GR\&q=85\&s=19b535b03213823ecdc5c446dba8e573)
 
 The deployment has these parts:
 
@@ -139,7 +139,7 @@ The Cloud Run or GKE runtime must be on, or routed into, this VPC.
 
 **5. Write gateway.yaml**
 
-The `upstreams` block points at Google Cloud's Agent Platform with `auth: {}`, so the gateway authenticates via Application Default Credentials from the runtime service account. Set the upstream's `region` field to `global`, or to a region that offers each model your developers use. See the [configuration reference](https://code.claude.com/docs/en/claude-apps-gateway-config.md) for field details.
+The `upstreams` block points at Google Cloud's Agent Platform with `auth: {}`, so the gateway authenticates via Application Default Credentials from the runtime service account. Set the upstream's `region` field to `global`, or to a region that offers each model your developers use. See the [configuration reference](https://code.claude.com/docs/en/claude-apps-gateway-config.md#google-cloud-agent-platform) for field details.
 
 Two `listen` fields describe what fronts the gateway:
 

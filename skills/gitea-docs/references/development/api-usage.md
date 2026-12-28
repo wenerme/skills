@@ -83,7 +83,7 @@ $ curl -H "Content-Type: application/json" -d '{"name":"test", "scopes":["write:
 
 Use `"scopes":["all"]` for full access. Add `public-only` to limit access to public repositories and organizations.
 
-Add `"expires_at":"2099-12-31T00:00:00Z"` to make the token expire. A token created with an expiring access token can't outlive it and inherits its expiration by default.
+Add `"expires_at":"2099-12-31T00:00:00Z"` to make the token expire. A token created with an expiring access token or an [OAuth2 access token](./oauth2-provider.md#token-response) can't outlive it and inherits its expiration by default.
 
 ## OAuth2 Provider
 

@@ -26,7 +26,19 @@ The [single-node variants](https://docs.together.ai/docs/post-training/supported
 
 Each generator replica of these variants holds up to 24 full-length samples at once, down from 27. Shorter samples still run up to 128 at a time.
 
+## Post-training: score centering loss
+
+`LOSS_TYPE_SCORE_CENTERING` is a new built-in loss function in [post-training](https://docs.together.ai/docs/post-training/overview.md), available on every [supported model](https://docs.together.ai/docs/post-training/supported-models.md). It corrects the policy gradient when the generator samples from a different distribution than the policy the trainer updates, for example when the generator runs a quantized model or lags the trainer.
+
+To train with it, set `capture_stability_info` to `true` on each sample request to capture the generator's next-token distribution, then pass the `capture_key` returned with each sampled sequence to `forward_backward` in `stability_info_segments`. To add importance weighting or a KL penalty, set `score_centering_params`.
+
+See [Score centering](https://docs.together.ai/docs/post-training/loss-functions.md#score-centering) for details.
+
 **December 21, 2026**
+
+## Post-training: FP4 preparation for DeepSeek V4.1 Flash
+
+To deploy a DeepSeek V4.1 Flash or DeepSeek V4.1 Flash 1017 adapter on its own dedicated model inference deployment, [prepare it for FP4 inference](https://docs.together.ai/docs/post-training/prepare-for-fp4-inference.md). Adapters trained on the single-node variants work the same way. Both releases already ship in their serving format (FP8 weights with MXFP4 routed experts), so the job only merges the adapter, which takes about 2 hours.
 
 ## Project-scoped billing usage
 
@@ -73,11 +85,21 @@ The following models are now available on [serverless](serverless/models.md):
 
 * `deepseek-ai/DeepSeek-V4.1-Flash-1214-fast`: a faster serving tier of `deepseek-ai/DeepSeek-V4.1-Flash-1214`. 1,000,000 context length, NVFP4 quantization, function calling, and structured outputs. Pricing: \$0.48 input / \$1.92 output / \$0.0096 cached input (per 1M tokens).
 
+## Delete several models at once in the console
+
+You can now delete several models at once on the **My models** tab of the [Models](https://api.together.ai/models?category=my-models) page. Select the checkboxes of the models you want to delete, then select **Delete**. To find old models, use the new **Created** filter with an option such as **Older than 60 days**. See [Delete models](https://docs.together.ai/docs/dedicated-endpoints/custom-models.md#delete-models) for details.
+
 **December 16, 2026**
 
 ## Post-training: Qwen4 35B A3B
 
 `Qwen/Qwen4-35B-A3B` is available for [post-training](https://docs.together.ai/docs/post-training/overview.md): low-rank adapter (LoRA) training on `B200-SXM`, 262,144-token training and generator contexts, rank up to 64, and up to three adapter sessions per resource. It trains and samples on text only. The [cookbook](https://docs.together.ai/docs/post-training/cookbook.md) renders it with `Qwen4Codec`, which accepts `thinking_effort` values of `low`, `high` (the default), and `xhigh`.
+
+See [Supported models](https://docs.together.ai/docs/post-training/supported-models.md) for details.
+
+## Post-training: longer context for Nemotron 3.5 Super VL
+
+`nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B` on [post-training](https://docs.together.ai/docs/post-training/overview.md) now supports a 262,144-token training context and a 266,240-token generator context, both up from 163,840. Model resources created before this change keep their earlier limits, so create a new model resource to use the longer context.
 
 See [Supported models](https://docs.together.ai/docs/post-training/supported-models.md) for details.
 

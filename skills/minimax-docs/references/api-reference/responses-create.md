@@ -113,6 +113,39 @@ paths:
                             description: The city and state/country, e.g. San Francisco, US
                         required:
                           - location
+              JSON 模式:
+                value:
+                  model: MiniMax-M4
+                  reasoning:
+                    effort: low
+                  max_output_tokens: 512
+                  instructions: 你是一个严格输出 JSON 格式结果的助手。
+                  input: 请用 JSON 返回法国的首都和货币。
+                  text:
+                    format:
+                      type: json_object
+              工具选择:
+                value:
+                  model: MiniMax-M4
+                  reasoning:
+                    effort: low
+                  max_output_tokens: 512
+                  input: 旧金山现在天气怎么样？
+                  tools:
+                    - type: function
+                      name: get_weather
+                      description: Get the current weather for a given location.
+                      parameters:
+                        type: object
+                        properties:
+                          location:
+                            type: string
+                            description: The city and state/country, e.g. San Francisco, US
+                        required:
+                          - location
+                  tool_choice:
+                    type: function
+                    name: get_weather
         required: true
       responses:
         '200':
@@ -345,305 +378,6 @@ paths:
                     service_tier: null
                     safety_identifier: null
                     truncation: disabled
-                流式:
-                  value:
-                    - type: response.created
-                      sequence_number: 0
-                      response:
-                        id: 07229fa479c585e3683008175f57bd8f
-                        object: response
-                        created_at: 1792240804
-                        model: MiniMax-M4
-                        status: in_progress
-                        output: []
-                        output_text: null
-                        usage: null
-                        error: null
-                        incomplete_details: null
-                        instructions: null
-                        metadata: {}
-                        tools: null
-                        tool_choice: auto
-                        temperature: 1
-                        top_p: 0.95
-                        text:
-                          format:
-                            type: text
-                        reasoning:
-                          effort: max
-                          summary: null
-                        max_output_tokens: null
-                        parallel_tool_calls: true
-                        previous_response_id: null
-                        conversation: null
-                        store: false
-                        service_tier: null
-                        safety_identifier: null
-                        truncation: disabled
-                    - type: response.in_progress
-                      sequence_number: 1
-                      response:
-                        id: 07229fa479c585e3683008175f57bd8f
-                        object: response
-                        created_at: 1792240804
-                        model: MiniMax-M4
-                        status: in_progress
-                        output: []
-                        output_text: null
-                        usage: null
-                        error: null
-                        incomplete_details: null
-                        instructions: null
-                        metadata: {}
-                        tools: null
-                        tool_choice: auto
-                        temperature: 1
-                        top_p: 0.95
-                        text:
-                          format:
-                            type: text
-                        reasoning:
-                          effort: max
-                          summary: null
-                        max_output_tokens: null
-                        parallel_tool_calls: true
-                        previous_response_id: null
-                        conversation: null
-                        store: false
-                        service_tier: null
-                        safety_identifier: null
-                        truncation: disabled
-                    - type: response.output_item.added
-                      sequence_number: 2
-                      item:
-                        id: 07229fa479c585e3683008175f57bd8f_rs
-                        type: reasoning
-                        status: in_progress
-                        summary: []
-                        content: []
-                      output_index: 0
-                    - type: response.content_part.added
-                      sequence_number: 3
-                      part:
-                        type: reasoning_text
-                        text: ''
-                      output_index: 0
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_rs
-                    - type: response.reasoning_text.delta
-                      sequence_number: 4
-                      output_index: 0
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_rs
-                      delta: We need answer
-                    - type: response.reasoning_text.delta
-                      sequence_number: 5
-                      output_index: 0
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_rs
-                      delta: ' Chinese describe image. Need be careful child, identity unknown. Need content: close-up portrait of young girl, brown'
-                    - type: response.reasoning_text.delta
-                      sequence_number: 6
-                      output_index: 0
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_rs
-                      delta: ' wavy hair bangs, looking camera slight smile, cream lace dress, warm golden light, neutral blurred'
-                    - type: response.reasoning_text.delta
-                      sequence_number: 7
-                      output_index: 0
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_rs
-                      delta: ' background. We should not infer ethnicity perhaps. concise. Maybe mention eyes green/hazel. Need answer in'
-                    - type: response.reasoning_text.delta
-                      sequence_number: 8
-                      output_index: 0
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_rs
-                      delta: ' Chinese.'
-                    - type: response.reasoning_text.done
-                      sequence_number: 9
-                      output_index: 0
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_rs
-                      text: >-
-                        We need answer Chinese describe image. Need be careful
-                        child, identity unknown. Need content: close-up portrait
-                        of young girl, brown wavy hair bangs, looking camera
-                        slight smile, cream lace dress, warm golden light,
-                        neutral blurred background. We should not infer
-                        ethnicity perhaps. concise. Maybe mention eyes
-                        green/hazel. Need answer in Chinese.
-                    - type: response.content_part.done
-                      sequence_number: 10
-                      part:
-                        type: reasoning_text
-                        text: >-
-                          We need answer Chinese describe image. Need be careful
-                          child, identity unknown. Need content: close-up
-                          portrait of young girl, brown wavy hair bangs, looking
-                          camera slight smile, cream lace dress, warm golden
-                          light, neutral blurred background. We should not infer
-                          ethnicity perhaps. concise. Maybe mention eyes
-                          green/hazel. Need answer in Chinese.
-                      output_index: 0
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_rs
-                    - type: response.output_item.done
-                      sequence_number: 11
-                      item:
-                        id: 07229fa479c585e3683008175f57bd8f_rs
-                        type: reasoning
-                        status: completed
-                        summary: []
-                        content:
-                          - type: reasoning_text
-                            text: >-
-                              We need answer Chinese describe image. Need be
-                              careful child, identity unknown. Need content:
-                              close-up portrait of young girl, brown wavy hair
-                              bangs, looking camera slight smile, cream lace
-                              dress, warm golden light, neutral blurred
-                              background. We should not infer ethnicity perhaps.
-                              concise. Maybe mention eyes green/hazel. Need
-                              answer in Chinese.
-                      output_index: 0
-                    - type: response.output_item.added
-                      sequence_number: 12
-                      item:
-                        type: message
-                        status: in_progress
-                        role: assistant
-                        content: []
-                        id: 07229fa479c585e3683008175f57bd8f_msg_1
-                      output_index: 1
-                    - type: response.content_part.added
-                      sequence_number: 13
-                      part:
-                        type: output_text
-                        text: ''
-                        annotations: []
-                      output_index: 1
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_msg_1
-                    - type: response.output_text.delta
-                      sequence_number: 14
-                      output_index: 1
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_msg_1
-                      delta: 这是一张小女孩的暖色调肖像特写。她留着棕色卷发
-                    - type: response.output_text.delta
-                      sequence_number: 15
-                      output_index: 1
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_msg_1
-                      delta: 和齐刘海，穿着带蕾丝边的米白色连衣裙，微微笑着看向镜头。画面
-                    - type: response.output_text.delta
-                      sequence_number: 16
-                      output_index: 1
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_msg_1
-                      delta: 采用柔和的侧光与浅景深，背景呈棕灰色虚化，整体温馨
-                    - type: response.output_text.delta
-                      sequence_number: 17
-                      output_index: 1
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_msg_1
-                      delta: 自然。
-                    - type: response.output_text.done
-                      sequence_number: 18
-                      output_index: 1
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_msg_1
-                      text: >-
-                        这是一张小女孩的暖色调肖像特写。她留着棕色卷发和齐刘海，穿着带蕾丝边的米白色连衣裙，微微笑着看向镜头。画面采用柔和的侧光与浅景深，背景呈棕灰色虚化，整体温馨自然。
-                    - type: response.content_part.done
-                      sequence_number: 19
-                      part:
-                        type: output_text
-                        text: >-
-                          这是一张小女孩的暖色调肖像特写。她留着棕色卷发和齐刘海，穿着带蕾丝边的米白色连衣裙，微微笑着看向镜头。画面采用柔和的侧光与浅景深，背景呈棕灰色虚化，整体温馨自然。
-                        annotations: []
-                      output_index: 1
-                      content_index: 0
-                      item_id: 07229fa479c585e3683008175f57bd8f_msg_1
-                    - type: response.output_item.done
-                      sequence_number: 20
-                      item:
-                        id: 07229fa479c585e3683008175f57bd8f_msg_1
-                        type: message
-                        status: completed
-                        role: assistant
-                        content:
-                          - type: output_text
-                            text: >-
-                              这是一张小女孩的暖色调肖像特写。她留着棕色卷发和齐刘海，穿着带蕾丝边的米白色连衣裙，微微笑着看向镜头。画面采用柔和的侧光与浅景深，背景呈棕灰色虚化，整体温馨自然。
-                            annotations: []
-                      output_index: 1
-                    - type: response.completed
-                      sequence_number: 21
-                      response:
-                        id: 07229fa479c585e3683008175f57bd8f
-                        object: response
-                        created_at: 1792240804
-                        model: MiniMax-M4
-                        status: completed
-                        output:
-                          - id: 07229fa479c585e3683008175f57bd8f_rs
-                            type: reasoning
-                            status: completed
-                            summary: []
-                            content:
-                              - type: reasoning_text
-                                text: >-
-                                  We need answer Chinese describe image. Need be
-                                  careful child, identity unknown. Need content:
-                                  close-up portrait of young girl, brown wavy
-                                  hair bangs, looking camera slight smile, cream
-                                  lace dress, warm golden light, neutral blurred
-                                  background. We should not infer ethnicity
-                                  perhaps. concise. Maybe mention eyes
-                                  green/hazel. Need answer in Chinese.
-                          - id: 07229fa479c585e3683008175f57bd8f_msg_1
-                            type: message
-                            status: completed
-                            role: assistant
-                            content:
-                              - type: output_text
-                                text: >-
-                                  这是一张小女孩的暖色调肖像特写。她留着棕色卷发和齐刘海，穿着带蕾丝边的米白色连衣裙，微微笑着看向镜头。画面采用柔和的侧光与浅景深，背景呈棕灰色虚化，整体温馨自然。
-                                annotations: []
-                        output_text: >-
-                          这是一张小女孩的暖色调肖像特写。她留着棕色卷发和齐刘海，穿着带蕾丝边的米白色连衣裙，微微笑着看向镜头。画面采用柔和的侧光与浅景深，背景呈棕灰色虚化，整体温馨自然。
-                        usage:
-                          input_tokens: 1407
-                          output_tokens: 121
-                          total_tokens: 1528
-                          input_tokens_details:
-                            cached_tokens: 1405
-                          output_tokens_details:
-                            reasoning_tokens: 70
-                        error: null
-                        incomplete_details: null
-                        instructions: null
-                        metadata: {}
-                        tools: null
-                        tool_choice: auto
-                        temperature: 1
-                        top_p: 0.95
-                        text:
-                          format:
-                            type: text
-                        reasoning:
-                          effort: max
-                          summary: null
-                        max_output_tokens: null
-                        parallel_tool_calls: true
-                        previous_response_id: null
-                        conversation: null
-                        store: false
-                        service_tier: null
-                        safety_identifier: null
-                        truncation: disabled
                 工具调用:
                   value:
                     id: 07229fa434e87bfb6278664eb2616841
@@ -712,10 +446,121 @@ paths:
                     service_tier: null
                     safety_identifier: null
                     truncation: disabled
+                JSON 模式:
+                  value:
+                    id: 07819bd5f94c23da80bbb9ae9166b1f8
+                    object: response
+                    created_at: 1798465749
+                    model: MiniMax-M4
+                    status: completed
+                    output:
+                      - id: 07819bd5f94c23da80bbb9ae9166b1f8_rs
+                        type: reasoning
+                        status: completed
+                        summary: []
+                        content:
+                          - type: reasoning_text
+                            text: We need JSON. Chinese keys perhaps.
+                      - id: 07819bd5f94c23da80bbb9ae9166b1f8_msg
+                        type: message
+                        status: completed
+                        role: assistant
+                        content:
+                          - type: output_text
+                            text: '{"首都":"巴黎","货币":"欧元"}'
+                            annotations: []
+                    output_text: '{"首都":"巴黎","货币":"欧元"}'
+                    usage:
+                      input_tokens: 245
+                      output_tokens: 19
+                      total_tokens: 264
+                      input_tokens_details:
+                        cached_tokens: 172
+                      output_tokens_details:
+                        reasoning_tokens: 10
+                    error: null
+                    incomplete_details: null
+                    instructions: 你是一个严格输出 JSON 格式结果的助手。
+                    metadata: {}
+                    tools: null
+                    tool_choice: auto
+                    temperature: 1
+                    top_p: 0.95
+                    text:
+                      format:
+                        type: json_object
+                    reasoning:
+                      effort: low
+                      summary: null
+                    max_output_tokens: 512
+                    parallel_tool_calls: true
+                    previous_response_id: null
+                    conversation: null
+                    store: false
+                    service_tier: null
+                    safety_identifier: null
+                    truncation: disabled
+                工具选择:
+                  value:
+                    id: 07819bd723d6cae1e59c9d056f3b55a9
+                    object: response
+                    created_at: 1798465751
+                    model: MiniMax-M4
+                    status: completed
+                    output:
+                      - id: 07819bd723d6cae1e59c9d056f3b55a9_fc_0
+                        type: function_call
+                        status: completed
+                        call_id: call_function_egjtxv83mjn5_1
+                        name: get_weather
+                        arguments: '{"location": "San Francisco, US"}'
+                    output_text: null
+                    usage:
+                      input_tokens: 500
+                      output_tokens: 31
+                      total_tokens: 531
+                      input_tokens_details:
+                        cached_tokens: 496
+                    error: null
+                    incomplete_details: null
+                    instructions: null
+                    metadata: {}
+                    tools:
+                      - type: function
+                        name: get_weather
+                        description: Get the current weather for a given location.
+                        parameters:
+                          type: object
+                          properties:
+                            location:
+                              type: string
+                              description: >-
+                                The city and state/country, e.g. San Francisco,
+                                US
+                          required:
+                            - location
+                    tool_choice:
+                      name: get_weather
+                      type: function
+                    temperature: 1
+                    top_p: 0.95
+                    text:
+                      format:
+                        type: text
+                    reasoning:
+                      effort: low
+                      summary: null
+                    max_output_tokens: 512
+                    parallel_tool_calls: true
+                    previous_response_id: null
+                    conversation: null
+                    store: false
+                    service_tier: null
+                    safety_identifier: null
+                    truncation: disabled
             text/event-stream:
               schema:
-                type: object
-                description: 流式响应（SSE）。每个事件的 `data` 为 JSON，`type` 字段标识事件类型。
+                $ref: '#/components/schemas/ResponsesStreamEvent'
               examples:
                 流式:
                   value:
@@ -1016,6 +861,266 @@ paths:
                         service_tier: null
                         safety_identifier: null
                         truncation: disabled
+                流式工具调用:
+                  value:
+                    - type: response.created
+                      sequence_number: 0
+                      response:
+                        id: 07229fa434e87bfb6278664eb2616841
+                        object: response
+                        created_at: 1792240804
+                        model: MiniMax-M4
+                        status: in_progress
+                        output: []
+                        output_text: null
+                        usage: null
+                        error: null
+                        incomplete_details: null
+                        instructions: null
+                        metadata: {}
+                        tools:
+                          - type: function
+                            name: get_weather
+                            description: Get the current weather for a given location.
+                            parameters:
+                              type: object
+                              properties:
+                                location:
+                                  type: string
+                                  description: >-
+                                    The city and state/country, e.g. San
+                                    Francisco, US
+                              required:
+                                - location
+                        tool_choice: auto
+                        temperature: 1
+                        top_p: 0.95
+                        text:
+                          format:
+                            type: text
+                        reasoning:
+                          effort: max
+                          summary: null
+                        max_output_tokens: null
+                        parallel_tool_calls: true
+                        previous_response_id: null
+                        conversation: null
+                        store: false
+                        service_tier: null
+                        safety_identifier: null
+                        truncation: disabled
+                    - type: response.in_progress
+                      sequence_number: 1
+                      response:
+                        id: 07229fa434e87bfb6278664eb2616841
+                        object: response
+                        created_at: 1792240804
+                        model: MiniMax-M4
+                        status: in_progress
+                        output: []
+                        output_text: null
+                        usage: null
+                        error: null
+                        incomplete_details: null
+                        instructions: null
+                        metadata: {}
+                        tools:
+                          - type: function
+                            name: get_weather
+                            description: Get the current weather for a given location.
+                            parameters:
+                              type: object
+                              properties:
+                                location:
+                                  type: string
+                                  description: >-
+                                    The city and state/country, e.g. San
+                                    Francisco, US
+                              required:
+                                - location
+                        tool_choice: auto
+                        temperature: 1
+                        top_p: 0.95
+                        text:
+                          format:
+                            type: text
+                        reasoning:
+                          effort: max
+                          summary: null
+                        max_output_tokens: null
+                        parallel_tool_calls: true
+                        previous_response_id: null
+                        conversation: null
+                        store: false
+                        service_tier: null
+                        safety_identifier: null
+                        truncation: disabled
+                    - type: response.output_item.added
+                      sequence_number: 2
+                      output_index: 0
+                      item:
+                        id: 07229fa434e87bfb6278664eb2616841_rs
+                        type: reasoning
+                        status: in_progress
+                        summary: []
+                        content: []
+                    - type: response.content_part.added
+                      sequence_number: 3
+                      item_id: 07229fa434e87bfb6278664eb2616841_rs
+                      output_index: 0
+                      content_index: 0
+                      part:
+                        type: reasoning_text
+                        text: ''
+                    - type: response.reasoning_text.delta
+                      sequence_number: 4
+                      item_id: 07229fa434e87bfb6278664eb2616841_rs
+                      output_index: 0
+                      content_index: 0
+                      delta: 'The user asks in Chinese: "What''s the current weathe'
+                    - type: response.reasoning_text.delta
+                      sequence_number: 5
+                      item_id: 07229fa434e87bfb6278664eb2616841_rs
+                      output_index: 0
+                      content_index: 0
+                      delta: r in San Francisco?" I should call the get_weather tool.
+                    - type: response.reasoning_text.done
+                      sequence_number: 6
+                      item_id: 07229fa434e87bfb6278664eb2616841_rs
+                      output_index: 0
+                      content_index: 0
+                      text: >-
+                        The user asks in Chinese: "What's the current weather in
+                        San Francisco?" I should call the get_weather tool.
+                    - type: response.content_part.done
+                      sequence_number: 7
+                      item_id: 07229fa434e87bfb6278664eb2616841_rs
+                      output_index: 0
+                      content_index: 0
+                      part:
+                        type: reasoning_text
+                        text: >-
+                          The user asks in Chinese: "What's the current weather
+                          in San Francisco?" I should call the get_weather tool.
+                    - type: response.output_item.done
+                      sequence_number: 8
+                      output_index: 0
+                      item:
+                        id: 07229fa434e87bfb6278664eb2616841_rs
+                        type: reasoning
+                        status: completed
+                        summary: []
+                        content:
+                          - type: reasoning_text
+                            text: >-
+                              The user asks in Chinese: "What's the current
+                              weather in San Francisco?" I should call the
+                              get_weather tool.
+                    - type: response.output_item.added
+                      sequence_number: 9
+                      output_index: 1
+                      item:
+                        id: 07229fa434e87bfb6278664eb2616841_fc_0
+                        type: function_call
+                        status: in_progress
+                        call_id: call_function_f5xolsmpgj3i_1
+                        name: get_weather
+                        arguments: ''
+                    - type: response.function_call_arguments.delta
+                      sequence_number: 10
+                      item_id: 07229fa434e87bfb6278664eb2616841_fc_0
+                      output_index: 1
+                      delta: '{"location":'
+                    - type: response.function_call_arguments.delta
+                      sequence_number: 11
+                      item_id: 07229fa434e87bfb6278664eb2616841_fc_0
+                      output_index: 1
+                      delta: ' "San Francisco, US"}'
+                    - type: response.function_call_arguments.done
+                      sequence_number: 12
+                      item_id: 07229fa434e87bfb6278664eb2616841_fc_0
+                      output_index: 1
+                      name: get_weather
+                      arguments: '{"location": "San Francisco, US"}'
+                    - type: response.output_item.done
+                      sequence_number: 13
+                      output_index: 1
+                      item:
+                        id: 07229fa434e87bfb6278664eb2616841_fc_0
+                        type: function_call
+                        status: completed
+                        call_id: call_function_f5xolsmpgj3i_1
+                        name: get_weather
+                        arguments: '{"location": "San Francisco, US"}'
+                    - type: response.completed
+                      sequence_number: 14
+                      response:
+                        id: 07229fa434e87bfb6278664eb2616841
+                        object: response
+                        created_at: 1792240804
+                        model: MiniMax-M4
+                        status: completed
+                        output:
+                          - id: 07229fa434e87bfb6278664eb2616841_rs
+                            type: reasoning
+                            status: completed
+                            summary: []
+                            content:
+                              - type: reasoning_text
+                                text: >-
+                                  The user asks in Chinese: "What's the current
+                                  weather in San Francisco?" I should call the
+                                  get_weather tool.
+                          - id: 07229fa434e87bfb6278664eb2616841_fc_0
+                            type: function_call
+                            status: completed
+                            call_id: call_function_f5xolsmpgj3i_1
+                            name: get_weather
+                            arguments: '{"location": "San Francisco, US"}'
+                        output_text: null
+                        usage:
+                          input_tokens: 463
+                          output_tokens: 54
+                          total_tokens: 517
+                          input_tokens_details:
+                            cached_tokens: 229
+                          output_tokens_details:
+                            reasoning_tokens: 24
+                        error: null
+                        incomplete_details: null
+                        instructions: null
+                        metadata: {}
+                        tools:
+                          - type: function
+                            name: get_weather
+                            description: Get the current weather for a given location.
+                            parameters:
+                              type: object
+                              properties:
+                                location:
+                                  type: string
+                                  description: >-
+                                    The city and state/country, e.g. San
+                                    Francisco, US
+                              required:
+                                - location
+                        tool_choice: auto
+                        temperature: 1
+                        top_p: 0.95
+                        text:
+                          format:
+                            type: text
+                        reasoning:
+                          effort: max
+                          summary: null
+                        max_output_tokens: null
+                        parallel_tool_calls: true
+                        previous_response_id: null
+                        conversation: null
+                        store: false
+                        service_tier: null
+                        safety_identifier: null
+                        truncation: disabled
 components:
   schemas:
     CreateResponseReq:
@@ -1071,10 +1176,43 @@ components:
           items:
             $ref: '#/components/schemas/Tool'
         tool_choice:
-          type: string
-          enum:
-            - auto
-          description: 工具选择策略：`auto` 表示由模型自动判断是否调用工具
+          description: >-
+            工具选择策略。完整策略（`none`、`auto`、`required` 及指定函数 `{"type": "function",
+            "name": "..."}`）仅 `MiniMax-M4` 支持；其他模型仅支持默认的 `auto` 行为，传入其他值不生效。使用
+            `MiniMax-M4` 时，传入不支持的 `tool_choice` 值、函数名为空，或使用 `required`/指定函数但未在
+            `tools` 中声明对应函数，将返回参数错误（`2013`）。
+          oneOf:
+            - title: 模式字符串
+              type: string
+              enum:
+                - none
+                - auto
+                - required
+              description: >-
+                `none`：不调用任何工具，直接生成回复（仅 `MiniMax-M4`
+                支持）；`auto`：由模型自主决定是否调用工具（默认）；`required`：强制模型至少调用一个 `tools`
+                中声明的函数工具（仅 `MiniMax-M4` 支持）。
+            - title: 指定函数
+              type: object
+              description: 强制模型调用指定名称的函数工具（扁平结构，仅 `MiniMax-M4` 支持）。该函数必须在 `tools` 中已声明。
+              required:
+                - type
+                - name
+              properties:
+                type:
+                  type: string
+                  enum:
+                    - function
+                  description: 固定为 `function`。
+                name:
+                  type: string
+                  description: 要强制调用的函数名称，须在 `tools` 中已声明。
+        parallel_tool_calls:
+          type: boolean
+          default: true
+          description: >-
+            是否允许模型在单轮回复中并行调用多个工具，默认 `true`。设为 `false` 时限制单轮最多调用一个工具（当
+            `tool_choice` 为 `none` 时不生效）。仅 `MiniMax-M4` 支持；其他模型传入会被忽略。
         metadata:
           type: object
           description: 请求元数据，key-value 均为字符串
@@ -1085,7 +1223,9 @@ components:
           description: Prompt 缓存路由标识
         text:
           type: object
-          description: 输出格式控制
+          description: >-
+            输出格式控制。`json_object` 模式仅 `MiniMax-M4` 支持，开启后约束模型输出合法的 JSON 对象；其他模型传入
+            `json_object` 会被忽略。
           properties:
             format:
               type: object
@@ -1094,8 +1234,11 @@ components:
                   type: string
                   enum:
                     - text
+                    - json_object
                   default: text
-                  description: 输出格式类型
+                  description: >-
+                    输出格式类型：`text` 为默认文本输出；`json_object` 为 JSON 对象输出（仅
+                    `MiniMax-M4` 支持）。
         reasoning:
           type: object
           description: 推理控制配置。各模型默认状态与 `effort` 支持情况请参阅[模型对比](/guides/text-models-matrix)。
@@ -1143,6 +1286,7 @@ components:
         status:
           type: string
           enum:
+            - in_progress
             - completed
             - incomplete
             - failed
@@ -1157,7 +1301,12 @@ components:
           nullable: true
           description: 便捷字段：所有文本输出拼接后的结果
         usage:
-          $ref: '#/components/schemas/Usage'
+          description: >-
+            Token 使用情况（流式 `response.created` / `response.in_progress` 阶段为
+            `null`，在终态事件与非流式响应中返回）。
+          oneOf:
+            - $ref: '#/components/schemas/Usage'
+            - type: 'null'
         error:
           type: object
           nullable: true
@@ -1179,9 +1328,49 @@ components:
               enum:
                 - max_output_tokens
                 - content_filter
+        tool_choice:
+          description: >-
+            工具选择策略。回显请求入参 `tool_choice`（模式字符串或指定函数对象），未传时默认返回 `"auto"`（完整策略仅
+            `MiniMax-M4` 生效）。
+          oneOf:
+            - title: 模式字符串
+              type: string
+              enum:
+                - none
+                - auto
+                - required
+            - title: 指定函数
+              type: object
+              required:
+                - type
+                - name
+              properties:
+                type:
+                  type: string
+                  enum:
+                    - function
+                name:
+                  type: string
+        text:
+          type: object
+          description: >-
+            输出格式配置。回显请求入参 `text`，未传时默认返回 `{"format": {"type":
+            "text"}}`（`json_object` 仅 `MiniMax-M4` 生效）。
+          properties:
+            format:
+              type: object
+              properties:
+                type:
+                  type: string
+                  enum:
+                    - text
+                    - json_object
+                  description: 输出格式类型
         parallel_tool_calls:
           type: boolean
-          description: 请求中暂不支持该参数，传入后将被忽略，响应中固定返回 **`true`**。
+          description: >-
+            是否允许并行工具调用。按请求入参 `parallel_tool_calls` 回显，未传时默认返回 `true`（仅
+            `MiniMax-M4` 生效）。
         store:
           type: boolean
           description: 请求中暂不支持该参数，传入后将被忽略，响应中固定返回 **`false`**。
@@ -1208,6 +1397,31 @@ components:
           type: string
           nullable: true
           description: 请求中暂不支持该参数，传入后将被忽略，响应中固定返回 **`null`**。
+    ResponsesStreamEvent:
+      description: >-
+        流式响应（SSE）事件体，按顶层 `type` 区分。每个事件由 `event: <type>` 与 `data: <JSON>`
+        组成；不同事件携带各自专属载荷字段（如 `response`、`item`、`part`、`delta`、`text`、`arguments`
+        等）。
+      oneOf:
+        - $ref: '#/components/schemas/ResponseCreatedEvent'
+        - $ref: '#/components/schemas/ResponseInProgressEvent'
+        - $ref: '#/components/schemas/ResponseOutputItemAddedEvent'
+        - $ref: '#/components/schemas/ResponseContentPartAddedEvent'
+        - $ref: '#/components/schemas/ResponseOutputTextDeltaEvent'
+        - $ref: '#/components/schemas/ResponseOutputTextDoneEvent'
+        - $ref: '#/components/schemas/ResponseReasoningTextDeltaEvent'
+        - $ref: '#/components/schemas/ResponseReasoningTextDoneEvent'
+        - $ref: '#/components/schemas/ResponseReasoningSummaryPartAddedEvent'
+        - $ref: '#/components/schemas/ResponseReasoningSummaryTextDeltaEvent'
+        - $ref: '#/components/schemas/ResponseReasoningSummaryTextDoneEvent'
+        - $ref: '#/components/schemas/ResponseReasoningSummaryPartDoneEvent'
+        - $ref: '#/components/schemas/ResponseContentPartDoneEvent'
+        - $ref: '#/components/schemas/ResponseFunctionCallArgumentsDeltaEvent'
+        - $ref: '#/components/schemas/ResponseFunctionCallArgumentsDoneEvent'
+        - $ref: '#/components/schemas/ResponseOutputItemDoneEvent'
+        - $ref: '#/components/schemas/ResponseCompletedEvent'
+        - $ref: '#/components/schemas/ResponseIncompleteEvent'
+        - $ref: '#/components/schemas/ResponseFailedEvent'
     InputItem:
       type: object
       description: >-
@@ -1328,6 +1542,7 @@ components:
             status:
               type: string
               enum:
+                - in_progress
                 - completed
             role:
               type: string
@@ -1362,6 +1577,7 @@ components:
             status:
               type: string
               enum:
+                - in_progress
                 - completed
             summary:
               type: array
@@ -1395,6 +1611,7 @@ components:
             status:
               type: string
               enum:
+                - in_progress
                 - completed
             call_id:
               type: string
@@ -1429,6 +1646,529 @@ components:
         total_tokens:
           type: integer
           description: 总 token 数
+    ResponseCreatedEvent:
+      type: object
+      title: response.created
+      description: >-
+        响应创建事件，标志流式生成开始，此时 `response.status` 为 `in_progress`、`output`
+        为空数组、`usage` 为 `null`。
+      required:
+        - type
+        - sequence_number
+        - response
+      properties:
+        type:
+          type: string
+          enum:
+            - response.created
+          description: 固定为 `response.created`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        response:
+          $ref: '#/components/schemas/CreateResponseResp'
+    ResponseInProgressEvent:
+      type: object
+      title: response.in_progress
+      description: 响应进入生成中状态。
+      required:
+        - type
+        - sequence_number
+        - response
+      properties:
+        type:
+          type: string
+          enum:
+            - response.in_progress
+          description: 固定为 `response.in_progress`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        response:
+          $ref: '#/components/schemas/CreateResponseResp'
+    ResponseOutputItemAddedEvent:
+      type: object
+      title: response.output_item.added
+      description: >-
+        新增输出项事件（`message`、`reasoning` 或 `function_call`，此时 `item.status` 为
+        `in_progress`）。
+      required:
+        - type
+        - sequence_number
+        - output_index
+        - item
+      properties:
+        type:
+          type: string
+          enum:
+            - response.output_item.added
+          description: 固定为 `response.output_item.added`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        item:
+          $ref: '#/components/schemas/OutputItem'
+    ResponseContentPartAddedEvent:
+      type: object
+      title: response.content_part.added
+      description: 输出项新增内容片段事件（`output_text` 或 `reasoning_text`）。
+      required:
+        - type
+        - sequence_number
+        - item_id
+        - output_index
+        - content_index
+        - part
+      properties:
+        type:
+          type: string
+          enum:
+            - response.content_part.added
+          description: 固定为 `response.content_part.added`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        item_id:
+          type: string
+          description: 所属输出项的 ID。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        content_index:
+          type: integer
+          description: 内容片段在输出项 `content` 数组中的索引。
+        part:
+          $ref: '#/components/schemas/StreamContentPart'
+    ResponseOutputTextDeltaEvent:
+      type: object
+      title: response.output_text.delta
+      description: 文本回复增量事件，`delta` 为文本字符串片段。
+      required:
+        - type
+        - sequence_number
+        - item_id
+        - output_index
+        - content_index
+        - delta
+      properties:
+        type:
+          type: string
+          enum:
+            - response.output_text.delta
+          description: 固定为 `response.output_text.delta`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        item_id:
+          type: string
+          description: 所属输出项的 ID。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        content_index:
+          type: integer
+          description: 内容片段在输出项 `content` 数组中的索引。
+        delta:
+          type: string
+          description: 增量文本内容。
+    ResponseOutputTextDoneEvent:
+      type: object
+      title: response.output_text.done
+      description: 文本回复完成事件，`text` 为该内容片段的完整拼接结果。
+      required:
+        - type
+        - sequence_number
+        - item_id
+        - output_index
+        - content_index
+        - text
+      properties:
+        type:
+          type: string
+          enum:
+            - response.output_text.done
+          description: 固定为 `response.output_text.done`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        item_id:
+          type: string
+          description: 所属输出项的 ID。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        content_index:
+          type: integer
+          description: 内容片段在输出项 `content` 数组中的索引。
+        text:
+          type: string
+          description: 完整文本内容。
+    ResponseReasoningTextDeltaEvent:
+      type: object
+      title: response.reasoning_text.delta
+      description: 明文思考过程增量事件，`delta` 为思考文本片段。
+      required:
+        - type
+        - sequence_number
+        - item_id
+        - output_index
+        - content_index
+        - delta
+      properties:
+        type:
+          type: string
+          enum:
+            - response.reasoning_text.delta
+          description: 固定为 `response.reasoning_text.delta`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        item_id:
+          type: string
+          description: 所属输出项的 ID。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        content_index:
+          type: integer
+          description: 内容片段在输出项 `content` 数组中的索引。
+        delta:
+          type: string
+          description: 增量思考文本。
+    ResponseReasoningTextDoneEvent:
+      type: object
+      title: response.reasoning_text.done
+      description: 明文思考过程完成事件，`text` 为完整思考文本。
+      required:
+        - type
+        - sequence_number
+        - item_id
+        - output_index
+        - content_index
+        - text
+      properties:
+        type:
+          type: string
+          enum:
+            - response.reasoning_text.done
+          description: 固定为 `response.reasoning_text.done`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        item_id:
+          type: string
+          description: 所属输出项的 ID。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        content_index:
+          type: integer
+          description: 内容片段在输出项 `content` 数组中的索引。
+        text:
+          type: string
+          description: 完整思考文本。
+    ResponseReasoningSummaryPartAddedEvent:
+      type: object
+      title: response.reasoning_summary_part.added
+      description: 思考摘要片段开始事件（在开启思考摘要/保护模式时返回）。
+      required:
+        - type
+        - sequence_number
+        - item_id
+        - output_index
+        - summary_index
+        - part
+      properties:
+        type:
+          type: string
+          enum:
+            - response.reasoning_summary_part.added
+          description: 固定为 `response.reasoning_summary_part.added`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        item_id:
+          type: string
+          description: 所属输出项的 ID。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        summary_index:
+          type: integer
+          description: 思考摘要片段在 `reasoning.summary` 数组中的索引。
+        part:
+          $ref: '#/components/schemas/ReasoningSummaryPart'
+    ResponseReasoningSummaryTextDeltaEvent:
+      type: object
+      title: response.reasoning_summary_text.delta
+      description: 思考摘要文本增量事件，`delta` 为摘要文本片段。
+      required:
+        - type
+        - sequence_number
+        - item_id
+        - output_index
+        - summary_index
+        - delta
+      properties:
+        type:
+          type: string
+          enum:
+            - response.reasoning_summary_text.delta
+          description: 固定为 `response.reasoning_summary_text.delta`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        item_id:
+          type: string
+          description: 所属输出项的 ID。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        summary_index:
+          type: integer
+          description: 思考摘要片段在 `reasoning.summary` 数组中的索引。
+        delta:
+          type: string
+          description: 增量思考摘要文本。
+    ResponseReasoningSummaryTextDoneEvent:
+      type: object
+      title: response.reasoning_summary_text.done
+      description: 思考摘要文本完成事件，`text` 为完整摘要文本。
+      required:
+        - type
+        - sequence_number
+        - item_id
+        - output_index
+        - summary_index
+        - text
+      properties:
+        type:
+          type: string
+          enum:
+            - response.reasoning_summary_text.done
+          description: 固定为 `response.reasoning_summary_text.done`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        item_id:
+          type: string
+          description: 所属输出项的 ID。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        summary_index:
+          type: integer
+          description: 思考摘要片段在 `reasoning.summary` 数组中的索引。
+        text:
+          type: string
+          description: 完整思考摘要文本。
+    ResponseReasoningSummaryPartDoneEvent:
+      type: object
+      title: response.reasoning_summary_part.done
+      description: 思考摘要片段完成事件。
+      required:
+        - type
+        - sequence_number
+        - item_id
+        - output_index
+        - summary_index
+        - part
+      properties:
+        type:
+          type: string
+          enum:
+            - response.reasoning_summary_part.done
+          description: 固定为 `response.reasoning_summary_part.done`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        item_id:
+          type: string
+          description: 所属输出项的 ID。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        summary_index:
+          type: integer
+          description: 思考摘要片段在 `reasoning.summary` 数组中的索引。
+        part:
+          $ref: '#/components/schemas/ReasoningSummaryPart'
+    ResponseContentPartDoneEvent:
+      type: object
+      title: response.content_part.done
+      description: 输出项内容片段完成事件。
+      required:
+        - type
+        - sequence_number
+        - item_id
+        - output_index
+        - content_index
+        - part
+      properties:
+        type:
+          type: string
+          enum:
+            - response.content_part.done
+          description: 固定为 `response.content_part.done`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        item_id:
+          type: string
+          description: 所属输出项的 ID。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        content_index:
+          type: integer
+          description: 内容片段在输出项 `content` 数组中的索引。
+        part:
+          $ref: '#/components/schemas/StreamContentPart'
+    ResponseFunctionCallArgumentsDeltaEvent:
+      type: object
+      title: response.function_call_arguments.delta
+      description: 函数调用参数 JSON 增量事件，`delta` 为参数 JSON 字符串片段。
+      required:
+        - type
+        - sequence_number
+        - item_id
+        - output_index
+        - delta
+      properties:
+        type:
+          type: string
+          enum:
+            - response.function_call_arguments.delta
+          description: 固定为 `response.function_call_arguments.delta`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        item_id:
+          type: string
+          description: 所属输出项的 ID。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        delta:
+          type: string
+          description: 函数入参的 JSON 字符串片段。
+    ResponseFunctionCallArgumentsDoneEvent:
+      type: object
+      title: response.function_call_arguments.done
+      description: 函数调用参数完成事件，携带函数名称 `name` 与完整 JSON 参数字符串 `arguments`。
+      required:
+        - type
+        - sequence_number
+        - item_id
+        - output_index
+        - name
+        - arguments
+      properties:
+        type:
+          type: string
+          enum:
+            - response.function_call_arguments.done
+          description: 固定为 `response.function_call_arguments.done`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        item_id:
+          type: string
+          description: 所属输出项的 ID。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        name:
+          type: string
+          description: 函数名称。
+        arguments:
+          type: string
+          description: 完整的函数入参 JSON 字符串。
+    ResponseOutputItemDoneEvent:
+      type: object
+      title: response.output_item.done
+      description: 输出项完成事件，携带完整的 `item`（`status` 为 `completed`）。
+      required:
+        - type
+        - sequence_number
+        - output_index
+        - item
+      properties:
+        type:
+          type: string
+          enum:
+            - response.output_item.done
+          description: 固定为 `response.output_item.done`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        output_index:
+          type: integer
+          description: 输出项在 `response.output` 数组中的索引。
+        item:
+          $ref: '#/components/schemas/OutputItem'
+    ResponseCompletedEvent:
+      type: object
+      title: response.completed
+      description: 响应正常完成的终态事件，`response` 包含完整 `output`、`output_text` 与 `usage`。
+      required:
+        - type
+        - sequence_number
+        - response
+      properties:
+        type:
+          type: string
+          enum:
+            - response.completed
+          description: 固定为 `response.completed`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        response:
+          $ref: '#/components/schemas/CreateResponseResp'
+    ResponseIncompleteEvent:
+      type: object
+      title: response.incomplete
+      description: >-
+        响应未完整结束的终态事件（如触发 `max_output_tokens` 或 `content_filter`），与
+        `response.completed` 互斥。
+      required:
+        - type
+        - sequence_number
+        - response
+      properties:
+        type:
+          type: string
+          enum:
+            - response.incomplete
+          description: 固定为 `response.incomplete`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        response:
+          $ref: '#/components/schemas/CreateResponseResp'
+    ResponseFailedEvent:
+      type: object
+      title: response.failed
+      description: 流式开始后发生错误的终态事件，`response.status` 为 `failed` 且包含 `response.error`。
+      required:
+        - type
+        - sequence_number
+        - response
+      properties:
+        type:
+          type: string
+          enum:
+            - response.failed
+          description: 固定为 `response.failed`。
+        sequence_number:
+          type: integer
+          description: 从 0 开始单调递增的 SSE 事件序号。
+        response:
+          $ref: '#/components/schemas/CreateResponseResp'
     ContentPart:
       type: object
       required:
@@ -1501,6 +2241,58 @@ components:
                 max_long_side_pixel:
                   type: integer
                   description: 视频帧最长边的像素约束
+    StreamContentPart:
+      description: >-
+        流式内容片段对象（用于 `response.content_part.added` 与
+        `response.content_part.done`）。
+      oneOf:
+        - type: object
+          title: output_text
+          required:
+            - type
+            - text
+          properties:
+            type:
+              type: string
+              enum:
+                - output_text
+              description: 固定为 `output_text`。
+            text:
+              type: string
+              description: 文本内容（`added` 时为空字符串，`done` 时为完整文本）。
+            annotations:
+              type: array
+              description: 引用标注列表。
+        - type: object
+          title: reasoning_text
+          required:
+            - type
+            - text
+          properties:
+            type:
+              type: string
+              enum:
+                - reasoning_text
+              description: 固定为 `reasoning_text`。
+            text:
+              type: string
+              description: 思考文本内容（`added` 时为空字符串，`done` 时为完整思考文本）。
+    ReasoningSummaryPart:
+      type: object
+      title: summary_text
+      description: 思考摘要片段对象（用于 `response.reasoning_summary_part.*` 事件）。
+      required:
+        - type
+        - text
+      properties:
+        type:
+          type: string
+          enum:
+            - summary_text
+          description: 固定为 `summary_text`。
+        text:
+          type: string
+          description: 摘要文本（`added` 时为空字符串，`done` 时为完整摘要）。
   securitySchemes:
     bearerAuth:
       type: http

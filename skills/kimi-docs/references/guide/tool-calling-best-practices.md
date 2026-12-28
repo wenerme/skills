@@ -84,7 +84,7 @@ agent:
 
 ## 按任务复杂度确定推理强度
 
-请求顶层 `reasoning_effort` 支持 `low` / `high` / `max` 三档，默认 `max`。建议在会话开始前根据任务复杂度确定该配置。配置说明见[推理强度](use-reasoning-effort.md)。
+请求顶层 `reasoning_effort` 默认 `max`，可选档位随模型而异。建议在会话开始前根据任务复杂度确定该配置。配置说明见[推理强度](use-reasoning-effort.md)。
 
 ## 完整流程
 

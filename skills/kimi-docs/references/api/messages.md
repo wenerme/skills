@@ -98,7 +98,17 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MessagesRequest'
+              oneOf:
+                - $ref: '#/components/schemas/KimiK32FlashMessagesRequest'
+                - $ref: '#/components/schemas/KimiK31ProMessagesRequest'
+                - $ref: '#/components/schemas/KimiK3MessagesRequest'
+              discriminator:
+                propertyName: model
+                mapping:
+                  kimi-k3.2-flash: '#/components/schemas/KimiK32FlashMessagesRequest'
+                  kimi-k3.1-pro: '#/components/schemas/KimiK31ProMessagesRequest'
+                  kimi-k3.1-pro-highspeed: '#/components/schemas/KimiK31ProMessagesRequest'
+                  kimi-k3: '#/components/schemas/KimiK3MessagesRequest'
       responses:
         '200':
           description: 消息响应
@@ -148,112 +158,95 @@ paths:
         - bearerAuth: []
 components:
   schemas:
-    MessagesRequest:
-      title: Kimi K3 系列
-      type: object
-      properties:
-        model:
-          type: string
-          description: >-
-            使用的模型 ID。本接口当前支持 `kimi-k3.1-pro`、`kimi-k3.1-pro-highspeed` 和
-            `kimi-k3`。
-          enum:
-            - kimi-k3.1-pro
-            - kimi-k3.1-pro-highspeed
-            - kimi-k3
-          default: kimi-k3.1-pro
-        messages:
-          type: array
-          description: 对话消息列表。若最后一条为 assistant 消息，模型会从该消息内容之后继续生成（Partial Mode）。
-          items:
-            $ref: '#/components/schemas/MessagesMessageParam'
-        max_tokens:
-          type: integer
-          minimum: 1
-          description: 本次生成的最大 Token 数，必填。达到上限而未结束时 `stop_reason` 为 `max_tokens`。
-        system:
-          oneOf:
-            - type: string
-            - type: array
-              items:
-                $ref: '#/components/schemas/MessagesTextBlockParam'
-          description: 系统提示，可为字符串或 text 块数组
-        stream:
-          type: boolean
-          default: false
-          description: 是否以 Server-Sent Events 流式返回，默认 false
-        stop_sequences:
-          type: array
-          items:
-            type: string
-          maxItems: 5
-          description: 停用词，完全匹配时停止输出，匹配到的词本身不会被输出。最多 5 个，每个不超过 32 字节。
-        tools:
-          type: array
-          description: 模型可调用的工具列表
-          items:
-            $ref: '#/components/schemas/MessagesTool'
-        tool_choice:
-          $ref: '#/components/schemas/MessagesToolChoice'
-        metadata:
-          type: object
+    KimiK32FlashMessagesRequest:
+      title: kimi-k3.2-flash
+      allOf:
+        - $ref: '#/components/schemas/MessagesRequestBase'
+        - type: object
           properties:
-            user_id:
+            model:
               type: string
-              description: >-
-                标识终端用户或会话的稳定 ID，用于提高缓存命中率与滥用检测。建议使用哈希后的值，不要传入可识别个人身份的信息。对 Coding
-                Agent 建议传 session id 并在会话期间保持不变。
-        cache_control:
-          type: object
-          description: >-
-            上下文缓存写入选项，仅在顶层传入时生效，messages 消息体内的 cache_control 标记会被忽略。不传时默认按 5m
-            TTL 读写缓存
-          properties:
-            type:
-              type: string
+              description: 模型 ID
               enum:
-                - ephemeral
-              description: 缓存类型，固定为 ephemeral
-            ttl:
-              type: string
-              enum:
-                - 5m
-                - 1h
-              default: 5m
-              description: 缓存写入的有效期，5m 与 1h 两档缓存相互独立。相同前缀的请求在有效期内命中后，缓存有效期按原 TTL 刷新
-          required:
-            - type
-        output_config:
-          type: object
-          description: 输出配置：推理强度与结构化输出
-          properties:
-            effort:
-              type: string
-              enum:
-                - low
-                - high
-                - max
-              default: max
-              description: 推理强度，支持 low、high、max，默认 max。切换档位会破坏前缀缓存命中，建议在会话开始前确定。
-            format:
+                - kimi-k3.2-flash
+              default: kimi-k3.2-flash
+            output_config:
               type: object
-              description: 结构化输出。设置后模型输出严格遵循给定 JSON Schema 的 JSON。
+              description: 输出配置：推理强度与结构化输出
               properties:
-                type:
+                effort:
                   type: string
                   enum:
-                    - json_schema
-                schema:
-                  type: object
-                  description: 输出需遵循的 JSON Schema
-                  additionalProperties: true
-              required:
-                - type
-                - schema
-      required:
-        - model
-        - messages
-        - max_tokens
+                    - low
+                    - medium
+                    - high
+                    - xhigh
+                    - max
+                  default: max
+                  description: >-
+                    推理强度，支持 low、medium、high、xhigh 和 max，默认为
+                    max。切换档位会破坏前缀缓存命中，建议在会话开始前确定。
+                format:
+                  $ref: '#/components/schemas/MessagesOutputFormat'
+          required:
+            - model
+    KimiK31ProMessagesRequest:
+      title: kimi-k3.1-pro 系列
+      allOf:
+        - $ref: '#/components/schemas/MessagesRequestBase'
+        - type: object
+          properties:
+            model:
+              type: string
+              description: 模型 ID
+              enum:
+                - kimi-k3.1-pro
+                - kimi-k3.1-pro-highspeed
+              default: kimi-k3.1-pro
+            output_config:
+              type: object
+              description: 输出配置：推理强度与结构化输出
+              properties:
+                effort:
+                  type: string
+                  enum:
+                    - low
+                    - high
+                    - max
+                  default: max
+                  description: 推理强度，支持 low、high 和 max，默认为 max。切换档位会破坏前缀缓存命中，建议在会话开始前确定。
+                format:
+                  $ref: '#/components/schemas/MessagesOutputFormat'
+          required:
+            - model
+    KimiK3MessagesRequest:
+      title: kimi-k3
+      allOf:
+        - $ref: '#/components/schemas/MessagesRequestBase'
+        - type: object
+          properties:
+            model:
+              type: string
+              description: 模型 ID
+              enum:
+                - kimi-k3
+              default: kimi-k3
+            output_config:
+              type: object
+              description: 输出配置：推理强度与结构化输出
+              properties:
+                effort:
+                  type: string
+                  enum:
+                    - low
+                    - high
+                    - max
+                  default: max
+                  description: 推理强度，支持 low、high 和 max，默认为 max。切换档位会破坏前缀缓存命中，建议在会话开始前确定。
+                format:
+                  $ref: '#/components/schemas/MessagesOutputFormat'
+          required:
+            - model
     MessagesResponse:
       type: object
       properties:
@@ -623,6 +616,88 @@ components:
             - message
       required:
         - error
+    MessagesRequestBase:
+      type: object
+      properties:
+        messages:
+          type: array
+          description: 对话消息列表。若最后一条为 assistant 消息，模型会从该消息内容之后继续生成（Partial Mode）。
+          items:
+            $ref: '#/components/schemas/MessagesMessageParam'
+        max_tokens:
+          type: integer
+          minimum: 1
+          description: 本次生成的最大 Token 数，必填。达到上限而未结束时 `stop_reason` 为 `max_tokens`。
+        system:
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                $ref: '#/components/schemas/MessagesTextBlockParam'
+          description: 系统提示，可为字符串或 text 块数组
+        stream:
+          type: boolean
+          default: false
+          description: 是否以 Server-Sent Events 流式返回，默认 false
+        stop_sequences:
+          type: array
+          items:
+            type: string
+          maxItems: 5
+          description: 停用词，完全匹配时停止输出，匹配到的词本身不会被输出。最多 5 个，每个不超过 32 字节。
+        tools:
+          type: array
+          description: 模型可调用的工具列表
+          items:
+            $ref: '#/components/schemas/MessagesTool'
+        tool_choice:
+          $ref: '#/components/schemas/MessagesToolChoice'
+        metadata:
+          type: object
+          properties:
+            user_id:
+              type: string
+              description: >-
+                标识终端用户或会话的稳定 ID，用于提高缓存命中率与滥用检测。建议使用哈希后的值，不要传入可识别个人身份的信息。对 Coding
+                Agent 建议传 session id 并在会话期间保持不变。
+        cache_control:
+          type: object
+          description: >-
+            上下文缓存写入选项，仅在顶层传入时生效，messages 消息体内的 cache_control 标记会被忽略。不传时默认按 5m
+            TTL 读写缓存
+          properties:
+            type:
+              type: string
+              enum:
+                - ephemeral
+              description: 缓存类型，固定为 ephemeral
+            ttl:
+              type: string
+              enum:
+                - 5m
+                - 1h
+              default: 5m
+              description: 缓存写入的有效期，5m 与 1h 两档缓存相互独立。相同前缀的请求在有效期内命中后，缓存有效期按原 TTL 刷新
+          required:
+            - type
+      required:
+        - messages
+        - max_tokens
+    MessagesOutputFormat:
+      type: object
+      description: 结构化输出。设置后模型输出严格遵循给定 JSON Schema 的 JSON。
+      properties:
+        type:
+          type: string
+          enum:
+            - json_schema
+        schema:
+          type: object
+          description: 输出需遵循的 JSON Schema
+          additionalProperties: true
+      required:
+        - type
+        - schema
     MessagesMessageParam:
       type: object
       properties:
