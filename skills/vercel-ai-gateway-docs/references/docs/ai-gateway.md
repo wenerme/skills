@@ -114,7 +114,7 @@ If you're evaluating AI gateways, each of these guides compares Vercel AI Gatewa
 - [Vercel AI Gateway vs Datadog AI Gateway](https://vercel.com/kb/guide/vercel-ai-gateway-vs-datadog-ai-gateway): Call catalog models on Vercel's provider keys, or connect your own provider accounts and add access policies and AI Guard checks in Datadog.
 - [Vercel AI Gateway vs Neon AI Gateway](https://vercel.com/kb/guide/vercel-ai-gateway-vs-neon-ai-gateway): One gateway host for every environment, next to an endpoint and credential scoped to each Neon database branch.
 - [Vercel AI Gateway vs Netlify AI Gateway](https://vercel.com/kb/guide/vercel-ai-gateway-vs-netlify-ai-gateway): Call models from any host with one credential, or use provider SDKs with the keys Netlify injects into the compute it runs.
-- [Vercel AI Gateway vs OpenRouter](https://vercel.com/kb/guide/vercel-ai-gateway-vs-openrouter): Team-wide routing rules and Vercel OIDC authentication, next to OpenRouter's router models, response caching, and prompt guardrails.
+- [Vercel AI Gateway vs OpenRouter](https://vercel.com/kb/guide/vercel-ai-gateway-vs-openrouter): Team-wide routing rules and Vercel OIDC authentication, next to OpenRouter's response caching and prompt guardrails.
 
 ## Configure and operate AI Gateway
 

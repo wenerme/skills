@@ -128,6 +128,17 @@ and the repository exists.
 1. Check the `git` user's shell with `getent passwd git | cut -d: -f7`. Change it with `usermod` or `chsh` if needed.
 2. Verify that `gitea serv` in `.ssh/authorized_keys` uses the correct configuration file.
 
+### Push rejected with "Gitea environment not set"
+
+```text
+error: Rejecting changes as Gitea environment not set. Push through Gitea over HTTP, or over SSH with a key managed by Gitea.
+```
+
+The push reached the repository without going through Gitea.
+
+1. Add the public key to your Gitea account. If it was also added to `.ssh/authorized_keys` by hand, remove that entry.
+2. On the server, push to the HTTP or SSH URL instead of the repository path.
+
 ## Why are releases or tags missing after migration?
 
 Select **Releases** during [migration](../usage/repository/migration.md). Gitea imports tags automatically.

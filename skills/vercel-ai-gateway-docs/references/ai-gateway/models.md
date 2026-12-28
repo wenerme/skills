@@ -1,8 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 539 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 574 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `zai/glm-5.4`, `deepseek/deepseek-v4.1-flash`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `amazon/ergo-1.0`, `moonshotai/kimi-k3`.
+> List of all 538 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 573 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.4`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `amazon/ergo-1.0`, `moonshotai/kimi-k3`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -228,7 +228,6 @@
 | heygen/heygen-decision-1-turbo | decision | 262.1K | $0.09/1M | $0.00/1M | heygen | decision, vision, video-input |
 | heygen/heygen-video-1 | video | 0 | $0.00/1M | $0.00/1M | heygen | text-to-video, image-to-video, vision, video-generation |
 | humansand/ampersand-v0.1 | chat | 1M | $1.00/1M | $5.20/1M | humansand | implicit-caching, reasoning, tool-use |
-| inception/mercury-3 | chat | 1M | $0.10/1M | $0.35/1M | inception | implicit-caching, reasoning, structured-output, tool-use |
 | inclusionai/ling-3.0-flash | chat | 256K | $0.02/1M | $0.06/1M | novita | reasoning, tool-use, implicit-caching, open-weights |
 | inclusionai/ling-3.0-flash-fin | chat | 256K | $0.07/1M | $0.22/1M | novita | reasoning, tool-use, open-weights |
 | inclusionai/ling-3.0-flash-sante | chat | 256K | $0.07/1M | $0.22/1M | novita | reasoning, tool-use, implicit-caching, open-weights |
@@ -537,14 +536,14 @@
 | zai/glm-5 | chat | 202.8K | $1.00/1M | $3.20/1M | zai, bedrock, novita | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5-turbo | chat | 202.8K | $1.20/1M | $4.00/1M | zai | reasoning, tool-use, implicit-caching |
 | zai/glm-5.1 | chat | 204.8K | $1.38/1M | $4.40/1M | zai, novita | reasoning, tool-use, implicit-caching, structured-output, open-weights |
-| zai/glm-5.2 | chat | 1.0M | $0.56/1M | $1.80/1M | zai, baseten, wafer, deepinfra, parasail, togetherai, streamlake, novita, alibaba, digitalocean, nebius, friendli, runware, tencent | reasoning, tool-use, implicit-caching, structured-output, open-weights |
+| zai/glm-5.2 | chat | 1.0M | $0.56/1M | $1.80/1M | zai, baseten, wafer, deepinfra, parasail, togetherai, streamlake, novita, alibaba, digitalocean, nebius, runware, tencent | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.2-fast | chat | 1M | $2.10/1M | $6.60/1M | baseten, alibaba | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.3 | chat | 1.0M | $0.32/1M | $1.76/1M | zai, deepinfra, friendli, baseten, fireworks, modal, parasail, togetherai, digitalocean, morph, novita, wafer, runware, streamlake, crusoe, alibaba, inference-net, relace, bedrock, tencent, sail-research, telnyx, mistral, piris, scx-ai | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.3-fast | chat | 1.0M | $2.10/1M | $6.60/1M | baseten, alibaba | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.3-flash | chat | 1.0M | $0.06/1M | $0.22/1M | zai, baseten, novita, deepinfra, wafer, modal, togetherai, morph, parasail, friendli, digitalocean, fireworks, runware, particle, streamlake, boundless, inference-net, tencent, pareto, sail-research, telnyx, nebius, mistral, piris | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | zai/glm-5.3-flashx | chat | 1M | $0.37/1M | $1.25/1M | zai | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | zai/glm-5.3-flashx-legal | chat | 1M | $0.37/1M | $1.25/1M | zai | implicit-caching, reasoning, structured-output, tool-use, vision |
-| zai/glm-5.4 | chat | 1.0M | $1.40/1M | $4.40/1M | zai, baseten, modal, friendli, scx-ai, mistral, bedrock, nebius, wafer | implicit-caching, reasoning, structured-output, tool-use, vision |
+| zai/glm-5.4 | chat | 1.0M | $1.26/1M | $3.96/1M | zai, baseten, modal, friendli, scx-ai, mistral, bedrock, nebius, wafer | implicit-caching, reasoning, structured-output, tool-use, vision |
 | zai/glm-5v-turbo | chat | 200K | $1.20/1M | $4.00/1M | zai | reasoning, tool-use, implicit-caching, vision, file-input, structured-output |
 
 ---
@@ -2361,14 +2360,6 @@ Ampersand v0.1 is a collaborator model from Humans& for shared goals, group conv
 - **Max output tokens:** 32.8K
 - **Cached input cost:** $0.20/1M
 - **Details:** <https://vercel.com/ai-gateway/models/humansand/ampersand-v0.1>
-
-### inception/mercury-3
-
-Mercury 3 is Inception’s most capable model for agentic workflows and real-time applications. It is one of the world’s fastest models, powered by diffusion.
-
-- **Max output tokens:** 131.1K
-- **Cached input cost:** $0.01/1M
-- **Details:** <https://vercel.com/ai-gateway/models/inception/mercury-3>
 
 ### inclusionai/ling-3.0-flash
 
