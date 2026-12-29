@@ -1788,7 +1788,7 @@ Use when implementing React state management with Zustand, including context-sco
 
 > 160 skills, 63615 files, 693 MiB total
 >
-> Updated: 2026-12-28 21:08 UTC
+> Updated: 2026-12-29 07:15 UTC
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1834,8 +1834,8 @@ Use when implementing React state management with Zustand, including context-sco
 | [codex-docs](./skills/codex-docs/SKILL.md) | 164 | 1.4 MiB |
 | [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15660 | 105 MiB |
 | [daisyui](./skills/daisyui/SKILL.md) | 73 | 82 KiB |
-| [deepinfra-docs](./skills/deepinfra-docs/SKILL.md) | 8 | 452 KiB |
-| [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 74 | 683 KiB |
+| [deepinfra-docs](./skills/deepinfra-docs/SKILL.md) | 8 | 443 KiB |
+| [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 74 | 682 KiB |
 | [doris-docs](./skills/doris-docs/SKILL.md) | 1722 | 11 MiB |
 | [duckdb-clients](./skills/duckdb-clients/SKILL.md) | 83 | 1.4 MiB |
 | [duckdb-data](./skills/duckdb-data/SKILL.md) | 27 | 151 KiB |
@@ -1846,7 +1846,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [duckdb-quack](./skills/duckdb-quack/SKILL.md) | 9 | 44 KiB |
 | [duckdb-sql](./skills/duckdb-sql/SKILL.md) | 128 | 943 KiB |
 | [elevenlabs-docs](./skills/elevenlabs-docs/SKILL.md) | 8 | 100 KiB |
-| [evalscope-cli](./skills/evalscope-cli/SKILL.md) | 6 | 25 KiB |
+| [evalscope-cli](./skills/evalscope-cli/SKILL.md) | 6 | 26 KiB |
 | [evalscope-docs](./skills/evalscope-docs/SKILL.md) | 425 | 2.6 MiB |
 | [exa-docs](./skills/exa-docs/SKILL.md) | 11 | 698 KiB |
 | [fal-docs](./skills/fal-docs/SKILL.md) | 16 | 203 KiB |
@@ -1868,7 +1868,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [google-ai-docs](./skills/google-ai-docs/SKILL.md) | 200 | 5.4 MiB |
 | [grafana-docs](./skills/grafana-docs/SKILL.md) | 654 | 7.3 MiB |
 | [grafana-plugin-docs](./skills/grafana-plugin-docs/SKILL.md) | 746 | 5.8 MiB |
-| [hono-docs](./skills/hono-docs/SKILL.md) | 96 | 407 KiB |
+| [hono-docs](./skills/hono-docs/SKILL.md) | 96 | 408 KiB |
 | [huawei-modelarts-maas-docs](./skills/huawei-modelarts-maas-docs/SKILL.md) | 10 | 354 KiB |
 | [huggingface-docs](./skills/huggingface-docs/SKILL.md) | 374 | 2.4 MiB |
 | [humanizer](./skills/humanizer/SKILL.md) | 1 | 21 KiB |
@@ -1882,7 +1882,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [lark-node-sdk](./skills/lark-node-sdk/SKILL.md) | 1 | 5.8 KiB |
 | [linear-docs](./skills/linear-docs/SKILL.md) | 137 | 2.0 MiB |
 | [litellm-docs](./skills/litellm-docs/SKILL.md) | 2 | 3.9 KiB |
-| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 58 | 636 KiB |
+| [llamacpp-docs](./skills/llamacpp-docs/SKILL.md) | 58 | 637 KiB |
 | [llamafactory-docs](./skills/llamafactory-docs/SKILL.md) | 40 | 193 KiB |
 | [luanti-docs](./skills/luanti-docs/SKILL.md) | 176 | 1.7 MiB |
 | [mastra](./skills/mastra/SKILL.md) | 15 | 122 KiB |
@@ -1947,7 +1947,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [wode-db-schema-pattern](./skills/wode-db-schema-pattern/SKILL.md) | 2 | 8.8 KiB |
 | [wode-emittery-pattern](./skills/wode-emittery-pattern/SKILL.md) | 2 | 9.8 KiB |
 | [writing-skills](./skills/writing-skills/SKILL.md) | 10 | 108 KiB |
-| [xai-grok-docs](./skills/xai-grok-docs/SKILL.md) | 10 | 352 KiB |
+| [xai-grok-docs](./skills/xai-grok-docs/SKILL.md) | 10 | 353 KiB |
 | [zellij-docs](./skills/zellij-docs/SKILL.md) | 91 | 860 KiB |
 | [zellij-session-manager](./skills/zellij-session-manager/SKILL.md) | 1 | 19 KiB |
 | [zhipu-docs](./skills/zhipu-docs/SKILL.md) | 276 | 4.7 MiB |

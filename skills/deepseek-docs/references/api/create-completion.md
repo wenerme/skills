@@ -578,7 +578,7 @@ null
 
       - **`safety_tokens`** (可选)
 
-        DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `completion_tokens` 中。仅在 `safety_check` 为 `high` 时返回。
+        DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `completion_tokens` 中。可能不返回，也可能为 `0`。
 
         - `type`: `integer`
 

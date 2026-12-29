@@ -270,7 +270,7 @@ print(response.model_dump_json(indent=2))
 
     `input` 与 `instructions` 至少传一个。
 
-    使用联网工具或 `safety_check` 为 `high` 时，部分输入 item 不被接受。详见 [联网工具指南](https://api-docs.deepseek.com/zh-cn/guides/web_tools.md#responses-api)。
+    使用联网工具时，部分输入 item 不被接受。详见 [联网工具指南](https://api-docs.deepseek.com/zh-cn/guides/web_tools.md#responses-api)。
 
     - `nullable`: `true`
 
@@ -522,7 +522,7 @@ print(response.model_dump_json(indent=2))
 
   - **`safety_check`** (可选)
 
-    DeepSeek 扩展字段。`level` 设为 `high` 时开启基础风控，审核模型的输入与输出。详见 [模型内容安全指南](https://api-docs.deepseek.com/zh-cn/guides/safety.md)。
+    DeepSeek 扩展字段。设置模型输入与输出的内容审核级别。详见 [模型内容安全指南](https://api-docs.deepseek.com/zh-cn/guides/safety.md)。
 
     - `type`: `object`
 
@@ -534,7 +534,7 @@ print(response.model_dump_json(indent=2))
 
       - **`level`** (必填)
 
-        `high`：开启基础风控。`low`：默认检查，与不传 `safety_check` 相同。
+        `low`：默认内容审核，与不传 `safety_check` 相同。`high`：更严格的输入与输出内容审核，适用于对外提供产品或服务的场景。详见[模型内容安全指南](https://api-docs.deepseek.com/zh-cn/guides/safety.md)。
 
         - `type`: `string`
 
@@ -1006,7 +1006,7 @@ OpenAI Responses API 格式的模型响应对象。
 
       - **`safety_tokens`** (可选)
 
-        DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `output_tokens` 中。仅在 `safety_check` 为 `high` 时返回。
+        DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `output_tokens` 中。可能不返回，也可能为 `0`。
 
         - `type`: `integer`
 

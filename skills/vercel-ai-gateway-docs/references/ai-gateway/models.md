@@ -1,8 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 538 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 573 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1017`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.4`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`, `amazon/ergo-1.0`.
+> List of all 539 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 574 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.4`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`, `amazon/ergo-1.0`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -166,6 +166,8 @@
 | elevenlabs/music-v2.5 | speech | 0 | $0.00/1M | $0.00/1M | elevenlabs | music |
 | elevenlabs/scribe-v2 | transcription | 0 | $0.20/hr | — | elevenlabs | transcription |
 | elevenlabs/scribe-v2-realtime | transcription | 0 | $0.22/hr | — | elevenlabs | websockets |
+| elevenlabs/scribe-v3 | transcription | 0 | $0.20/hr | — | elevenlabs | transcription |
+| elevenlabs/scribe-v3-live | transcription | 0 | $0.22/hr | — | elevenlabs | websockets |
 | elevenlabs/sound-effects-v2 | speech | 0 | $0.00/1M | $0.00/1M | elevenlabs | sound-effects |
 | elorian/glimpse | chat | 220K | $0.60/1M | $3.00/1M | elorian | implicit-caching, reasoning, video-input, vision |
 | exa/search | tool | 0 | $0.00/1M | $0.00/1M | exa | tool, web-search |
@@ -298,7 +300,7 @@
 | minimax/minimax-h3-max | video | 0 | $0.00/1M | $0.00/1M | minimax | video-generation, text-to-video, image-to-video, vision, open-weights |
 | minimax/minimax-m2.1 | chat | 204.8K | $0.30/1M | $1.20/1M | bedrock | reasoning, tool-use, structured-output, open-weights |
 | minimax/minimax-m2.5 | chat | 1M | $0.30/1M | $1.20/1M | bedrock | reasoning, tool-use, structured-output, open-weights |
-| minimax/minimax-m3 | chat | 1.0M | $0.30/1M | $1.20/1M | minimax, fireworks, nebius | implicit-caching, reasoning, tool-use, vision, file-input, structured-output, open-weights |
+| minimax/minimax-m3 | chat | 1M | $0.30/1M | $1.20/1M | minimax, fireworks | implicit-caching, reasoning, tool-use, vision, file-input, structured-output, open-weights |
 | minimax/minimax-m3.1-flash | chat | 1.0M | $0.10/1M | $0.50/1M | minimax, fireworks, togetherai, inference-net, parasail, digitalocean | implicit-caching, reasoning, tool-use, vision, structured-output, open-weights |
 | minimax/minimax-m4 | chat | 1.0M | $0.80/1M | $3.10/1M | minimax, fireworks, modal | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | mistral/codestral | chat | 128K | $0.30/1M | $0.90/1M | mistral | tool-use, structured-output |
@@ -429,7 +431,6 @@
 | parallel/parallel-decisions-fast | decision | 32K | $0.00/1M | $0.00/1M | parallel | decision |
 | parallel/search | tool | 0 | $0.00/1M | $0.00/1M | parallel | tool, web-search |
 | particle/particle-1 | chat | 1.0M | $0.07/1M | $0.50/1M | particle | implicit-caching, reasoning, tool-use, vision |
-| perplexity/pplx-decider-flash-v1.2 | decision | 262.1K | $0.01/1M | $0.00/1M | perplexity | decision, vision |
 | perplexity/pplx-decider-flash-v1.3 | decision | 262.1K | $0.01/1M | $0.00/1M | perplexity | decision, vision, open-weights |
 | perplexity/pplx-decider-v1.2 | decision | 262.1K | $0.02/1M | $0.00/1M | perplexity | decision, vision |
 | perplexity/pplx-decider-v1.3 | decision | 262.1K | $0.02/1M | $0.00/1M | perplexity | decision, vision, open-weights |
@@ -536,7 +537,7 @@
 | zai/glm-5 | chat | 202.8K | $1.00/1M | $3.20/1M | zai, bedrock, novita | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5-turbo | chat | 202.8K | $1.20/1M | $4.00/1M | zai | reasoning, tool-use, implicit-caching |
 | zai/glm-5.1 | chat | 204.8K | $1.38/1M | $4.40/1M | zai, novita | reasoning, tool-use, implicit-caching, structured-output, open-weights |
-| zai/glm-5.2 | chat | 1.0M | $0.56/1M | $1.80/1M | zai, baseten, wafer, deepinfra, parasail, togetherai, streamlake, novita, alibaba, digitalocean, nebius, runware, tencent | reasoning, tool-use, implicit-caching, structured-output, open-weights |
+| zai/glm-5.2 | chat | 1M | $0.56/1M | $1.80/1M | zai, baseten, wafer, deepinfra, parasail, togetherai, streamlake, novita, alibaba, digitalocean, runware, tencent | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.2-fast | chat | 1M | $2.10/1M | $6.60/1M | baseten, alibaba | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.3 | chat | 1.0M | $0.32/1M | $1.76/1M | zai, deepinfra, friendli, baseten, fireworks, modal, parasail, togetherai, digitalocean, morph, novita, wafer, runware, streamlake, crusoe, alibaba, inference-net, relace, bedrock, tencent, sail-research, telnyx, mistral, piris, scx-ai | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.3-fast | chat | 1.0M | $2.10/1M | $6.60/1M | baseten, alibaba | reasoning, tool-use, implicit-caching, structured-output, open-weights |
@@ -1836,6 +1837,20 @@ Real-time speech-to-text over WebSocket with manual or voice-activity-based comm
 - **Transcription WebSocket cost:** $0.22/hr
 - **Details:** <https://vercel.com/ai-gateway/models/elevenlabs/scribe-v2-realtime>
 
+### elevenlabs/scribe-v3
+
+ElevenLabs' most accurate speech-to-text model for recorded audio, with speaker diarization, word-level timestamps, number formatting and secondary languages for mixed-language audio. Supports more than 90 languages and is billed per second of input audio.
+
+- **Transcription duration cost:** $0.20/hr
+- **Details:** <https://vercel.com/ai-gateway/models/elevenlabs/scribe-v3>
+
+### elevenlabs/scribe-v3-live
+
+ElevenLabs' most accurate real-time speech-to-text model over WebSocket, with turn prediction, manual or voice-activity-based commits, optional word timestamps and language detection. Supports more than 90 languages and is billed per second of streamed audio.
+
+- **Transcription WebSocket cost:** $0.22/hr
+- **Details:** <https://vercel.com/ai-gateway/models/elevenlabs/scribe-v3-live>
+
 ### elevenlabs/sound-effects-v2
 
 Sound effects generation from text prompts, billed per second of generated audio.
@@ -2916,7 +2931,7 @@ MiniMax M2.5 is an agent-native frontier model trained explicitly to reason effi
 
 MiniMax-M3 is a frontier-class foundation model that unites the three capabilities defining today's frontier: a 1M-token context window, frontier coding and agentic performance, and native multimodality — the first open-weight model to deliver all three in a single system.
 
-- **Max output tokens:** 1.0M
+- **Max output tokens:** 1M
 - **Cached input cost:** $0.06/1M
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/minimax/minimax-m3>
@@ -4077,12 +4092,6 @@ Particle-1 is Particle AI’s model for agentic coding and software engineering,
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/particle/particle-1>
 
-### perplexity/pplx-decider-flash-v1.2
-
-Perplexity Decider Flash V1.2 is a 4B multimodal decision model for high-volume classification, routing, labeling, and filtering. It evaluates text, structured JSON, and images against yes/no questions, custom choices, and ordered rubrics, returning typed answers with probabilities. It supports a 256K context window.
-
-- **Details:** <https://vercel.com/ai-gateway/models/perplexity/pplx-decider-flash-v1.2>
-
 ### perplexity/pplx-decider-flash-v1.3
 
 Perplexity Decider Flash V1.3 is a multimodal decision model for high-volume classification, routing, labeling, and filtering. It evaluates text, structured JSON, and images against yes/no questions, custom choices, and ordered rubrics, returning typed answers with probabilities. It supports a 256K context window.
@@ -4904,7 +4913,7 @@ GLM-5.1 delivers a major leap in coding capability, with particularly significan
 
 GLM-5.2 delivers powerful coding capabilities, usable 1M-context support, and continued strengths in long-horizon tasks.
 
-- **Max output tokens:** 1.0M
+- **Max output tokens:** 128K
 - **Cached input cost:** $0.10/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available

@@ -186,7 +186,7 @@ Files API 上传文件的存储与上传配额见 [Files API：限制](files_api
 
 - 图片可以出现在 `user`、`system` 和 `tool` 消息中。`assistant` 消息携带图片会返回 `400` 错误。
 
-开启 [模型内容安全](safety.md) 后，送入模型的图片会经过审核。图片未通过审核时，响应以拒答结束，并指出是哪些图片，见 [处理拒答](safety.md#handling-refusals)。
+图片未通过审核时，请求可能返回 `400`，或响应以拒答结束，见 [处理拒答](safety.md#handling-refusals)。
 
 ***
 

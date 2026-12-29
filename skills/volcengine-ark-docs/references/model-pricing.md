@@ -417,8 +417,8 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
 
 |模型名称 |计费项 |单价 |
 |:---|:---|:---|
-|Doubao-Seed-World-1.0 |世界初始化 |XX 元/次 |
-|^^ |实时交互 |XX 元/M token |
+|Doubao-Seed-World-1.0 |世界初始化 |** 元/次 |
+|^^ |实时交互 |** 元/M token |
 
 <span id="world-model-notes"></span>
 ### 补充说明

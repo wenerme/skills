@@ -194,8 +194,8 @@
   "google-ai-docs/batch-mode.md": {
     "url": "https://aistudio.google.com/docs/batch-api",
     "skill": "google-ai-docs",
-    "size": 95799,
-    "updatedAt": "2026-12-19T05:04:54.944Z"
+    "size": 96367,
+    "updatedAt": "2026-12-29T07:06:11.832Z"
   },
   "google-ai-docs/changelog.md": {
     "url": "https://aistudio.google.com/docs/changelog",
@@ -206,8 +206,8 @@
   "google-ai-docs/deprecations.md": {
     "url": "https://aistudio.google.com/docs/deprecations",
     "skill": "google-ai-docs",
-    "size": 28713,
-    "updatedAt": "2026-12-28T20:59:13.096Z"
+    "size": 29581,
+    "updatedAt": "2026-12-29T07:05:50.857Z"
   },
   "google-ai-docs/decisions-api.md": {
     "url": "https://aistudio.google.com/docs/decisions-api",
@@ -404,8 +404,8 @@
   "google-ai-docs/image-generation.md": {
     "url": "https://aistudio.google.com/docs/image-generation",
     "skill": "google-ai-docs",
-    "size": 357108,
-    "updatedAt": "2026-12-23T05:57:58.937Z"
+    "size": 357187,
+    "updatedAt": "2026-12-29T07:06:24.822Z"
   },
   "google-ai-docs/models/gemini-nano-banana-2.1.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1",
@@ -644,8 +644,8 @@
   "google-ai-docs/whats-new-gemini-3.5.md": {
     "url": "https://aistudio.google.com/docs/whats-new-gemini-3.5",
     "skill": "google-ai-docs",
-    "size": 41735,
-    "updatedAt": "2026-12-19T05:05:24.229Z"
+    "size": 42970,
+    "updatedAt": "2026-12-29T07:06:39.659Z"
   },
   "google-ai-docs/deep-research.md": {
     "url": "https://aistudio.google.com/docs/deep-research",
@@ -722,8 +722,8 @@
   "google-ai-docs/models/gemini-3.5-flash.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-3.5-flash",
     "skill": "google-ai-docs",
-    "size": 3059,
-    "updatedAt": "2026-12-17T11:36:47.417Z"
+    "size": 4315,
+    "updatedAt": "2026-12-29T07:06:44.354Z"
   },
   "google-ai-docs/models/gemini-3.1-flash-lite.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite",
@@ -866,8 +866,8 @@
   "google-ai-docs/batch-api.md": {
     "url": "https://aistudio.google.com/docs/batch-api",
     "skill": "google-ai-docs",
-    "size": 95799,
-    "updatedAt": "2026-12-19T05:05:38.698Z"
+    "size": 96367,
+    "updatedAt": "2026-12-29T07:06:52.975Z"
   },
   "google-ai-docs/url-context.md": {
     "url": "https://aistudio.google.com/docs/url-context",

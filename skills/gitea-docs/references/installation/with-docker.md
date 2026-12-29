@@ -39,7 +39,7 @@ The [rootless image](with-docker-rootless.md) uses different volumes. Do not swi
    ```
 
 2. Choose `:latest` (stable), `:28` (latest 28.x) or `:28.5.0` (pinned).
-   Nightly tags are `:main-nightly` (development) and `:28-nightly` (release branch).
+   Nightly tags are `:main-nightly` (development) and `:29-nightly` (release branch).
 3. Match `USER_UID` and `USER_GID` to the owner of the host directory mounted at `/data` to avoid startup errors.
 4. [Set a unique secret key](#installation-secrets) before startup.
 

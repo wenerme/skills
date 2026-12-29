@@ -29,9 +29,9 @@ Read [Cloudflare Analytics](https://developers.cloudflare.com/analytics/faq/abou
 
 To view metrics for your website, in the Cloudflare dashboard, select your domain and go to **Analytics**.
 
-[Go to **HTTP Traffic** ↗](https://dash.cloudflare.com/?to=/:account/:zone/analytics/traffic)
+[Go to **Requests** ↗](https://dash.cloudflare.com/?to=/:account/:zone/analytics/requests)
 
-The Analytics page has tabs for **Traffic**, **Performance**, **Security**, **Cache**, **Origin**, **DNS**, and **Visitors**, with one time range and one set of filters shared across all tabs. The detailed HTTP Traffic, Security, Performance, and Workers views described in this page remain available from those tabs. To understand the various metrics available, refer to [Review your website metrics](#review-your-website-metrics).
+The Analytics page has tabs for **Requests**, **Visitors**, **Performance**, **Security**, **Cache**, **Origin**, **DNS**, and **Rules**, with one time range and one set of filters shared across all tabs. The detailed Requests, Security, Performance, and Workers views described in this page remain available from those tabs. To understand the various metrics available, refer to [Review your website metrics](#review-your-website-metrics).
 
 ---
 
@@ -48,28 +48,23 @@ Cloudflare analytics are case sensitive for paths and URIs. Make sure that filte
 
 Below is a summary of each Analytics app tab.
 
-### HTTP Traffic
+### Requests
 
 #### Free plan
 
-These metrics include legitimate user requests as well as crawlers and threats. The HTTP Traffic tab features the following panels: 
+These metrics include legitimate user requests as well as crawlers and threats. The Requests tab features the following panels:
 
-- **Web Traffic** - Displays metrics for *Requests*, *Bandwidth*, and *Unique Visitors*. If you are using Cloudflare Workers, subrequests data will not be visible in zone Traffic Analytics. Instead, you can find subrequests analytics under the **Workers & Pages** tab in the **Overview** section. Refer to [Worker Analytics](https://developers.cloudflare.com/analytics/account-and-zone-analytics/analytics-with-workers/#worker-analytics) for more information.
-- **Web Traffic Requests by Country** - Is an interactive map that breaks down the number of requests by country.  This panel also includes a data table for **Top Traffic Countries / Regions** that display the countries with the most number of requests (up to five, if the data exists).
+- **Total requests**, **Total data transfer**, and **Total visits** - Display totals for the selected time period. If you are using Cloudflare Workers, subrequests data will not be visible in zone analytics. Instead, you can find subrequests analytics under the **Workers & Pages** tab in the **Overview** section. Refer to [Worker Analytics](https://developers.cloudflare.com/analytics/account-and-zone-analytics/analytics-with-workers/#worker-analytics) for more information.
+- **Top countries** - Lists the countries with the most requests. For a map of page views by country, go to the **Visitors** tab.
 
 #### Pro, Business, or Enterprise plan
 
-Note
+Analytics are based on Cloudflare's edge logs, with no need for third party scripts or trackers. The Requests tab features the following metrics:
 
-Privacy-first HTTP Traffic Analytics are available on the Pro, Business, and Enterprise plans.
-
-Analytics are based on Cloudflare's edge logs, with no need for third party scripts or trackers. The HTTP Traffic tab features the following metrics:
-
-- **Requests** - An HTTP request. A typical page view requires many requests. If you are using Cloudflare Workers, subrequests data will not be visible in zone HTTP Traffic Analytics. Instead, you can find subrequests analytics under the **Workers & Pages** tab in the **Overview** section. Refer to [Worker Analytics](https://developers.cloudflare.com/analytics/account-and-zone-analytics/analytics-with-workers/#worker-analytics) for more information.
+- **Requests** - An HTTP request. A typical page view requires many requests. If you are using Cloudflare Workers, subrequests data will not be visible in zone analytics. Instead, you can find subrequests analytics under the **Workers & Pages** tab in the **Overview** section. Refer to [Worker Analytics](https://developers.cloudflare.com/analytics/account-and-zone-analytics/analytics-with-workers/#worker-analytics) for more information.
 - **Data Transfer** - Total HTTP data transferred in responses.
-- **Page views** - A page view is defined as a successful HTTP response with a content-type of HTML.
+- **Page views** - A page view is defined as a successful HTTP response with a content-type of HTML. Page views are available on the **Visitors** tab.
 - **Visits** - A visit is defined as a [page view](#page-views) that originated from a different website, or direct link. Cloudflare checks where the HTTP referer does not match the hostname. One visit can consist of multiple page views.
-- **API Requests** - An HTTP request for API data.
 
 To receive more detailed metrics, **Add filter**. You can also filter each metric by:
 
@@ -135,5 +130,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/analytics/account-and-zone-analytics/zone-analytics/#page","headline":"Zone Analytics","description":"Analyze request and bandwidth data per zone.","url":"https://developers.cloudflare.com/analytics/account-and-zone-analytics/zone-analytics/","inLanguage":"en","image":"https://developers.cloudflare.com/analytics/account-and-zone-analytics/zone-analytics/og.png?v=dcd0a5a0e02df53e","dateModified":"2026-10-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/analytics/account-and-zone-analytics/zone-analytics/#page","headline":"Zone Analytics","description":"Analyze request and bandwidth data per zone.","url":"https://developers.cloudflare.com/analytics/account-and-zone-analytics/zone-analytics/","inLanguage":"en","image":"https://developers.cloudflare.com/analytics/account-and-zone-analytics/zone-analytics/og.png?v=dcd0a5a0e02df53e","dateModified":"2026-12-28","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```
