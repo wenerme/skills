@@ -63,6 +63,9 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
 |GLM-5.4 |\- |8.00 |\- |2.00 |\- |28.00 |0.017 |
 |GLM-5.3-Flash |\- |0.80 |\- |0.23 |\- |2.80 |0.017 |
 |GLM-5.2 |\- |8.00 |\- |2.00 |\- |28.00 |0.017 |
+|Kimi-K3.2-Flash |缓存写入（5min） |2.00 |\- |0.04 |\- |8.00 |2.00 元/M token |
+|^^| | | | | | | | \
+| |缓存写入（1h） |2.00 |\- |0.04 |\- |8.00 |4.00 元/M token |
 |Kimi-K3.1-Pro |\- |13.00 |\- |1.30 |\- |68.00 |0.017 |
 |DeepSeek-V4.1-Flash |空闲时段 |1.00 |\- |0.02 |\- |4.00 |0.017 |
 |^^| | | | | | | | \
@@ -87,6 +90,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-pricing —— 最
     + 缓存存储单价 * 缓存存储token * 时长             # 缓存存储费用
     + 输出单价 * 输出token                            # 输出费用
   ```
+* Kimi-K3.2-Flash 的在线推理费用还包括缓存写入费，按成功写入的 token 数和所选有效期档位的单价计算，不按存储时长累计。档位说明见 [设置缓存有效期](https://ark.volcengine.com/docs/context-cache#cache-ttl)。
 * 分段计费：部分模型适用，不同输入长度（和输出长度），token 单价不同：
   * 举例：请求输入 200K tokens，输出 14K tokens，满足 **输入长度 (128, 256]** 条件，模型输入输出 token 按照：输入 2.4 元/M token，输出 24 元/M token 单价计费。
 * 常见问题： [如何查看历史调用的输入输出长度的区间分布？](https://ark.volcengine.com/docs/modelark-faq#historical-call-length-distribution)

@@ -91,13 +91,9 @@ agent:
 
 > [accordion] Kimi K3.1 Pro 如何选择推理强度？
 >
-> K3 始终开启思考模式，可通过请求顶层 `reasoning_effort` 设置推理强度，支持 `low`、`high`、`max` 三档，默认为 `max`。任务越复杂，建议选择越高档位；简单任务使用较低档位可以降低延迟和 Token 消耗。
+> K3.1 Pro 始终开启思考模式，可通过请求顶层 `reasoning_effort` 设置推理强度，支持 `low`、`high`、`max` 三档，默认为 `max`。如果希望模型尽量少思考、优先低延迟，可以设为 `low`。
 >
 > 详细用法与示例见 [推理强度](use-reasoning-effort.md)。
-
-> [accordion] Kimi K3.1 Pro 的思维链怎么关？
->
-> 目前关不了，K3 始终开启思考模式。如果觉得思考过程太长，可以将 `reasoning_effort` 设置为 `low` 降低推理强度，详见 [推理强度](use-reasoning-effort.md)。
 
 > [accordion] 可以先体验模型，再决定是否充值吗？
 >

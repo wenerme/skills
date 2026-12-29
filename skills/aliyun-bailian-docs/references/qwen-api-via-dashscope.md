@@ -31,18 +31,18 @@
       </Tab>
 
       <Tab title="Java代码">
-        - <strong>方式一：</strong>
-
         ```java
-        import com.alibaba.dashscope.protocol.Protocol;
-        MultiModalConversation conv = new MultiModalConversation(Protocol.HTTP.getValue(), "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1");
-        ```
+        import com.alibaba.dashscope.DashScopeClient;
 
-        - <strong>方式二：</strong>
-
-        ```java
-        import com.alibaba.dashscope.utils.Constants;
-        Constants.baseHttpApiUrl="https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1";
+        // 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+        // 文本生成与多模态模型的调用均使用此 client。
+        DashScopeClient client = DashScopeClient.builder()
+                // 若没有配置环境变量，请用阿里云百炼API Key将下行替换为：.apiKey("sk-xxx")
+                // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                .workspace("{WorkspaceId}")
+                .region("cn-beijing")
+                .build();
         ```
       </Tab>
     </Tabs>
@@ -74,18 +74,18 @@
       </Tab>
 
       <Tab title="Java代码">
-        - <strong>方式一：</strong>
-
         ```java
-        import com.alibaba.dashscope.protocol.Protocol;
-        MultiModalConversation conv = new MultiModalConversation(Protocol.HTTP.getValue(), "https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1");
-        ```
+        import com.alibaba.dashscope.DashScopeClient;
 
-        - <strong>方式二：</strong>
-
-        ```java
-        import com.alibaba.dashscope.utils.Constants;
-        Constants.baseHttpApiUrl="https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1";
+        // 以下为新加坡地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+        // 文本生成与多模态模型的调用均使用此 client。
+        DashScopeClient client = DashScopeClient.builder()
+                // 若没有配置环境变量，请用阿里云百炼API Key将下行替换为：.apiKey("sk-xxx")
+                // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                .workspace("{WorkspaceId}")
+                .region("ap-southeast-1")
+                .build();
         ```
       </Tab>
     </Tabs>
@@ -117,18 +117,18 @@
       </Tab>
 
       <Tab title="Java代码">
-        - <strong>方式一：</strong>
-
         ```java
-        import com.alibaba.dashscope.protocol.Protocol;
-        MultiModalConversation conv = new MultiModalConversation(Protocol.HTTP.getValue(), "https://{WorkspaceId}.us-east-1.maas.aliyuncs.com/api/v1");
-        ```
+        import com.alibaba.dashscope.DashScopeClient;
 
-        - <strong>方式二：</strong>
-
-        ```java
-        import com.alibaba.dashscope.utils.Constants;
-        Constants.baseHttpApiUrl="https://{WorkspaceId}.us-east-1.maas.aliyuncs.com/api/v1";
+        // 以下为美国（弗吉尼亚）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+        // 文本生成与多模态模型的调用均使用此 client。
+        DashScopeClient client = DashScopeClient.builder()
+                // 若没有配置环境变量，请用阿里云百炼API Key将下行替换为：.apiKey("sk-xxx")
+                // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                .workspace("{WorkspaceId}")
+                .region("us-east-1")
+                .build();
         ```
       </Tab>
     </Tabs>
@@ -160,18 +160,18 @@
       </Tab>
 
       <Tab title="Java代码">
-        - <strong>方式一：</strong>
-
         ```java
-        import com.alibaba.dashscope.protocol.Protocol;
-        MultiModalConversation conv = new MultiModalConversation(Protocol.HTTP.getValue(), "https://{WorkspaceId}.eu-central-1.maas.aliyuncs.com/api/v1");
-        ```
+        import com.alibaba.dashscope.DashScopeClient;
 
-        - <strong>方式二：</strong>
-
-        ```java
-        import com.alibaba.dashscope.utils.Constants;
-        Constants.baseHttpApiUrl="https://{WorkspaceId}.eu-central-1.maas.aliyuncs.com/api/v1";
+        // 以下为德国（法兰克福）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+        // 文本生成与多模态模型的调用均使用此 client。
+        DashScopeClient client = DashScopeClient.builder()
+                // 若没有配置环境变量，请用阿里云百炼API Key将下行替换为：.apiKey("sk-xxx")
+                // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                .workspace("{WorkspaceId}")
+                .region("eu-central-1")
+                .build();
         ```
       </Tab>
     </Tabs>
@@ -203,18 +203,18 @@
       </Tab>
 
       <Tab title="Java代码">
-        - <strong>方式一：</strong>
-
         ```java
-        import com.alibaba.dashscope.protocol.Protocol;
-        MultiModalConversation conv = new MultiModalConversation(Protocol.HTTP.getValue(), "https://{WorkspaceId}.ap-northeast-1.maas.aliyuncs.com/api/v1");
-        ```
+        import com.alibaba.dashscope.DashScopeClient;
 
-        - <strong>方式二：</strong>
-
-        ```java
-        import com.alibaba.dashscope.utils.Constants;
-        Constants.baseHttpApiUrl="https://{WorkspaceId}.ap-northeast-1.maas.aliyuncs.com/api/v1";
+        // 以下为日本（东京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+        // 文本生成与多模态模型的调用均使用此 client。
+        DashScopeClient client = DashScopeClient.builder()
+                // 若没有配置环境变量，请用阿里云百炼API Key将下行替换为：.apiKey("sk-xxx")
+                // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                .workspace("{WorkspaceId}")
+                .region("ap-northeast-1")
+                .build();
         ```
       </Tab>
     </Tabs>
@@ -244,11 +244,27 @@
         )
         ```
       </Tab>
+
+      <Tab title="Java代码">
+        ```java
+        import com.alibaba.dashscope.DashScopeClient;
+
+        // 以下为中国香港地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+        // 文本生成与多模态模型的调用均使用此 client。
+        DashScopeClient client = DashScopeClient.builder()
+                // 若没有配置环境变量，请用阿里云百炼API Key将下行替换为：.apiKey("sk-xxx")
+                // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                .workspace("{WorkspaceId}")
+                .region("cn-hongkong")
+                .build();
+        ```
+      </Tab>
     </Tabs>
   </Tab>
 </Tabs>
 
-调用时请将`{WorkspaceId}`替换为真实的[业务空间ID](regions.md#h2_migrate_domain)。
+调用时请将`{WorkspaceId}`替换为真实的[业务空间ID](regions.md#h2_migrate_domain)。若暂无业务空间，可省略`workspace`参数（SDK 将回退至共享网关，建议创建业务空间以获得更优的稳定性）。
 
 您需要已[获取与配置 API Key](get-api-key.md)并[配置API Key到环境变量](https://help.aliyun.com/zh/model-studio/configure-api-key-through-environment-variables)。如果通过DashScope SDK进行调用，需要[安装DashScope SDK](https://help.aliyun.com/zh/model-studio/install-sdk)。
 
@@ -272,6 +288,36 @@
     <tr>
       <td style={{  verticalAlign: "top"  }}>
         ## 请求体 <span id="2a1c410015otp" />
+
+        > **SDK 参数透传**：本页部分参数（如 `reasoning_effort`、`thinking_display`、`tool_stream`、`enable_code_interpreter`、`frequency_penalty` 等，各参数说明中会单独标注）在 Python SDK 与 Java SDK 中无显式入参，调用时需通过 `parameters` 传入，SDK 会将其原样并入 HTTP 请求的 `parameters` 对象：
+
+        <Tabs>
+          <Tab title="Python">
+            ```python
+            response = client.chat.completions.create(
+                # 此处以qwen-plus为例，可按需更换为其它文本生成模型
+                model="qwen-plus",
+                messages=messages,
+                parameters={"reasoning_effort": "high", "thinking_display": "summarized"},
+            )
+            ```
+          </Tab>
+
+          <Tab title="Java">
+            ```java
+            Map<String, Object> parameters = new HashMap<>();
+            parameters.put("reasoning_effort", "high");
+            parameters.put("thinking_display", "summarized");
+            ChatCompletion response = client.chat().completions().create(
+                    // 此处以qwen-plus为例，可按需更换为其它文本生成模型
+                    ChatCompletionCreateParams.builder()
+                            .model("qwen-plus")
+                            .messages(messages)
+                            .parameters(parameters)
+                            .build());
+            ```
+          </Tab>
+        </Tabs>
 
         <strong>model</strong>`string`<strong>（必选）</strong>
 
@@ -503,6 +549,13 @@
                 <strong>type</strong> `string`<strong>（必选）</strong>
 
                 固定为`ephemeral`。
+
+                <strong>ttl</strong> `string`（可选）
+
+                显式缓存的有效期，相关文档：[显式缓存](/zh/model-studio/context-cache#825f201c5fy6o)。可选值：
+
+                - `5m`（默认）：缓存有效期 5 分钟；
+                - `1h`：缓存有效期 1 小时，目前仅 `kimi-k3.1-pro`、`kimi-k3` 支持设置，其余模型固定为 5 分钟。创建该档位缓存的 Token 用量记录在响应的 `usage.prompt_tokens_details.cache_creation.ephemeral_1h_input_tokens` 字段。
               </Accordion>
             </Accordion>
 
@@ -527,6 +580,18 @@
             <strong>partial</strong>`boolean`（可选）
 
             是否开启前缀续写。相关文档与支持的模型：[前缀续写](/zh/model-studio/partial-mode)。
+
+            <strong>encrypted\_content</strong>`string`（可选）
+
+            上一轮响应返回的加密思维链。开启思维链摘要（`thinking_display="summarized"`）时，多轮对话需将历史轮次返回的 `encrypted_content` 原样回传，用于恢复历史思考状态。回传规则详见[思维链摘要与加密](/zh/model-studio/cot-summary#multi-turn)。
+
+            <strong>reasoning\_content</strong>`string`（可选）
+
+            上一轮响应返回的思考内容。开启 `preserve_thinking` 时，需将历史轮次的 `reasoning_content` 原样回传，见 `preserve_thinking` 参数说明。
+
+            <strong>reasoning\_signature</strong>`string`（可选）
+
+            上一轮响应返回的思考签名，与历史轮次的 `reasoning_content` 配套回传。
 
             <strong>tool\_calls</strong> `array`（可选）
 
@@ -709,6 +774,8 @@
 
         每轮请求均需开启摘要，并原样回传历史密文；摘要不能替代密文。密文不可读取、截断、重新编码、修改或跨轮拼接。
 
+        > Python SDK 与 Java SDK 均无该参数的显式入参，需通过 `parameters` 透传。通过 HTTP 调用时，请将 `thinking_display` 放入 `parameters` 对象中。
+
         <strong>preserve\_thinking</strong> `boolean` （可选）默认值为 `false`（<strong>qwen4-max、qwen3.8-max/qwen3.8-flash 默认值为</strong>`true`）
 
         是否将对话历史中 assistant 消息的 reasoning\_content 拼接至模型输入。适用于需要模型参考历史思考过程的场景。
@@ -722,7 +789,7 @@
         - 若历史消息中不包含 reasoning\_content，开启此参数不会报错，正常兼容。
         - 开启后，历史对话中的 reasoning\_content 会计入输入 Token 数量并计费。
 
-        > 通过HTTP调用时，请将 <strong>preserve\_thinking</strong> 放入 <strong>parameters</strong> 对象中。暂不支持 Java SDK。
+        > 通过 HTTP 调用时，请将 `preserve_thinking` 放入 `parameters` 对象中。Python SDK 与 Java SDK 均无该参数的显式入参，需通过 `parameters` 透传（Java SDK 3.x：`.parameters(Collections.singletonMap("preserve_thinking", true))`）。
 
         <strong>thinking\_budget</strong> `integer` （可选）
 
@@ -739,6 +806,8 @@
         <strong>reasoning\_effort</strong> `string` （可选）
 
         控制模型的推理力度，不同模型支持的可选值和默认值不同。
+
+        > Python SDK 与 Java SDK 均无该参数的显式入参，需通过 `parameters` 透传。通过 HTTP 调用时，请将 `reasoning_effort` 放入 `parameters` 对象中。
 
         **`qwen4-max`、`qwen4-35b-a3b`**
 
@@ -829,7 +898,7 @@
         - 未设置 reasoning\_effort 时，thinking\_budget 自动映射回 reasoning\_effort：0\~4096 对应 `low`，4097\~16384 对应 `medium`，16385\~262144 对应 `xhigh`。
         - 两者均未设置时，使用默认 thinking\_budget（131072），默认 reasoning\_effort（xhigh）。
 
-        > 通过HTTP调用时，请将 <strong>reasoning\_effort</strong> 放入 <strong>parameters</strong> 对象中。
+        > 通过 HTTP 调用时，请将 `reasoning_effort` 放入 `parameters` 对象中。
 
         <strong>tool\_stream</strong> `boolean` （可选）默认值为 `false`
 
@@ -855,7 +924,7 @@
         - `tool_stream=false`：工具参数会一次性输出，默认行为，复杂格式会更准确。
         - `tool_stream=true`：工具参数会流式输出，复杂格式没有超时风险。
 
-        > 通过HTTP调用时，请将 <strong>tool\_stream</strong> 放入 <strong>parameters</strong> 对象中。
+        > Python SDK 与 Java SDK 均无该参数的显式入参，需通过 `parameters` 透传。通过 HTTP 调用时，请将 `tool_stream` 放入 `parameters` 对象中。
 
         <strong>enable\_code\_interpreter</strong> `boolean` （可选）默认值为 `false`
 
@@ -866,7 +935,7 @@
         - `true`：开启
         - `false`：不开启
 
-        > 不支持 Java SDK。通过HTTP调用时，请将 <strong>enable\_code\_interpreter</strong> 放入 <strong>parameters</strong> 对象中。
+        > Python SDK 与 Java SDK 均无该参数的显式入参，需通过 `parameters` 透传；Java SDK 中也可通过 `tools` 传入代码解释器工具实现同等功能。通过 HTTP 调用时，请将 `enable_code_interpreter` 放入 `parameters` 对象中。
 
         <strong>clear\_thinking</strong>`boolean`（可选）默认值为false
 
@@ -891,6 +960,8 @@
         <strong>frequency\_penalty</strong> `float` （可选）
 
         按 Token 已出现的次数施加惩罚，以调整重复内容的生成。
+
+        > Python SDK 与 Java SDK 均无该参数的显式入参，需通过 `parameters` 透传。通过 HTTP 调用时，请将 `frequency_penalty` 放入 `parameters` 对象中。
 
         <strong>presence\_penalty</strong>`float`（可选）
 
@@ -932,7 +1003,7 @@
           参数值为-2.0：这部电影很好。情节很好，演技很好，音乐也很好，总的来说，整部电影都很好。实际上，它真的很棒。情节非常好，演技也非常好，音乐也非常好。
         </Accordion>
 
-        > Java SDK不支持设置该参数*。*通过HTTP调用时，请将 <strong>presence\_penalty</strong>放入 <strong>parameters</strong> 对象中。
+        > Java SDK 3.x 文本生成（chat().completions()）为 <strong>presencePenalty</strong>，多模态（multimodal().chat()）无该显式入参、需经 <strong>parameters</strong> 透传。通过HTTP调用时，请将 <strong>presence\_penalty</strong>放入 <strong>parameters</strong> 对象中。
 
         <strong>vl\_high\_resolution\_images</strong>`boolean`（可选）默认值为`false`
 
@@ -950,13 +1021,13 @@
           </Accordion>
         - `vl_high_resolution_images`为`false`，像素上限由 `max_pixels` 决定，输入图像的像素超过`max_pixels`会将图像缩小至`max_pixels`内。各模型的默认像素上限即`max_pixels`的默认值。
 
-        > Java SDK 为 <strong>vlHighResolutionImages</strong>（需要的最低版本为2.20.8<strong>）</strong>*。*通过HTTP调用时，请将 <strong>vl\_high\_resolution\_images</strong>放入 <strong>parameters</strong> 对象中。
+        > Java SDK 3.x 多模态（multimodal().chat()）为类型化字段 vlHighResolutionImages，文本生成（chat().completions()）无该入参，需经 `parameters` 透传。Python SDK 需经 `parameters` 透传。通过 HTTP 调用时，请将 `vl_high_resolution_images` 放入 `parameters` 对象中。
 
         <strong>vl\_enable\_image\_hw\_output</strong>`boolean`（可选）默认值为 `false`
 
         是否返回图像缩放后的尺寸。模型会对输入的图像进行缩放处理，配置为 True 时会返回图像缩放后的高度和宽度，开启流式输出时，该信息在最后一个数据块（chunk）中返回。支持[Qwen-VL模型](/zh/model-studio/vision)。
 
-        > Java SDK中为 <strong>vlEnableImageHwOutput</strong>，Java SDK最低版本为2.20.8*。*通过HTTP调用时，请将 <strong>vl\_enable\_image\_hw\_output</strong>放入 <strong>parameters</strong> 对象中。
+        > Python SDK 与 Java SDK 3.x 均无该参数的显式入参，需通过 `parameters` 透传。通过 HTTP 调用时，请将 `vl_enable_image_hw_output`放入 `parameters` 对象中。
 
         <strong>max\_tokens</strong>`integer`（可选，<strong>即将废弃</strong>）
 
@@ -977,7 +1048,7 @@
 | 阿里云直供 | glm-5.3、glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5                                             | 65536 | 131072 |
 | 智谱直供  | ZHIPU/GLM-5.3、ZHIPU/GLM-5.3-Flash、ZHIPU/GLM-5.3-FlashX、ZHIPU/GLM-5.2、ZHIPU/GLM-5.1、ZHIPU/GLM-5 | 65536 | 131072 |
 
-        > Java SDK中为<strong>maxTokens</strong>（模型为千问VL/Audio时，Java SDK中为<strong>maxLength，</strong>在 2.18.4 版本之后支持也设置为 maxTokens）*。*通过HTTP调用时，请将 <strong>max\_tokens</strong>放入 <strong>parameters</strong> 对象中。
+        > Java SDK 3.x 中为 `maxTokens`（已标记弃用）。与 `max_completion_tokens` 同时设置时，两个 SDK 的处理不同：Python SDK 会直接抛出 `ValueError`（包括经 `parameters` 透传的场景，该校验在文件上传等操作执行之前进行）；Java SDK 3.x 以 `maxCompletionTokens` 为准，不再发送 `max_tokens`。通过 HTTP 调用时，请将 `max_tokens` 放入 `parameters` 对象中。
 
         <strong>max\_completion\_tokens</strong>`integer`（可选）
 
@@ -1001,7 +1072,7 @@
 
         > 实际输出 Token 数与设置的 `max_completion_tokens` 值之间最多可能存在 10 个 Token 的误差。
 
-        > Java SDK 暂不支持该参数。通过 HTTP 调用时，请将 <strong>max\_completion\_tokens</strong>放入 <strong>parameters</strong> 对象中。
+        > Java SDK 3.x 文本生成与多模态均为类型化字段 <strong>maxCompletionTokens</strong>。与 `max_tokens` 同时设置时的 SDK 行为见 `max_tokens` 参数说明。通过 HTTP 调用时，请将 <strong>max\_completion\_tokens</strong>放入 <strong>parameters</strong> 对象中。
 
         <strong>seed</strong>`integer`（可选）
 
@@ -1022,7 +1093,7 @@
         - false：模型生成完所有内容后一次性返回结果。
         - true：边生成边输出，即每生成一部分内容就立即输出一个片段（chunk）。
 
-        > 该参数仅支持Python SDK。通过Java SDK实现流式输出请通过`streamCall`接口调用；通过HTTP实现流式输出请在Header中指定`X-DashScope-SSE`为`enable`。
+        > 该参数仅适用于 Python SDK（`create` 调用时传入）。Java SDK 3.x 无需该参数，直接调用 `createStreaming` 接口实现流式输出；通过HTTP实现流式输出请在Header中指定`X-DashScope-SSE`为`enable`。
 
         > Qwen3 商业版（思考模式）和 Qwen3 开源版只支持流式输出。
 
@@ -1085,7 +1156,7 @@
 
           `type` 为 `json_schema` 时必须设置，用于定义模型输出需要遵循的 JSON 结构。相关文档：[获取指定格式的输出](/zh/model-studio/qwen-structured-output#a4f5d7108anxd)。
 
-          > DashScope 方式需手动构造 JSON Schema，格式与示例参见[获取指定格式的输出](/zh/model-studio/qwen-structured-output#a4f5d7108anxd)。暂不支持 Java SDK。
+          > DashScope 方式需手动构造 JSON Schema，格式与示例参见[获取指定格式的输出](/zh/model-studio/qwen-structured-output#a4f5d7108anxd)。Java SDK 3.x 通过 `responseFormat` 传入完整 Map（含 `type` 与 `json_schema`）即可使用。
 
           <Accordion title="属性">
             <strong>name</strong>`string`<strong>（必选）</strong>
@@ -1110,7 +1181,7 @@
 
         > 平台后续将统一调整默认值为`message`。
 
-        > Java SDK中为<strong>resultFormat</strong>*。*通过HTTP调用时，请将 <strong>result\_format</strong>放入 <strong>parameters</strong> 对象中。
+        > Java SDK 3.x 无该参数的入参，固定以 `message` 格式返回，无需设置。通过 HTTP 调用时，请将 <strong>result\_format</strong>放入 <strong> parameters</strong> 对象中。
 
         > 模型为千问 VL 或 Audio 时，设置`text`不生效。
 
@@ -1321,7 +1392,7 @@
 
             包含搜索来源信息与大模型回复信息。
 
-          > 暂不支持 DashScope Java SDK。
+          > Python SDK 经 `search_options` 的 `prepend_search_result` 字段传入；Java SDK 3.x 经 `searchOptions`（Map 中含 `prepend_search_result` 字段）传入。
         </Accordion>
 
         <strong>X-DashScope-DataInspection</strong>`string` （可选）
@@ -1339,9 +1410,21 @@
 
         详细使用方法请参见[输入输出 AI 安全护栏](/zh/model-studio/content-security)；若不想修改调用代码，可通过[业务空间维度开关](/zh/model-studio/content-security#h2-workspace-switch)启用护栏。
 
-        > 不支持通过 Java SDK 设置。
+        > Java SDK 3.x 通过请求级 `RequestOptions` 设置：`.header("X-DashScope-DataInspection", "{\"input\": \"cip\", \"output\": \"cip\"}")`，随 `create(params, options)` 传入。
 
         > 不适用于Qwen-Audio 系列模型。
+
+        <strong>X-DashScope-WorkSpace</strong>`string`（可选）
+
+        通过共享域名（如 `https://dashscope.aliyuncs.com`）调用时，用于指定请求所属的业务空间 ID，域名与地域对照参见 [Base URL 总览](/zh/model-studio/base-url)。使用业务空间专属域名（`https://{WorkspaceId}.{region}.maas.aliyuncs.com`）调用时无需设置。
+
+        > Python SDK 与 Java SDK 在 Client/builder 中配置 `workspace` 后会自动携带该请求头。
+
+        <strong>X-DashScope-OssResourceResolve</strong>`string`（可选）
+
+        是否由服务端解析请求中的 OSS 路径输入。设为 `enable` 时，消息中传入的 `oss://` 路径（需为阿里云百炼可访问的 OSS 地址）将由服务端直接读取，无需先下载再上传。
+
+        > Python SDK 传入 `oss://` 输入时自动携带该请求头；传入 `file://` 本地文件路径时，SDK 会先将文件自动上传至临时 OSS，再以 URL 形式发送请求。
 
         <strong>skill</strong>`array`（可选）
 
@@ -1374,6 +1457,83 @@
           - `internet_01`：互联网模板
           - `thesis_01`：论文模板
         </Accordion>
+
+        <strong>translation\_options</strong>`object`（可选）
+
+        翻译模型（Qwen-MT 系列）专用参数，用于设置源语种、目标语种及术语干预、翻译记忆、领域提示等翻译定制能力。完整用法与示例：[翻译能力（Qwen-MT）](/zh/model-studio/machine-translation)。
+
+        <Accordion title="属性">
+          <strong>source\_lang</strong> `string`<strong>（必选）</strong>
+
+          源语种的英文全称（如 `Chinese`、`English`）。设为 `auto` 时自动检测源语种；显式指定有利于提升翻译准确率。支持的语种列表：[支持的语言](/zh/model-studio/machine-translation#038d2865bbydc)。
+
+          <strong>target\_lang</strong> `string`<strong>（必选）</strong>
+
+          目标语种的英文全称。
+
+          <strong>domains</strong> `string`（可选）
+
+          领域提示，传入领域名称后模型按该领域的语言风格翻译，详见[领域提示](/zh/model-studio/machine-translation#4af23a31db7lf)。
+
+          <strong>terms</strong> `array`（可选）
+
+          术语表，用于术语干预。每个元素包含 `source`（术语原文）与 `target`（指定译文），模型将参考术语表翻译，详见[术语干预](/zh/model-studio/machine-translation#2bf54a5ab5voe)。
+
+          <strong>tm\_list</strong> `array`（可选）
+
+          翻译记忆库。每个元素为一组源文-译文句对（`source`/`target`），模型将在当次翻译任务中模仿这些示例的风格，详见[翻译记忆](/zh/model-studio/machine-translation#17e15234e7gfp)。
+        </Accordion>
+
+        > Python SDK 与 Java SDK 均无该参数的显式入参，需通过 `parameters` 透传。通过 HTTP 调用时，请将 `translation_options` 放入 `parameters` 对象中。
+
+        <strong>ocr\_options</strong>`object`（可选）
+
+        Qwen-VL-OCR 模型专用参数，用于指定 OCR 内置任务及字段抽取模板。完整用法与各任务的输出格式：[文字提取（Qwen-OCR）](/zh/model-studio/qwen-vl-ocr#3ea70c9a1a4lz)。
+
+        <Accordion title="属性">
+          <strong>task</strong> `string`<strong>（必选）</strong>
+
+          OCR 内置任务类型。可选值：
+
+          - `advanced_recognition`：高精识别，同时识别文本内容与位置坐标，结果从 `ocr_result` 字段获取；
+          - `key_information_extraction`：键值信息提取，从票据、证件、表单中提取结构化信息；
+          - `text_recognition`：通用文字识别；
+          - `table_parsing`：表格解析，以 HTML 格式返回；
+          - `document_parsing`：文档解析；
+          - `formula_recognition`：公式识别；
+          - `multi_lan`：多语种文字识别。
+
+          <strong>task\_config</strong> `object`（可选）
+
+          任务配置。属性 `result_schema`：自定义 JSON 抽取模板，定义字段名（key）后模型自动填充对应值（value），最多支持 3 层嵌套；不传入时模型自动提取图像中全部字段。
+        </Accordion>
+
+        > Python SDK 与 Java SDK 均无该参数的显式入参，需通过 `parameters` 透传。通过 HTTP 调用时，请将 `ocr_options` 放入 `parameters` 对象中。
+
+        <strong>modalities</strong>`array`（可选）默认值为`["text"]`
+
+        输出数据的模态，仅适用于 Qwen-Omni 系列模型。相关文档：[非实时（Qwen-Omni）](/zh/model-studio/qwen-omni)。
+
+        可选值：
+
+        - `["text","audio"]`：输出文本与音频，适用于支持音频输出的模型；
+        - `["text"]`：仅输出文本。
+
+        <strong>audio</strong>`object`（可选）
+
+        输出音频的配置，仅在 `modalities` 包含 `audio` 时生效。输出音频数据从响应的 `output.audio` 字段获取。
+
+        <Accordion title="属性">
+          <strong>voice</strong>`string`<strong>（必选）</strong>
+
+          输出音频的音色。支持的音色列表参见[非实时（Qwen-Omni）](/zh/model-studio/qwen-omni#554204e17eih2)。
+
+          <strong>format</strong>`string`<strong>（必选）</strong>
+
+          输出音频的格式，仅支持设定为`wav`。
+        </Accordion>
+
+        > Python SDK 与 Java SDK 均无该参数的显式入参，需通过 `parameters` 透传。通过 HTTP 调用时，请将 `modalities` 与 `audio` 放入 `parameters` 对象中。
       </td>
 
       <td style={{  verticalAlign: "top"  }}>
@@ -1410,51 +1570,40 @@
 
                 <Tab title="Java">
                   ```java expandable
-                  // 建议dashscope SDK的版本 >= 2.12.0
+                  // 建议dashscope SDK的版本 >= 3.0.0
                   import java.util.Arrays;
-                  import java.lang.System;
-                  import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversation;
-                  import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationParam;
-                  import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationResult;
-                  import com.alibaba.dashscope.common.MultiModalMessage;
                   import java.util.Collections;
-                  import com.alibaba.dashscope.common.Role;
-                  import com.alibaba.dashscope.exception.ApiException;
-                  import com.alibaba.dashscope.exception.InputRequiredException;
-                  import com.alibaba.dashscope.exception.NoApiKeyException;
-                  import com.alibaba.dashscope.utils.JsonUtils;
-                  import com.alibaba.dashscope.utils.Constants;
+                  import java.util.List;
+                  import com.alibaba.dashscope.DashScopeClient;
+                  import com.alibaba.dashscope.types.multimodal.ContentPart;
+                  import com.alibaba.dashscope.types.multimodal.MultimodalChatCompletion;
+                  import com.alibaba.dashscope.types.multimodal.MultimodalChatCreateParams;
+                  import com.alibaba.dashscope.types.multimodal.MultimodalMessage;
 
                   public class Main {
-                      static {Constants.baseHttpApiUrl="https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1";}
-                      public static MultiModalConversationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
-                          MultiModalConversation conv = new MultiModalConversation();
-                          MultiModalMessage systemMsg = MultiModalMessage.builder()
-                                  .role(Role.SYSTEM.getValue())
-                                  .content(Arrays.asList(Collections.singletonMap("text", "You are a helpful assistant.")))
-                                  .build();
-                          MultiModalMessage userMsg = MultiModalMessage.builder()
-                                  .role(Role.USER.getValue())
-                                  .content(Arrays.asList(Collections.singletonMap("text", "你是谁？")))
-                                  .build();
-                          MultiModalConversationParam param = MultiModalConversationParam.builder()
-                                  // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
-                                  .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                                  // 此处以qwen4-max为例，可按需更换模型名称。模型列表：https://help.aliyun.com/zh/model-studio/getting-started/models
-                                  .model("qwen4-max")
-                                  .messages(Arrays.asList(systemMsg, userMsg))
-                                  .build();
-                          return conv.call(param);
-                      }
                       public static void main(String[] args) {
-                          try {
-                              MultiModalConversationResult result = callWithMessage();
-                              System.out.println(JsonUtils.toJson(result));
-                          } catch (ApiException | NoApiKeyException | InputRequiredException e) {
+                          // 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                          try (DashScopeClient client = DashScopeClient.builder()
+                                  // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
+                                  // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                                  .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                                  .workspace("{WorkspaceId}")
+                                  .region("cn-beijing")
+                                  .build()) {
+                              List<MultimodalMessage> messages = Arrays.asList(
+                                      MultimodalMessage.system(Collections.singletonList(ContentPart.text("You are a helpful assistant."))),
+                                      MultimodalMessage.user(Collections.singletonList(ContentPart.text("你是谁？"))));
+                              // 此处以qwen4-max为例，可按需更换模型名称。模型列表：https://help.aliyun.com/zh/model-studio/getting-started/models
+                              MultimodalChatCompletion response = client.multimodal().chat().create(
+                                      MultimodalChatCreateParams.builder()
+                                              .model("qwen4-max")
+                                              .messages(messages)
+                                              .build());
+                              System.out.println(response.outputText());
+                          } catch (Exception e) {
                               // 使用日志框架记录异常信息
                               System.err.println("An error occurred while calling the generation service: " + e.getMessage());
                           }
-                          System.exit(0);
                       }
                   }
                   ```
@@ -1812,53 +1961,44 @@
 
                     ```java Java expandable
                     import java.util.Arrays;
-                    import org.slf4j.Logger;
-                    import org.slf4j.LoggerFactory;
-                    import com.alibaba.dashscope.aigc.generation.Generation;
-                    import com.alibaba.dashscope.aigc.generation.GenerationParam;
-                    import com.alibaba.dashscope.aigc.generation.GenerationResult;
-                    import com.alibaba.dashscope.common.Message;
-                    import com.alibaba.dashscope.common.Role;
-                    import com.alibaba.dashscope.exception.ApiException;
-                    import com.alibaba.dashscope.exception.InputRequiredException;
-                    import com.alibaba.dashscope.exception.NoApiKeyException;
-                    import com.alibaba.dashscope.utils.JsonUtils;
-                    import io.reactivex.Flowable;
-                    import java.lang.System;
-                    import com.alibaba.dashscope.utils.Constants;
+                    import java.util.List;
+                    import com.alibaba.dashscope.DashScopeClient;
+                    import com.alibaba.dashscope.types.common.ResponseStream;
+                    import com.alibaba.dashscope.types.completions.ChatCompletionChunk;
+                    import com.alibaba.dashscope.types.completions.ChatCompletionCreateParams;
+                    import com.alibaba.dashscope.types.completions.Delta;
+                    import com.alibaba.dashscope.types.messages.Message;
 
                     public class Main {
-                        static {Constants.baseHttpApiUrl="https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1";}
-                        private static final Logger logger = LoggerFactory.getLogger(Main.class);
-                        private static void handleGenerationResult(GenerationResult message) {
-                            System.out.println(JsonUtils.toJson(message));
-                        }
-                        public static void streamCallWithMessage(Generation gen, Message userMsg)
-                                throws NoApiKeyException, ApiException, InputRequiredException {
-                            GenerationParam param = buildGenerationParam(userMsg);
-                            Flowable<GenerationResult> result = gen.streamCall(param);
-                            result.blockingForEach(message -> handleGenerationResult(message));
-                        }
-                        private static GenerationParam buildGenerationParam(Message userMsg) {
-                            return GenerationParam.builder()
-                                    // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
-                                    .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                                    // 此处以qwen-plus为例，可按需更换为其它文本生成模型
-                                    .model("qwen-plus")
-                                    .messages(Arrays.asList(userMsg))
-                                    .resultFormat(GenerationParam.ResultFormat.MESSAGE)
-                                    .incrementalOutput(true)
-                                    .build();
-                        }
                         public static void main(String[] args) {
-                            try {
-                                Generation gen = new Generation();
-                                Message userMsg = Message.builder().role(Role.USER.getValue()).content("你是谁？").build();
-                                streamCallWithMessage(gen, userMsg);
-                            } catch (ApiException | NoApiKeyException | InputRequiredException  e) {
-                                logger.error("An exception occurred: {}", e.getMessage());
+                            // 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                            try (DashScopeClient client = DashScopeClient.builder()
+                                    // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
+                                    // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                                    .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                                    .workspace("{WorkspaceId}")
+                                    .region("cn-beijing")
+                                    .build()) {
+                                List<Message> messages = Arrays.asList(
+                                        Message.system("you are a helpful assistant"),
+                                        Message.user("你是谁？"));
+                                // 流式输出默认为增量模式：每个数据块仅包含新生成的内容。
+                                try (ResponseStream<ChatCompletionChunk> responses = client.chat().completions().createStreaming(
+                                        // 此处以qwen-plus为例，可按需更换为其它文本生成模型
+                                        ChatCompletionCreateParams.builder()
+                                                .model("qwen-plus")
+                                                .messages(messages)
+                                                .build())) {
+                                    for (ChatCompletionChunk response : responses) {
+                                        Delta delta = response.delta();
+                                        if (delta != null && delta.getContent() != null) {
+                                            System.out.print(delta.getContent());
+                                        }
+                                    }
+                                }
+                            } catch (Exception e) {
+                                System.err.println("An exception occurred: " + e.getMessage());
                             }
-                            System.exit(0);
                         }
                     }
                     ```
@@ -1937,58 +2077,53 @@
                     ```java Java expandable
                     import java.util.Arrays;
                     import java.util.Collections;
-
-                    import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversation;
-                    import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationParam;
-                    import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationResult;
-                    import com.alibaba.dashscope.common.MultiModalMessage;
-                    import com.alibaba.dashscope.common.Role;
-                    import com.alibaba.dashscope.exception.ApiException;
-                    import com.alibaba.dashscope.exception.NoApiKeyException;
-                    import com.alibaba.dashscope.exception.UploadFileException;
-                    import io.reactivex.Flowable;
-                    import com.alibaba.dashscope.utils.Constants;
+                    import java.util.List;
+                    import com.alibaba.dashscope.DashScopeClient;
+                    import com.alibaba.dashscope.types.common.ResponseStream;
+                    import com.alibaba.dashscope.types.multimodal.ContentPart;
+                    import com.alibaba.dashscope.types.multimodal.MultimodalChatChunk;
+                    import com.alibaba.dashscope.types.multimodal.MultimodalChatCreateParams;
+                    import com.alibaba.dashscope.types.multimodal.MultimodalChoice;
+                    import com.alibaba.dashscope.types.multimodal.MultimodalMessage;
 
                     public class Main {
 
-                        // 若使用新加坡地域的模型，请取消下列注释
-                        //  static {Constants.baseHttpApiUrl="https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1";}
-
-                        public static void streamCall()
-                                throws ApiException, NoApiKeyException, UploadFileException {
-                            MultiModalConversation conv = new MultiModalConversation();
-                            MultiModalMessage userMessage = MultiModalMessage.builder().role(Role.USER.getValue())
-                                    .content(Arrays.asList(Collections.singletonMap("image", "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241022/emyrja/dog_and_girl.jpeg"),
-                                            Collections.singletonMap("text", "图中描绘的是什么景象？"))).build();
-                            MultiModalConversationParam param = MultiModalConversationParam.builder()
+                        public static void main(String[] args) {
+                            // 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                            // 若使用新加坡地域的模型，请将下行region替换为：.region("ap-southeast-1")
+                            try (DashScopeClient client = DashScopeClient.builder()
                                     // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
                                     // 新加坡和北京地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
                                     .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                                    .model("qwen3-vl-plus")  // 可按需更换为其它多模态模型，并修改相应的 messages
-                                    .messages(Arrays.asList(userMessage))
-                                    .incrementalOutput(true)
-                                    .build();
-                            Flowable<MultiModalConversationResult> result = conv.streamCall(param);
-                            result.blockingForEach(item -> {
-                                try {
-                                    var content = item.getOutput().getChoices().get(0).getMessage().getContent();
-                                        // 判断content是否存在且不为空
-                                    if (content != null &&  !content.isEmpty()) {
-                                        System.out.println(content.get(0).get("text"));
+                                    .workspace("{WorkspaceId}")
+                                    .region("cn-beijing")
+                                    .build()) {
+                                List<MultimodalMessage> messages = Collections.singletonList(
+                                        MultimodalMessage.user(Arrays.asList(
+                                                ContentPart.image("https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241022/emyrja/dog_and_girl.jpeg"),
+                                                ContentPart.text("图中描绘的是什么景象？"))));
+                                // 流式输出默认为增量模式：每个数据块仅包含新生成的内容。
+                                try (ResponseStream<MultimodalChatChunk> responses = client.multimodal().chat().createStreaming(
+                                        // 可按需更换为其它多模态模型，并修改相应的 messages
+                                        MultimodalChatCreateParams.builder()
+                                                .model("qwen3-vl-plus")
+                                                .messages(messages)
+                                                .build())) {
+                                    for (MultimodalChatChunk response : responses) {
+                                        MultimodalChoice choice = response.firstChoice();
+                                        // 判断choice与消息是否存在
+                                        if (choice == null || choice.getMessage() == null) {
+                                            continue;
                                         }
-                                } catch (Exception e) {
-                                    System.out.println(e.getMessage());
+                                        String text = choice.getMessage().text();
+                                        if (!text.isEmpty()) {
+                                            System.out.print(text);
+                                        }
+                                    }
                                 }
-                            });
-                        }
-
-                        public static void main(String[] args) {
-                            try {
-                                streamCall();
-                            } catch (ApiException | NoApiKeyException | UploadFileException e) {
-                                System.out.println(e.getMessage());
+                            } catch (Exception e) {
+                                System.err.println("An exception occurred: " + e.getMessage());
                             }
-                            System.exit(0);
                         }
                     }
                     ```
@@ -2063,49 +2198,41 @@
                 ```
 
                 ```java Java expandable
-                // Copyright (c) Alibaba, Inc. and its affiliates.
-
                 import java.util.Arrays;
                 import java.util.Collections;
-                import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversation;
-                import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationParam;
-                import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationResult;
-                import com.alibaba.dashscope.common.MultiModalMessage;
-                import com.alibaba.dashscope.common.Role;
-                import com.alibaba.dashscope.exception.ApiException;
-                import com.alibaba.dashscope.exception.NoApiKeyException;
-                import com.alibaba.dashscope.exception.UploadFileException;
-                import com.alibaba.dashscope.utils.JsonUtils;
-                import com.alibaba.dashscope.utils.Constants;
-                public class Main {
-                    static {Constants.baseHttpApiUrl="https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1";}
-                    public static void simpleMultiModalConversationCall()
-                            throws ApiException, NoApiKeyException, UploadFileException {
-                        MultiModalConversation conv = new MultiModalConversation();
-                        MultiModalMessage userMessage = MultiModalMessage.builder().role(Role.USER.getValue())
-                                .content(Arrays.asList(
-                                        Collections.singletonMap("image", "https://dashscope.oss-cn-beijing.aliyuncs.com/images/dog_and_girl.jpeg"),
-                                        Collections.singletonMap("image", "https://dashscope.oss-cn-beijing.aliyuncs.com/images/tiger.png"),
-                                        Collections.singletonMap("image", "https://dashscope.oss-cn-beijing.aliyuncs.com/images/rabbit.png"),
-                                        Collections.singletonMap("text", "这些是什么?"))).build();
-                        MultiModalConversationParam param = MultiModalConversationParam.builder()
-                                // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
-                                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                                // 此处以qwen3-vl-plus为例，可按需更换模型名称。模型列表：https://help.aliyun.com/zh/model-studio/getting-started/models
-                                .model("qwen3-vl-plus")
-                                .message(userMessage)
-                                .build();
-                        MultiModalConversationResult result = conv.call(param);
-                        System.out.println(JsonUtils.toJson(result));
-                    }
+                import java.util.List;
+                import com.alibaba.dashscope.DashScopeClient;
+                import com.alibaba.dashscope.types.multimodal.ContentPart;
+                import com.alibaba.dashscope.types.multimodal.MultimodalChatCompletion;
+                import com.alibaba.dashscope.types.multimodal.MultimodalChatCreateParams;
+                import com.alibaba.dashscope.types.multimodal.MultimodalMessage;
 
+                public class Main {
                     public static void main(String[] args) {
-                        try {
-                            simpleMultiModalConversationCall();
-                        } catch (ApiException | NoApiKeyException | UploadFileException e) {
-                            System.out.println(e.getMessage());
+                        // 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                        try (DashScopeClient client = DashScopeClient.builder()
+                                // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
+                                // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                                .workspace("{WorkspaceId}")
+                                .region("cn-beijing")
+                                .build()) {
+                            List<MultimodalMessage> messages = Collections.singletonList(
+                                    MultimodalMessage.user(Arrays.asList(
+                                            ContentPart.image("https://dashscope.oss-cn-beijing.aliyuncs.com/images/dog_and_girl.jpeg"),
+                                            ContentPart.image("https://dashscope.oss-cn-beijing.aliyuncs.com/images/tiger.png"),
+                                            ContentPart.image("https://dashscope.oss-cn-beijing.aliyuncs.com/images/rabbit.png"),
+                                            ContentPart.text("这些是什么?"))));
+                            // 此处以qwen3-vl-plus为例，可按需更换模型名称。模型列表：https://help.aliyun.com/zh/model-studio/getting-started/models
+                            MultimodalChatCompletion response = client.multimodal().chat().create(
+                                    MultimodalChatCreateParams.builder()
+                                            .model("qwen3-vl-plus")
+                                            .messages(messages)
+                                            .build());
+                            System.out.println(response.outputText());
+                        } catch (Exception e) {
+                            System.err.println("An exception occurred: " + e.getMessage());
                         }
-                        System.exit(0);
                     }
                 }
                 ```
@@ -2175,50 +2302,43 @@
                 ```
 
                 ```java Java expandable
-                // DashScope SDK版本需要不低于2.16.7
                 import java.util.Arrays;
                 import java.util.Collections;
-                import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversation;
-                import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationParam;
-                import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationResult;
-                import com.alibaba.dashscope.common.MultiModalMessage;
-                import com.alibaba.dashscope.common.Role;
-                import com.alibaba.dashscope.exception.ApiException;
-                import com.alibaba.dashscope.exception.NoApiKeyException;
-                import com.alibaba.dashscope.exception.UploadFileException;
-                import com.alibaba.dashscope.utils.JsonUtils;
-                import com.alibaba.dashscope.utils.Constants;
+                import java.util.List;
+                import com.alibaba.dashscope.DashScopeClient;
+                import com.alibaba.dashscope.types.multimodal.ContentPart;
+                import com.alibaba.dashscope.types.multimodal.MultimodalChatCompletion;
+                import com.alibaba.dashscope.types.multimodal.MultimodalChatCreateParams;
+                import com.alibaba.dashscope.types.multimodal.MultimodalMessage;
+
                 public class Main {
-                    static {Constants.baseHttpApiUrl="https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1";}
-                    // 此处以qwen3-vl-plus为例，可按需更换模型名称。模型列表：https://help.aliyun.com/zh/model-studio/getting-started/models
-                    private static final String MODEL_NAME = "qwen3-vl-plus";
-                    public static void videoImageListSample() throws ApiException, NoApiKeyException, UploadFileException {
-                        MultiModalConversation conv = new MultiModalConversation();
-                        MultiModalMessage systemMessage = MultiModalMessage.builder()
-                                .role(Role.SYSTEM.getValue())
-                                .content(Arrays.asList(Collections.singletonMap("text", "You are a helpful assistant.")))
-                                .build();
-                        MultiModalMessage userMessage = MultiModalMessage.builder()
-                                .role(Role.USER.getValue())
-                                .content(Arrays.asList(Collections.singletonMap("video", Arrays.asList("https://img.alicdn.com/imgextra/i3/O1CN01K3SgGo1eqmlUgeE9b_!!6000000003923-0-tps-3840-2160.jpg",
-                                                "https://img.alicdn.com/imgextra/i4/O1CN01BjZvwg1Y23CF5qIRB_!!6000000003000-0-tps-3840-2160.jpg",
-                                                "https://img.alicdn.com/imgextra/i4/O1CN01Ib0clU27vTgBdbVLQ_!!6000000007859-0-tps-3840-2160.jpg",
-                                                "https://img.alicdn.com/imgextra/i1/O1CN01aygPLW1s3EXCdSN4X_!!6000000005710-0-tps-3840-2160.jpg")),
-                                        Collections.singletonMap("text", "描述这个视频的具体过程")))
-                                .build();
-                        MultiModalConversationParam param = MultiModalConversationParam.builder()
-                                .model(MODEL_NAME).message(systemMessage)
-                                .message(userMessage).build();
-                        MultiModalConversationResult result = conv.call(param);
-                        System.out.print(JsonUtils.toJson(result));
-                    }
                     public static void main(String[] args) {
-                        try {
-                            videoImageListSample();
-                        } catch (ApiException | NoApiKeyException | UploadFileException e) {
-                            System.out.println(e.getMessage());
+                        // 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                        try (DashScopeClient client = DashScopeClient.builder()
+                                // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
+                                // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                                .workspace("{WorkspaceId}")
+                                .region("cn-beijing")
+                                .build()) {
+                            List<MultimodalMessage> messages = Collections.singletonList(
+                                    MultimodalMessage.user(Arrays.asList(
+                                            ContentPart.video(Arrays.asList(
+                                                    "https://img.alicdn.com/imgextra/i3/O1CN01K3SgGo1eqmlUgeE9b_!!6000000003923-0-tps-3840-2160.jpg",
+                                                    "https://img.alicdn.com/imgextra/i4/O1CN01BjZvwg1Y23CF5qIRB_!!6000000003000-0-tps-3840-2160.jpg",
+                                                    "https://img.alicdn.com/imgextra/i4/O1CN01Ib0clU27vTgBdbVLQ_!!6000000007859-0-tps-3840-2160.jpg",
+                                                    "https://img.alicdn.com/imgextra/i1/O1CN01aygPLW1s3EXCdSN4X_!!6000000005710-0-tps-3840-2160.jpg")),
+                                            ContentPart.text("描述这个视频的具体过程"))));
+                            // 此处以qwen3-vl-plus为例，可按需更换模型名称。模型列表：https://help.aliyun.com/zh/model-studio/getting-started/models
+                            MultimodalChatCompletion response = client.multimodal().chat().create(
+                                    MultimodalChatCreateParams.builder()
+                                            .model("qwen3-vl-plus")
+                                            .messages(messages)
+                                            .build());
+                            System.out.println(response.outputText());
+                        } catch (Exception e) {
+                            System.err.println("An exception occurred: " + e.getMessage());
                         }
-                        System.exit(0);
                     }
                 }
                 ```
@@ -2283,52 +2403,41 @@
                 ```
 
                 ```java Java expandable
-                // 建议dashscope SDK的版本 >= 2.12.0
+                // 建议dashscope SDK的版本 >= 3.0.0
                 import java.util.Arrays;
-                import java.lang.System;
-                import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversation;
-                import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationParam;
-                import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationResult;
-                import com.alibaba.dashscope.common.MultiModalMessage;
                 import java.util.Collections;
-                import com.alibaba.dashscope.common.Role;
-                import com.alibaba.dashscope.exception.ApiException;
-                import com.alibaba.dashscope.exception.InputRequiredException;
-                import com.alibaba.dashscope.exception.NoApiKeyException;
-                import com.alibaba.dashscope.utils.JsonUtils;
-                import com.alibaba.dashscope.utils.Constants;
+                import java.util.List;
+                import com.alibaba.dashscope.DashScopeClient;
+                import com.alibaba.dashscope.types.multimodal.ContentPart;
+                import com.alibaba.dashscope.types.multimodal.MultimodalChatCompletion;
+                import com.alibaba.dashscope.types.multimodal.MultimodalChatCreateParams;
+                import com.alibaba.dashscope.types.multimodal.MultimodalMessage;
 
                 public class Main {
-                    static {Constants.baseHttpApiUrl="https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1";}
-                    public static MultiModalConversationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
-                        MultiModalConversation conv = new MultiModalConversation();
-                        MultiModalMessage systemMsg = MultiModalMessage.builder()
-                                .role(Role.SYSTEM.getValue())
-                                .content(Arrays.asList(Collections.singletonMap("text", "You are a helpful assistant.")))
-                                .build();
-                        MultiModalMessage userMsg = MultiModalMessage.builder()
-                                .role(Role.USER.getValue())
-                                .content(Arrays.asList(Collections.singletonMap("text", "明天杭州什么天气？")))
-                                .build();
-                        MultiModalConversationParam param = MultiModalConversationParam.builder()
-                                // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
-                                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                                // 此处以qwen4-max为例，可按需更换模型名称。模型列表：https://help.aliyun.com/zh/model-studio/getting-started/models
-                                .model("qwen4-max")
-                                .messages(Arrays.asList(systemMsg, userMsg))
-                                .enableSearch(true)
-                                .build();
-                        return conv.call(param);
-                    }
                     public static void main(String[] args) {
-                        try {
-                            MultiModalConversationResult result = callWithMessage();
-                            System.out.println(JsonUtils.toJson(result));
-                        } catch (ApiException | NoApiKeyException | InputRequiredException e) {
+                        // 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                        try (DashScopeClient client = DashScopeClient.builder()
+                                // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
+                                // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                                .workspace("{WorkspaceId}")
+                                .region("cn-beijing")
+                                .build()) {
+                            List<MultimodalMessage> messages = Arrays.asList(
+                                    MultimodalMessage.system(Collections.singletonList(ContentPart.text("You are a helpful assistant."))),
+                                    MultimodalMessage.user(Collections.singletonList(ContentPart.text("杭州明天天气是什么？"))));
+                            // 此处以qwen4-max为例，可按需更换模型名称。模型列表：https://help.aliyun.com/zh/model-studio/getting-started/models
+                            MultimodalChatCompletion response = client.multimodal().chat().create(
+                                    MultimodalChatCreateParams.builder()
+                                            .model("qwen4-max")
+                                            .messages(messages)
+                                            .enableSearch(true)
+                                            .build());
+                            System.out.println(response.outputText());
+                        } catch (Exception e) {
                             // 使用日志框架记录异常信息
                             System.err.println("An error occurred while calling the generation service: " + e.getMessage());
                         }
-                        System.exit(0);
                     }
                 }
                 ```
@@ -2347,7 +2456,7 @@
                             },
                             {
                                 "role": "user",
-                                "content": [{"text": "明天杭州天气如何？"}]
+                                "content": [{"text": "杭州明天天气是什么？"}]
                             }
                         ]
                     },
@@ -2406,7 +2515,10 @@
                         }
                     }
                 ]
-                messages = [{"role": "user", "content": [{"text": "杭州天气怎么样"}]}]
+                messages = [
+                    {"role": "system", "content": [{"text": "You are a helpful assistant. When asked a question, use tools wherever possible."}]},
+                    {"role": "user", "content": [{"text": "杭州天气怎么样"}]},
+                ]
                 response = client.multimodal.chat.create(
                     # 此处以qwen4-max为例，可按需更换模型名称。模型列表：https://help.aliyun.com/zh/model-studio/getting-started/models
                     model='qwen4-max',
@@ -2417,94 +2529,56 @@
                 ```
 
                 ```java Java expandable
-                import java.util.ArrayList;
                 import java.util.Arrays;
-                import java.util.List;
-                import com.alibaba.dashscope.aigc.conversation.ConversationParam.ResultFormat;
-                import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversation;
-                import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationParam;
-                import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationResult;
-                import com.alibaba.dashscope.common.MultiModalMessage;
                 import java.util.Collections;
-                import com.alibaba.dashscope.common.Role;
-                import com.alibaba.dashscope.exception.ApiException;
-                import com.alibaba.dashscope.exception.InputRequiredException;
-                import com.alibaba.dashscope.exception.NoApiKeyException;
-                import com.alibaba.dashscope.tools.FunctionDefinition;
-                import com.alibaba.dashscope.tools.ToolFunction;
-                import com.alibaba.dashscope.utils.JsonUtils;
-                import com.fasterxml.jackson.databind.node.ObjectNode;
-                import com.github.victools.jsonschema.generator.Option;
-                import com.github.victools.jsonschema.generator.OptionPreset;
-                import com.github.victools.jsonschema.generator.SchemaGenerator;
-                import com.github.victools.jsonschema.generator.SchemaGeneratorConfig;
-                import com.github.victools.jsonschema.generator.SchemaGeneratorConfigBuilder;
-                import com.github.victools.jsonschema.generator.SchemaVersion;
-                import java.time.LocalDateTime;
-                import java.time.format.DateTimeFormatter;
-                import com.alibaba.dashscope.utils.Constants;
+                import java.util.List;
+                import java.util.Map;
+                import com.alibaba.dashscope.DashScopeClient;
+                import com.alibaba.dashscope.types.multimodal.ContentPart;
+                import com.alibaba.dashscope.types.multimodal.MultimodalChatCompletion;
+                import com.alibaba.dashscope.types.multimodal.MultimodalChatCreateParams;
+                import com.alibaba.dashscope.types.multimodal.MultimodalMessage;
+                import com.fasterxml.jackson.core.type.TypeReference;
+                import com.fasterxml.jackson.databind.ObjectMapper;
 
                 public class Main {
-                    static {Constants.baseHttpApiUrl="https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1";}
-                    public class GetWeatherTool {
-                        private String location;
-                        public GetWeatherTool(String location) {
-                            this.location = location;
-                        }
-                        public String call() {
-                            return location+"今天是晴天";
-                        }
-                    }
-                    public class GetTimeTool {
-                        public GetTimeTool() {
-                        }
-                        public String call() {
-                            LocalDateTime now = LocalDateTime.now();
-                            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-                            String currentTime = "当前时间：" + now.format(formatter) + "。";
-                            return currentTime;
-                        }
-                    }
-                    public static void SelectTool()
-                            throws NoApiKeyException, ApiException, InputRequiredException {
-                        SchemaGeneratorConfigBuilder configBuilder =
-                                new SchemaGeneratorConfigBuilder(SchemaVersion.DRAFT_2020_12, OptionPreset.PLAIN_JSON);
-                        SchemaGeneratorConfig config = configBuilder.with(Option.EXTRA_OPEN_API_FORMAT_VALUES)
-                                .without(Option.FLATTENED_ENUMS_FROM_TOSTRING).build();
-                        SchemaGenerator generator = new SchemaGenerator(config);
-                        ObjectNode jsonSchema_weather = generator.generateSchema(GetWeatherTool.class);
-                        ObjectNode jsonSchema_time = generator.generateSchema(GetTimeTool.class);
-                        FunctionDefinition fdWeather = FunctionDefinition.builder().name("get_current_weather").description("获取指定地区的天气")
-                                .parameters(JsonUtils.parseString(jsonSchema_weather.toString()).getAsJsonObject()).build();
-                        FunctionDefinition fdTime = FunctionDefinition.builder().name("get_current_time").description("获取当前时刻的时间")
-                                .parameters(JsonUtils.parseString(jsonSchema_time.toString()).getAsJsonObject()).build();
-                        MultiModalMessage systemMsg = MultiModalMessage.builder().role(Role.SYSTEM.getValue())
-                                .content(Arrays.asList(Collections.singletonMap("text", "You are a helpful assistant. When asked a question, use tools wherever possible.")))
-                                .build();
-                        MultiModalMessage userMsg = MultiModalMessage.builder().role(Role.USER.getValue()).content(Arrays.asList(Collections.singletonMap("text", "杭州天气"))).build();
-                        List<MultiModalMessage> messages = new ArrayList<>();
-                        messages.addAll(Arrays.asList(systemMsg, userMsg));
-                        MultiModalConversationParam param = MultiModalConversationParam.builder()
+                    public static void main(String[] args) throws Exception {
+                        // 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                        try (DashScopeClient client = DashScopeClient.builder()
                                 // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
+                                // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
                                 .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                                // 此处以qwen4-max为例，可按需更换模型名称。模型列表：https://help.aliyun.com/zh/model-studio/getting-started/models
-                                .model("qwen4-max")
-                                .messages(messages)
-                                .tools(Arrays.asList(
-                                        ToolFunction.builder().function(fdWeather).build(),
-                                        ToolFunction.builder().function(fdTime).build()))
-                                .build();
-                        MultiModalConversation conv = new MultiModalConversation();
-                        MultiModalConversationResult result = conv.call(param);
-                        System.out.println(JsonUtils.toJson(result));
-                    }
-                    public static void main(String[] args) {
-                        try {
-                            SelectTool();
-                        } catch (ApiException | NoApiKeyException | InputRequiredException e) {
-                            System.out.println(String.format("Exception %s", e.getMessage()));
+                                .workspace("{WorkspaceId}")
+                                .region("cn-beijing")
+                                .build()) {
+                            List<MultimodalMessage> messages = Arrays.asList(
+                                    MultimodalMessage.system(Collections.singletonList(
+                                            ContentPart.text("You are a helpful assistant. When asked a question, use tools wherever possible."))),
+                                    MultimodalMessage.user(Collections.singletonList(ContentPart.text("杭州天气"))));
+                            // 工具定义与 curl/Python 示例中的 JSON 一致，此处用 Jackson 解析为 List<Map> 后传入。
+                            String toolsJson = "["
+                                    + "{\"type\":\"function\",\"function\":{"
+                                    + "\"name\":\"get_current_time\","
+                                    + "\"description\":\"当你想知道现在的时间时非常有用。\","
+                                    + "\"parameters\":{}}},"
+                                    + "{\"type\":\"function\",\"function\":{"
+                                    + "\"name\":\"get_current_weather\","
+                                    + "\"description\":\"当你想查询指定城市的天气时非常有用。\","
+                                    + "\"parameters\":{\"type\":\"object\",\"properties\":{"
+                                    + "\"location\":{\"type\":\"string\",\"description\":\"城市或县区，比如北京市、杭州市、余杭区等。\"}},"
+                                    + "\"required\":[\"location\"]}}}"
+                                    + "]";
+                            List<Map<String, Object>> tools = new ObjectMapper().readValue(
+                                    toolsJson, new TypeReference<List<Map<String, Object>>>() {});
+                            // 此处以qwen4-max为例，可按需更换模型名称。模型列表：https://help.aliyun.com/zh/model-studio/getting-started/models
+                            MultimodalChatCompletion response = client.multimodal().chat().create(
+                                    MultimodalChatCreateParams.builder()
+                                            .model("qwen4-max")
+                                            .messages(messages)
+                                            .tools(tools)
+                                            .build());
+                            System.out.println(response.outputText());
                         }
-                        System.exit(0);
                     }
                 }
                 ```
@@ -2517,6 +2591,9 @@
                     "model": "qwen4-max",
                     "input": {
                         "messages": [{
+                            "role": "system",
+                            "content": [{"text": "You are a helpful assistant. When asked a question, use tools wherever possible."}]
+                        }, {
                             "role": "user",
                             "content": [{"text": "杭州天气怎么样"}]
                         }]
@@ -2601,7 +2678,7 @@
                   )
 
                   messages = [
-                          {'role': 'system', 'content': 'you are a helpful assisstant'},
+                          {'role': 'system', 'content': 'You are a helpful assistant.'},
                           # 请将 '{FILE_ID}'替换为您实际对话场景所使用的 fileid
                           {'role':'system','content':'fileid://{FILE_ID}'},
                           {'role': 'user', 'content': '这篇文章讲了什么'}]
@@ -2616,57 +2693,35 @@
                 <Tab title="Java">
                   ```java expandable
                   import java.util.Arrays;
-                  import com.alibaba.dashscope.aigc.generation.Generation;
-                  import com.alibaba.dashscope.aigc.generation.GenerationParam;
-                  import com.alibaba.dashscope.aigc.generation.GenerationResult;
-                  import com.alibaba.dashscope.common.Message;
-                  import com.alibaba.dashscope.common.Role;
-                  import com.alibaba.dashscope.exception.ApiException;
-                  import com.alibaba.dashscope.exception.InputRequiredException;
-                  import com.alibaba.dashscope.exception.NoApiKeyException;
-                  import com.alibaba.dashscope.utils.JsonUtils;
-                  import com.alibaba.dashscope.utils.Constants;
+                  import java.util.List;
+                  import com.alibaba.dashscope.DashScopeClient;
+                  import com.alibaba.dashscope.types.completions.ChatCompletion;
+                  import com.alibaba.dashscope.types.completions.ChatCompletionCreateParams;
+                  import com.alibaba.dashscope.types.messages.Message;
 
                   public class Main {
-                      static {Constants.baseHttpApiUrl="https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1";}
-
-                      public static GenerationResult callWithFile() throws ApiException, NoApiKeyException, InputRequiredException {
-                          Generation gen = new Generation();
-
-                          Message systemMsg = Message.builder()
-                                  .role(Role.SYSTEM.getValue())
-                                  .content("you are a helpful assistant")
-                                  .build();
-
-                          Message fileSystemMsg = Message.builder()
-                                  .role(Role.SYSTEM.getValue())
-                                  // 请将 '{FILE_ID}'替换为您实际对话场景所使用的 file-id
-                                  .content("fileid://{FILE_ID}")
-                                  .build();
-
-                          Message userMsg = Message.builder()
-                                  .role(Role.USER.getValue())
-                                  .content("这篇文章讲了什么")
-                                  .build();
-
-                          GenerationParam param = GenerationParam.builder()
-                                  // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
-                                  .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                                  .model("qwen-long")
-                                  .messages(Arrays.asList(systemMsg, fileSystemMsg, userMsg))
-                                  .resultFormat(GenerationParam.ResultFormat.MESSAGE)
-                                  .build();
-
-                          return gen.call(param);
-                      }
-
                       public static void main(String[] args) {
-                          try {
-                              GenerationResult result = callWithFile();
-                              System.out.println(JsonUtils.toJson(result));
-                          } catch (ApiException | NoApiKeyException | InputRequiredException e) {
+                          // 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                          try (DashScopeClient client = DashScopeClient.builder()
+                                  // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
+                                  // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                                  .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                                  .workspace("{WorkspaceId}")
+                                  .region("cn-beijing")
+                                  .build()) {
+                              List<Message> messages = Arrays.asList(
+                                      Message.system("You are a helpful assistant."),
+                                      // 请将 '{FILE_ID}'替换为您实际对话场景所使用的 fileid
+                                      Message.system("fileid://{FILE_ID}"),
+                                      Message.user("这篇文章讲了什么"));
+                              ChatCompletion response = client.chat().completions().create(
+                                      ChatCompletionCreateParams.builder()
+                                              .model("qwen-long")
+                                              .messages(messages)
+                                              .build());
+                              System.out.println(response.outputText());
+                          } catch (Exception e) {
                               System.err.println("调用 DashScope API 出错: " + e.getMessage());
-                              e.printStackTrace();
                           }
                       }
                   }
@@ -2779,6 +2834,295 @@
                 ```
               </CodeGroup>
             </Tab>
+
+            <Tab title="深度思考">
+              > 相关文档：[深度思考](/zh/model-studio/deep-thinking)。
+
+              <CodeGroup dropdown>
+                ```python Python
+                import os
+                import dashscope
+
+                # 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                client = dashscope.Client(
+                    # 若没有配置环境变量，请用百炼API Key将下行替换为：api_key="sk-xxx"
+                    # 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                    api_key=os.getenv('DASHSCOPE_API_KEY'),
+                    workspace="{WorkspaceId}",
+                    region="cn-beijing",
+                )
+
+                messages = [
+                    {'role': 'user', 'content': '杭州有哪些好玩的地方？'}
+                ]
+                response = client.chat.completions.create(
+                    # 思考类模型默认开启思考；qwen-plus等非思考类模型可通过enable_thinking开启
+                    # 此处以qwen-plus为例，可按需更换为其它模型
+                    model="qwen-plus",
+                    messages=messages,
+                    enable_thinking=True,
+                )
+                # 思考内容
+                print(response.choices[0].message.reasoning_content)
+                # 最终回答
+                print(response.choices[0].message.content)
+                ```
+
+                ```java Java expandable
+                import java.util.Collections;
+                import com.alibaba.dashscope.DashScopeClient;
+                import com.alibaba.dashscope.errors.DashScopeException;
+                import com.alibaba.dashscope.types.completions.ChatCompletion;
+                import com.alibaba.dashscope.types.completions.ChatCompletionCreateParams;
+                import com.alibaba.dashscope.types.messages.Message;
+
+                public class Main {
+                    public static void main(String[] args) {
+                        // 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                        try (DashScopeClient client = DashScopeClient.builder()
+                                // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
+                                // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                                .workspace("{WorkspaceId}")
+                                .region("cn-beijing")
+                                .build()) {
+                            // 思考类模型默认开启思考；qwen-plus等非思考类模型可通过enableThinking开启
+                            ChatCompletion response = client.chat().completions().create(
+                                    ChatCompletionCreateParams.builder()
+                                            .model("qwen-plus")
+                                            .messages(Collections.singletonList(Message.user("杭州有哪些好玩的地方？")))
+                                            .enableThinking(true)
+                                            .build());
+                            // 思考内容
+                            System.out.println(response.getChoices().get(0).getMessage().getReasoningContent());
+                            // 最终回答
+                            System.out.println(response.getChoices().get(0).getMessage().getContent());
+                        } catch (DashScopeException e) {
+                            // SDK 3.x 调用失败抛出 DashScopeException，自带错误码、HTTP 状态码与请求 ID，便于排障
+                            System.err.println("调用失败: code=" + e.getCode()
+                                    + ", HTTP状态码=" + e.getStatusCode()
+                                    + ", 请求ID=" + e.getRequestId());
+                        }
+                    }
+                }
+                ```
+
+                ```bash curl
+                curl --location "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+                --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+                --header "Content-Type: application/json" \
+                --data '{
+                    "model": "qwen-plus",
+                    "input":{
+                        "messages":[
+                            {
+                                "role": "user",
+                                "content": "杭州有哪些好玩的地方？"
+                            }
+                        ]
+                    },
+                    "parameters": {
+                        "enable_thinking": true,
+                        "result_format": "message"
+                    }
+                }'
+                ```
+              </CodeGroup>
+            </Tab>
+
+            <Tab title="结构化输出">
+              > 相关文档：[结构化输出](/zh/model-studio/qwen-structured-output)。
+
+              <CodeGroup dropdown>
+                ```python Python
+                import os
+                import json
+                import dashscope
+
+                # 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                client = dashscope.Client(
+                    # 若没有配置环境变量，请用百炼API Key将下行替换为：api_key="sk-xxx"
+                    # 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                    api_key=os.getenv('DASHSCOPE_API_KEY'),
+                    workspace="{WorkspaceId}",
+                    region="cn-beijing",
+                )
+
+                messages = [
+                    {'role': 'user', 'content': '请提取这句话中的人物与地点：张三在北京大学读书。输出JSON，包含name与location两个字段。'}
+                ]
+                response = client.chat.completions.create(
+                    # 此处以qwen-plus为例，可按需更换为其它支持结构化输出的模型
+                    model="qwen-plus",
+                    messages=messages,
+                    response_format={"type": "json_object"},
+                )
+                data = json.loads(response.choices[0].message.content)
+                print(data)
+                ```
+
+                ```java Java expandable
+                import java.util.Collections;
+                import com.alibaba.dashscope.DashScopeClient;
+                import com.alibaba.dashscope.types.completions.ChatCompletion;
+                import com.alibaba.dashscope.types.completions.ChatCompletionCreateParams;
+                import com.alibaba.dashscope.types.messages.Message;
+
+                public class Main {
+                    public static void main(String[] args) {
+                        // 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                        try (DashScopeClient client = DashScopeClient.builder()
+                                // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
+                                // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                                .workspace("{WorkspaceId}")
+                                .region("cn-beijing")
+                                .build()) {
+                            ChatCompletion response = client.chat().completions().create(
+                                    ChatCompletionCreateParams.builder()
+                                            .model("qwen-plus")
+                                            .messages(Collections.singletonList(
+                                                    Message.user("请提取这句话中的人物与地点：张三在北京大学读书。输出JSON，包含name与location两个字段。")))
+                                            .responseFormat(Collections.singletonMap("type", "json_object"))
+                                            .build());
+                            System.out.println(response.outputText());
+                        } catch (Exception e) {
+                            System.err.println("An exception occurred: " + e.getMessage());
+                        }
+                    }
+                }
+                ```
+
+                ```bash curl
+                curl --location "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+                --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+                --header "Content-Type: application/json" \
+                --data '{
+                    "model": "qwen-plus",
+                    "input":{
+                        "messages":[
+                            {
+                                "role": "user",
+                                "content": "请提取这句话中的人物与地点：张三在北京大学读书。输出JSON，包含name与location两个字段。"
+                            }
+                        ]
+                    },
+                    "parameters": {
+                        "result_format": "message",
+                        "response_format": {"type": "json_object"}
+                    }
+                }'
+                ```
+              </CodeGroup>
+            </Tab>
+
+            <Tab title="显式缓存">
+              > 相关文档：[显式缓存](/zh/model-studio/context-cache#825f201c5fy6o)。
+
+              <CodeGroup dropdown>
+                ```python Python
+                import os
+                import dashscope
+
+                # 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                client = dashscope.Client(
+                    # 若没有配置环境变量，请用百炼API Key将下行替换为：api_key="sk-xxx"
+                    # 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                    api_key=os.getenv('DASHSCOPE_API_KEY'),
+                    workspace="{WorkspaceId}",
+                    region="cn-beijing",
+                )
+
+                long_text = "这里是一段超过1024 Token的长文本，例如产品说明文档或知识库内容……"
+                messages = [
+                    {
+                        "role": "system",
+                        # 在需要缓存的 content 块上加入 cache_control 标记，系统将自动创建并复用缓存
+                        "content": [{"type": "text", "text": long_text, "cache_control": {"type": "ephemeral"}}],
+                    },
+                    {"role": "user", "content": "这段文档的要点是什么？"},
+                ]
+                response = client.multimodal.chat.create(
+                    # 此处以qwen4-max为例，支持的模型列表参见显式缓存文档
+                    model="qwen4-max",
+                    messages=messages,
+                )
+                print(response.output_text)
+                ```
+
+                ```java Java expandable
+                import java.util.Arrays;
+                import java.util.Collections;
+                import java.util.HashMap;
+                import java.util.List;
+                import java.util.Map;
+                import com.alibaba.dashscope.DashScopeClient;
+                import com.alibaba.dashscope.types.multimodal.ContentPart;
+                import com.alibaba.dashscope.types.multimodal.MultimodalChatCompletion;
+                import com.alibaba.dashscope.types.multimodal.MultimodalChatCreateParams;
+                import com.alibaba.dashscope.types.multimodal.MultimodalMessage;
+
+                public class Main {
+                    public static void main(String[] args) {
+                        // 以下为华北2（北京）地域的配置，调用时请将{WorkspaceId}替换为真实的业务空间ID，各地域的region取值不同。
+                        try (DashScopeClient client = DashScopeClient.builder()
+                                // 若没有配置环境变量，请用百炼API Key将下行替换为：.apiKey("sk-xxx")
+                                // 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                                .workspace("{WorkspaceId}")
+                                .region("cn-beijing")
+                                .build()) {
+                            // 在需要缓存的 content 块上加入 cache_control 标记
+                            Map<String, Object> cachedPart = new HashMap<>();
+                            cachedPart.put("type", "text");
+                            cachedPart.put("text", "这里是一段超过1024 Token的长文本，例如产品说明文档或知识库内容……");
+                            cachedPart.put("cache_control", Collections.singletonMap("type", "ephemeral"));
+                            List<MultimodalMessage> messages = Arrays.asList(
+                                    MultimodalMessage.system(Collections.singletonList(ContentPart.fromMap(cachedPart))),
+                                    MultimodalMessage.user(Collections.singletonList(
+                                            ContentPart.text("这段文档的要点是什么？"))));
+                            MultimodalChatCompletion response = client.multimodal().chat().create(
+                                    MultimodalChatCreateParams.builder()
+                                            .model("qwen4-max")
+                                            .messages(messages)
+                                            .build());
+                            System.out.println(response.outputText());
+                        } catch (Exception e) {
+                            System.err.println("An exception occurred: " + e.getMessage());
+                        }
+                    }
+                }
+                ```
+
+                ```bash curl
+                curl --location "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation" \
+                --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+                --header "Content-Type: application/json" \
+                --data '{
+                    "model": "qwen4-max",
+                    "input":{
+                        "messages":[
+                            {
+                                "role": "system",
+                                "content": [{
+                                    "type": "text",
+                                    "text": "这里是一段超过1024 Token的长文本，例如产品说明文档或知识库内容……",
+                                    "cache_control": {"type": "ephemeral"}
+                                }]
+                            },
+                            {
+                                "role": "user",
+                                "content": "这段文档的要点是什么？"
+                            }
+                        ]
+                    },
+                    "parameters": {
+                        "result_format": "message"
+                    }
+                }'
+                ```
+              </CodeGroup>
+            </Tab>
           </Tabs>
         </div>
       </td>
@@ -2881,6 +3225,10 @@
               <strong>reasoning\_content</strong> `string`
 
               模型的深度思考内容。
+
+              <strong>reasoning\_signature</strong> `string`（可选）
+
+              思考内容的签名，与 `reasoning_content` 配套返回。多轮对话中回传历史思考内容时建议将该签名一并原样回传。
 
               <strong>tool\_calls</strong>`array`
 
@@ -3005,6 +3353,28 @@
               领域增强使用的工具。
             </Accordion>
           </Accordion>
+
+          <strong>audio</strong>`object`（可选）
+
+          Qwen-Omni 系列模型输出的音频数据。仅在请求 `modalities` 包含 `audio` 时返回。
+
+          <Accordion title="属性">
+            <strong>data</strong>`string`
+
+            音频数据，Base64 编码。
+
+            <strong>id</strong>`string`（可选）
+
+            音频数据的标识。
+
+            <strong>url</strong>`string`（可选）
+
+            音频数据的下载地址。
+
+            <strong>expires\_at</strong>`integer`（可选）
+
+            音频数据的有效期（Unix 时间戳，秒）。
+          </Accordion>
         </Accordion>
 
         <strong>usage</strong>`map`
@@ -3072,6 +3442,46 @@
             输出的音频转换为 Token 后的长度。仅音频输出模型返回该字段。
           </Accordion>
 
+          <strong>plugins</strong> `object`（可选）
+
+          插件调用信息。仅开启联网搜索（`enable_search=true`）时返回。
+
+          <Accordion title="属性">
+            <strong>search</strong> `object`
+
+            联网搜索信息。
+
+            <Accordion title="属性">
+              <strong>count</strong> `integer`
+
+              本次请求中联网搜索的调用次数。
+
+              <strong>strategy</strong> `string`
+
+              本次请求使用的搜索策略。
+            </Accordion>
+          </Accordion>
+
+          <strong>image\_count</strong> `integer`（可选）
+
+          多模态请求中处理的图像张数。
+
+          <strong>width</strong> `integer`（可选）
+
+          多模态请求中图像缩放处理后的宽度。
+
+          <strong>height</strong> `integer`（可选）
+
+          多模态请求中图像缩放处理后的高度。
+
+          <strong>seconds</strong> `number`（可选）
+
+          多模态请求中输入视频的时长（秒）。
+
+          <strong>characters</strong> `integer`（可选）
+
+          语音合成相关场景按字符计费的数量。
+
           <strong>prompt\_tokens\_details</strong> `object`
 
           输入 Token 的细粒度分类。
@@ -3089,6 +3499,10 @@
               <strong>ephemeral\_5m\_input\_tokens</strong> `integer`
 
               用于创建5分钟有效期显式缓存的 Token 长度。
+
+              <strong>ephemeral\_1h\_input\_tokens</strong> `integer`
+
+              用于创建1小时有效期显式缓存的 Token 长度（对应 `cache_control.ttl` 设为 `1h` 的请求）。
             </Accordion>
 
             <strong>cache\_creation\_input\_tokens</strong> `integer`
@@ -3133,6 +3547,36 @@
   </tbody>
 </table>
 
+## 调用前估算 Token 数 <span id="d94a3c8b7tokes" />
+
+调用模型前，可通过 Token 计数接口估算输入的 Token 数量，用于预估调用成本或校验上下文是否超过模型长度限制。计费相关说明参见[模型调用计费](model-pricing.md)。
+
+<Tabs>
+  <Tab title="Python">
+    ```python
+    token_count = client.tokenization.count(
+        # 此处以qwen-plus为例，可按需更换为其它模型
+        model="qwen-plus",
+        messages=[{"role": "user", "content": "你是谁？"}],
+    )
+    print(token_count.input_tokens)
+    ```
+  </Tab>
+
+  <Tab title="Java">
+    ```java
+    TokenCount tokenCount = client.tokenization().count(
+            TokenizationCountParams.builder()
+                    .model("qwen-plus")
+                    .messages(Collections.singletonList(Message.user("你是谁？")))
+                    .build());
+    System.out.println(tokenCount.getInputTokens());
+    ```
+  </Tab>
+</Tabs>
+
+> 更多 SDK 配套能力（本地 tokenizer 离线分词、请求级超时与重试控制、错误诊断与本地 mock 调试、多协议切换等）的详细说明，参见 [Python SDK 文档](https://dashscope.github.io/dashscope-sdk-python/) 与 [Java SDK 文档](https://dashscope.github.io/dashscope-sdk-java/zh/)。
+
 ## 错误码 <span id="97e145aeabbwf" />
 
-如果模型调用失败并返回报错信息，请参见[错误码](error-code.md)进行解决。
+如果模型调用失败并返回报错信息，请参见[错误码](error-code.md)进行解决。Java SDK 3.x 调用失败时抛出 `DashScopeException`，可通过 `e.getCode()`（错误码）、`e.getStatusCode()`（HTTP 状态码）、`e.getRequestId()`（请求 ID）获取排障信息；Python SDK 2.0 抛出 `DashScopeError`，对应字段为 `e.code`、`e.status_code`、`e.request_id`。

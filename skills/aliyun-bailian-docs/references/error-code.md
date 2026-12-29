@@ -386,7 +386,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
     <span className="error-code-message">messages with role "tool" must be a response to a preceeding message with "tool\_calls"</span>
   </div>
 
-  <strong>解决方案：</strong> 请将模型第一轮响应的 Assistant Message 添加到 messages 数组后再添加 Tool Message。
+  <strong>解决方案：</strong> 在 `messages` 中保留模型本轮返回的完整 `assistant` 消息（包括 `tool_calls`），再追加 `role` 为 `tool` 的执行结果。每条结果的 `tool_call_id` 必须与对应调用的 `id` 一致。参见[工具调用示例](https://help.aliyun.com/zh/model-studio/function-calling)。
 
   #### 工具调用后缺少对应的工具响应消息 <span id="assistant-tool-calls-followed-by-tool" /> <span id="an-assistant-message-with-tool-calls-must-be-followed-by-tool-messages-responding-to-each-tool-call-id" />
 
@@ -482,7 +482,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
     <span className="error-code-message">Tool names are not allowed to be \[search]</span>
   </div>
 
-  <strong>解决方案：</strong> 工具名称请设置为`search`之外的值。
+  <strong>解决方案：</strong> 如果收到此报错，请将工具名 `search` 改为其他名称，例如 `search_docs`。如果程序按名称调用工具，请同步更新程序中的工具名。
 
   #### 指定的`response_format`参数不符合规定 <span id="d08defd0e7kbk" /> <span id="unknown-format-of-response-format-response-format-should-be-a-dict-includes-type-and-an-optional-key-json-schema-the-response-format-type-from-user-is-xxx" />
 
@@ -512,7 +512,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
     <span className="error-code-message">'audio' output only support with stream=true</span>
   </div>
 
-  <strong>解决方案：</strong> 设置`stream`参数为`true`以启用流式输出。
+  <strong>解决方案：</strong> 在请求中设置 `"stream": true`，按顺序接收返回的音频片段。
 
   #### 发起 Function Calling 时指定的 `tool_choice` 参数有误 <span id="5f69577806hre" /> <span id="tool-choice-is-one-of-the-strings-that-should-be-none-auto" />
 
@@ -621,7 +621,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
     <span className="error-code-message">The tool call is not supported.</span>
   </div>
 
-  <strong>解决方案：</strong> 请更换为支持Function Calling的Qwen或DeepSeek模型。
+  <strong>解决方案：</strong> 本次请求无需调用工具时，移除 `tools` 及相关工具配置。需要调用工具时，请选择[支持工具调用的模型](https://help.aliyun.com/zh/model-studio/function-calling)。
 
   #### 连续多轮重复调用同一工具且参数相同 <span id="ie-algo-ip-rtc-h3" /> <span id="repetitive-tool-calls-detected-in-the-conversation-history-the-same-tool-call-with-identical-name-and-arguments-has-been-repeated-across-multiple-consecutive-rounds-please-modify-your-request-or-adjust-the-tool-call-arguments-to-avoid-infinite-loops" />
 
@@ -661,7 +661,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
     <span className="error-code-message">Required parameter(xxx) missing or invalid, please check the request parameters.</span>
   </div>
 
-  <strong>解决方案：</strong> 请检查请求参数，确保所有必需参数都已提供且格式正确。
+  <strong>解决方案：</strong> 如果报错的括号中给出了参数名，先确认实际发出的请求包含该参数，再对照当前接口的请求示例，核对参数所在的层级、数据类型和取值范围。若未给出参数名，请逐项检查必填参数。
 
   当报错信息中参数名称为`data_sources`时，通常是因为调用 CreateIndex 接口时未指定必传参数`SourceType`导致后续 SubmitIndexJob 接口报错。基于给定文档创建知识库时，此参数需传入`DATA_CENTER_FILE`；基于给定类目创建知识库时，此参数需传入`DATA_CENTER_CATEGORY`。详见[CreateIndex](https://help.aliyun.com/zh/model-studio/api-bailian-2023-12-29-createindex)文档。
 
@@ -759,7 +759,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
     <span className="error-code-message">Too many files provided.</span>
   </div>
 
-  <strong>解决方案：</strong> 请确保file-id数量小于100。
+  <strong>解决方案：</strong> 请统计本次 Qwen-Long 请求引用的不同文件 ID 数量。如果达到 100 个，请分批提交，每批引用少于 100 个文件。
 
   #### 文件大小超出限制 <span id="02821fafe6pl4" /> <span id="file-id-file-fe-exceeds-size-limit" />
 
@@ -768,7 +768,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
     <span className="error-code-message">File \[id:file-fe-\*\*\*\*\*\*\*\*\*\*] exceeds size limit.</span>
   </div>
 
-  <strong>解决方案：</strong> 确保文件小于150 MB。
+  <strong>解决方案：</strong> 请核对 [Qwen-Long 的文件大小限制](https://help.aliyun.com/zh/model-studio/long-context-qwen-long#4798ba361eox3)。图片最大为 20 MB，其他支持的文件最大为 150 MB。请压缩图片或拆分文档，重新上传后使用新的文件 ID。
 
   #### 文件页数超出限制 <span id="3a432b04d5xbx" /> <span id="file-id-file-fe-exceeds-page-limits-15000-pages" />
 
@@ -786,7 +786,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
     <span className="error-code-message">File \[id:file-fe-\*\*\*\*\*\*\*\*\*\*] content blank.</span>
   </div>
 
-  <strong>解决方案：</strong> 确保文件内容不为空。
+  <strong>解决方案：</strong> 打开原文件，检查能否选中并复制正文。重新上传含有正文的文件。如果文件中只有扫描图片，可使用[视觉理解](https://help.aliyun.com/zh/model-studio/vision)提取文字。
 
   #### 输入总长度超过了10,000,000 Token <span id="a81cc451ab2hm" /> <span id="total-message-token-length-exceed-model-limit-10000000-tokens" />
 
@@ -795,7 +795,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
     <span className="error-code-message">Total message token length exceed model limit (10000000 tokens).</span>
   </div>
 
-  <strong>解决方案：</strong> 请确保message长度符合要求。
+  <strong>解决方案：</strong> 删去无关的历史消息和引用文件，或拆成多次请求，使每次输入的总量不超过报错中给出的 10,000,000 Token。
 
   #### 使用千问 VL 模型以图像列表方式输入视频时，图像数量不符合要求 <span id="7b6863668blat" /> <span id="the-video-modality-input-does-not-meet-the-requirements-because-the-range-of-sequence-images-shoule-be-4-512-4-80" />
 
@@ -831,7 +831,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
     <span className="error-code-message">Input should be 'Cherry', 'Serena', 'Ethan' or 'Chelsie': parameters.audio.voice</span>
   </div>
 
-  <strong>解决方案：</strong> 请指定为'Cherry', 'Serena', 'Ethan' 或 'Chelsie'中的一个。
+  <strong>解决方案：</strong> 请从当前模型支持的音色列表中选择 `voice` 的值，注意大小写。
 
   #### 传入千问VL模型的图像尺寸（长度和宽度）不符合模型的要求 <span id="8f428a371bom3" /> <span id="the-image-length-and-width-do-not-meet-the-model-restrictions" />
 
@@ -2130,7 +2130,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   <strong>原因：</strong> 仅在Qwen-Long模型的对话场景中，用户上传了Qwen-Long模型暂不支持的文件类型。
 
-  <strong>解决方案：</strong> 请上传Qwen-Long支持的文件类型。
+  <strong>解决方案：</strong> 按 [Qwen-Long 支持的文件类型](https://help.aliyun.com/zh/model-studio/long-context-qwen-long)重新导出文件，上传后使用新的文件 ID。如果需要处理扫描图片，可使用[视觉理解](https://help.aliyun.com/zh/model-studio/vision)。
 
   #### 请求时未添加`input`参数 <span id="8d5e1083c4nze" /> <span id="required-input-parameter-missing-from-request" /> <span id="14f7cc8b18l2j" /> <span id="400-badrequest-emptyinput" /> <span id="badrequest-emptyinput" />
 
@@ -2287,6 +2287,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** ParseX API
+
+  **处理建议：** 对照[抽取 Schema 示例](https://help.aliyun.com/zh/model-studio/parse/extract-schema)核对字段名、类型和嵌套结构。可先保留一个要抽取的字段，验证成功后再逐项添加。
 
   #### 输入数据表信息格式异常 <span id="5c1fb3a453w3m" /> <span id="database-schema-format-is-invalid-for-text2sql" /> <span id="976b4820377b0" /> <span id="400-invalidschemaformat" /> <span id="invalidschemaformat" />
 
@@ -2491,6 +2493,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** RAG API
 
+  **处理建议：** 查看 `message` 中的校验要求。如果响应包含 `error` 对象，请查看 `error.message`。若还返回了 `error.param`，请检查它指出的字段是否缺失、类型是否正确。参见 [RAG API 错误响应](https://help.aliyun.com/zh/model-studio/rag-api-errors#parse-error)。
+
   #### biz ID 不存在 <span id="agent-message-400-notexistbizid-parsex" /> <span id="the-bizid-not-exist" /> <span id="agent-error-400-notexistbizid" /> <span id="notexistbizid" />
 
   <div className="error-signature">
@@ -2499,6 +2503,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** ParseX API
+
+  **处理建议：** 从提交任务的响应中复制 `biz_id`。在线任务使用 `data.biz_id`。离线批量解析时，使用 `data.biz_id_list` 中对应子任务的 `biz_id`，不要填入自定义的 `file_id`。参见[提交解析任务](https://help.aliyun.com/zh/model-studio/parse/parse-submit)。
 
   #### 文件下载失败，不可重试 <span id="agent-message-400-filedownloadfailed-parsex" /> <span id="file-download-failed" /> <span id="agent-error-400-filedownloadfailed" /> <span id="filedownloadfailed" />
 
@@ -2520,6 +2526,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** ParseX API
 
+  **处理建议：** 确认可以从公网下载源文件后，重新提交任务。如果反复超时，请检查下载速度，或改用与服务同地域的文件地址。参见[文件下载处理建议](https://help.aliyun.com/zh/model-studio/parse/errors)。
+
   #### 不支持的文件格式 <span id="agent-message-400-fileformatnotsupported-parsex" /> <span id="unsupported-file-formats" /> <span id="agent-error-400-fileformatnotsupported" /> <span id="fileformatnotsupported" />
 
   <div className="error-signature">
@@ -2528,6 +2536,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** ParseX API
+
+  **处理建议：** 对照 [ParseX 文件要求](https://help.aliyun.com/zh/model-studio/parse/supported-files-and-limits)核对当前任务支持的格式。将原文件重新导出为支持的格式，再提交导出的文件。
 
   #### 文件大小超过限制 <span id="agent-message-400-filesizeexceeded-parsex" /> <span id="file-size-exceeds-limit" /> <span id="agent-error-400-filesizeexceeded" /> <span id="filesizeexceeded" />
 
@@ -2538,6 +2548,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** ParseX API
 
+  **处理建议：** 在 [ParseX 文件要求](https://help.aliyun.com/zh/model-studio/parse/supported-files-and-limits)中查看对应文件类型的大小上限。压缩文件，或按章节拆分后分别提交。
+
   #### URL 不合法或不可访问 <span id="agent-message-400-invalidfileurl-parsex" /> <span id="url-is-invalid-or-inaccessible" /> <span id="agent-error-400-invalidfileurl" /> <span id="invalidfileurl" />
 
   <div className="error-signature">
@@ -2547,14 +2559,18 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** ParseX API
 
-  #### 解析结果已过期，超过 30 天保留期 <span id="agent-message-400-parseresultexpired-parsex" /> <span id="the-parseresult-has-exceeded-the-30-day-retention-period" /> <span id="agent-error-400-parseresultexpired" /> <span id="parseresultexpired" />
+  **处理建议：** 在无痕窗口中打开文件 URL，确认能直接下载原文件。对于私有文件，可使用签名 URL，并确保任务下载文件时签名仍然有效。
+
+  #### 解析结果已过期 <span id="agent-message-400-parseresultexpired-parsex" /> <span id="the-parseresult-has-exceeded-the-30-day-retention-period" /> <span id="agent-error-400-parseresultexpired" /> <span id="parseresultexpired" /> <span id="解析结果已过期-超过-30-天保留期" />
 
   <div className="error-signature">
     <span className="error-code-name">ParseResultExpired</span>
-    <span className="error-code-message">The ParseResult has exceeded the 30-day retention period.</span>
+    <span className="error-code-message">The ParseResult has exceeded the 7-day retention period. / The ParseResult has exceeded the 30-day retention period.</span>
   </div>
 
   **适用范围：** ParseX API
+
+  **处理建议：** 任务记录保存 30 天，API 可查询的解析结果保留 7 天，图文解析结果可复用 7 天，结果下载链接有效期为 36 小时。解析结果过期后，请[重新提交解析任务](https://help.aliyun.com/zh/model-studio/parse/parse-submit)，使用新的 `biz_id` [查询结果](https://help.aliyun.com/zh/model-studio/parse/parse-result)。参见 [ParseX 常见问题](https://help.aliyun.com/zh/model-studio/parse/faq)。
 
   #### 页数超过限制 <span id="agent-message-400-pagecountexceeded-parsex" /> <span id="the-page-count-exceeds-the-limit" /> <span id="agent-error-400-pagecountexceeded" /> <span id="pagecountexceeded" />
 
@@ -2565,6 +2581,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** ParseX API
 
+  **处理建议：** 对照[提交解析任务的文件要求](https://help.aliyun.com/zh/model-studio/parse/parse-submit)核对单个文档的页数上限。只需部分页面时，可指定目标页码。如果文件本身超过上限，请按页拆分后分别提交。
+
   #### 页码范围无效 <span id="agent-message-400-pagerangeinvalid-parsex" /> <span id="the-page-range-is-invalid" /> <span id="agent-error-400-pagerangeinvalid" /> <span id="pagerangeinvalid" />
 
   <div className="error-signature">
@@ -2573,6 +2591,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** ParseX API
+
+  **处理建议：** 打开原文件核对总页数。按[解析任务参数](https://help.aliyun.com/zh/model-studio/parse/parse-submit)填写 `processing.doc_processing_config.page_index`，例如 `1-10`。起始页不能晚于结束页，结束页不能超过文档总页数。
 
   #### 解析结果不可复用 <span id="agent-message-400-parseresultnotreusable-parsex" /> <span id="the-parseresult-is-not-reusable-because-the-input-is-audio-video-or-the-type-does-not-match" /> <span id="agent-error-400-parseresultnotreusable" /> <span id="parseresultnotreusable" />
 
@@ -2583,7 +2603,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** ParseX API
 
-  **处理建议：** 检查解析结果是否超过 7 天保留期，以及输入是否为抽取不支持的音视频或不匹配类型。
+  **处理建议：** 先确认原文件类型。抽取不支持音视频。对于其他文件，请确认输入类型与原解析任务一致，并检查 `parsed_file_biz_id` 是否仍在 [7 天复用期](https://help.aliyun.com/zh/model-studio/parse/errors)内。超出复用期后，请重新解析文件并使用新的任务 ID。
 
   #### 抽取不支持音视频输入 <span id="agent-message-400-unsupportedfiletype-parsex" /> <span id="extract-does-not-support-audio-video-input" /> <span id="agent-error-400-unsupportedfiletype" /> <span id="unsupportedfiletype" />
 
@@ -2593,6 +2613,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** ParseX API
+
+  **处理建议：** 请使用[抽取支持的文件类型](https://help.aliyun.com/zh/model-studio/parse/supported-files-and-limits)。如果需要从录音中提取信息，可先将语音转写为文字，再将文字保存为支持的文档格式。
 
   ## 401 鉴权失败 <span id="http-401" /> <span id="401" />
 
@@ -2680,6 +2702,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** RAG API
+
+  **处理建议：** 确认程序运行时能读取百炼 API Key，检查实际请求是否携带 `Authorization: Bearer <API Key>` 鉴权头。若仍报错，请按 [API Key 排查步骤](#apikey_error)核对密钥和接入地域。
 
   ## 403 访问被拒绝 <span id="http-403" /> <span id="403" />
 
@@ -2870,6 +2894,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** RAG API
 
+  **处理建议：** 核对本次调用的业务空间、目标知识库和操作类型。如果能查询但不能修改，请管理员检查当前账号对目标资源的写入权限。
+
   #### 欠费停服 <span id="agent-message-403-accountoverdue-parsex" /> <span id="service-suspended-due-to-unpaid-fees" /> <span id="agent-error-403-accountoverdue" /> <span id="accountoverdue" />
 
   <div className="error-signature">
@@ -2878,6 +2904,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** ParseX API
+
+  **处理建议：** 使用本次调用所属的阿里云账号登录[费用与成本](https://usercenter2.aliyun.com/home)，结清欠费。如果账单已结清但仍提示停服，请提供缴费时间和请求 ID，[提交工单](https://smartservice.console.aliyun.com/service/create-ticket)。
 
   ## 404 资源未找到或不支持 <span id="http-404" /> <span id="404" />
 
@@ -2983,6 +3011,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** RAG API
 
+  **处理建议：** 在当前业务空间[查询知识库列表](https://help.aliyun.com/zh/model-studio/rag-api-list-indices)，复制目标知识库的 ID，替换请求中的值。如果列表中没有该知识库，请先核对业务空间。
+
   #### 文档不存在 <span id="agent-error-404-document-not-found" /> <span id="document-not-found" />
 
   <div className="error-signature">
@@ -2991,6 +3021,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** RAG API
 
+  **处理建议：** 在目标知识库中[查询文档列表](https://help.aliyun.com/zh/model-studio/rag-api-list-documents)，核对请求中的文档 ID 是否属于该知识库。如果刚刚导入文档，请先[查询导入任务状态](https://help.aliyun.com/zh/model-studio/rag-api-get-sync-job-status)。
+
   #### 数据源不存在 <span id="agent-error-404-data-source-not-found" /> <span id="data-source-not-found" />
 
   <div className="error-signature">
@@ -2998,6 +3030,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** RAG API
+
+  **处理建议：** 在目标知识库中检查数据源是否仍然存在。如果已重新关联数据源，请核对同步任务中保存的 ID，将旧 ID 更新为当前数据源的 ID。
 
   ## 405 不支持的请求方法 <span id="http-405" />
 
@@ -3027,6 +3061,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** RAG API
+
+  **处理建议：** 先[查询知识库列表](https://help.aliyun.com/zh/model-studio/rag-api-list-indices)。如果要使用已有知识库，请直接使用它的 ID。如果要创建另一个知识库，请改用未被占用的名称。
 
   #### 任务未完成，结果尚未就绪 <span id="agent-message-409-resultnotready-parsex" /> <span id="retrieve-result-if-job-is-not-completed" /> <span id="agent-error-409-resultnotready" /> <span id="resultnotready" />
 
@@ -3272,6 +3308,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** RAG API
 
+  **处理建议：** 如果错误消息未指出哪项配额已用尽，请提供本次操作、接口名称和响应中的 `request_id`，[提交工单](https://smartservice.console.aliyun.com/service/create-ticket)核实具体配额和恢复方式。
+
   #### 接口限流 <span id="agent-error-429-rate-limited" /> <span id="rate-limited" />
 
   <div className="error-signature">
@@ -3279,6 +3317,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** RAG API
+
+  **处理建议：** 对照 [RAG API 限流规则](https://help.aliyun.com/zh/model-studio/rag-api-rate-limits)检查本次调用的接口。管理或导入请求过于集中时，请分批发送。检索与问答并发达到上限时，请等已发出的请求完成后再补发。如果响应带有 `Retry-After`，请按该值等待。否则可依次间隔 1、2、4 秒重试。
 
   ## 430 音频文件异常 <span id="http-430" /> <span id="430" />
 
@@ -3430,6 +3470,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** ParseX API
 
+  **处理建议：** 如果已获得 `biz_id`，请先用它[查询原任务状态](https://help.aliyun.com/zh/model-studio/parse/tasks)。若任务失败，请记录 `biz_id`、`request_id` 和报错时间，[提交工单](https://smartservice.console.aliyun.com/service/create-ticket)。
+
   #### 文件上传失败 <span id="db9bd442198tm" /> <span id="oss-upload-error" /> <span id="138a10424ew8f" /> <span id="500-internalerror-fileupload" /> <span id="internalerror-fileupload" />
 
   <div className="error-signature">
@@ -3464,7 +3506,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
     <span className="error-code-message">Expecting ',' delimiter: line x column xxx (char xxx)</span>
   </div>
 
-  <strong>解决方案：</strong> 建议更换最新的模型或优化提示词后重试。
+  <strong>解决方案：</strong> 检查工具定义中的参数名、类型和必填项，在提示词中明确每个参数的来源。收到工具调用请求后，先确认参数能解析为 JSON，再执行工具。参见[工具调用示例](https://help.aliyun.com/zh/model-studio/function-calling)。
 
   #### URL请求的响应头信息缺失`Content-Length`字段 <span id="1cdd8405c6l7m" /> <span id="missing-content-length-of-multimodal-url" />
 
@@ -3691,7 +3733,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
     <span className="error-code-message">Failed to retrieve data from documents.</span>
   </div>
 
-  <strong>解决方案：</strong> 请检查文档索引和检索配置。
+  <strong>解决方案：</strong> 在应用关联的知识库中用同一问题测试检索。如果检索失败，请检查文档是否导入成功、索引是否可用。如果能返回结果，请核对应用关联的知识库和检索条件。
 
   #### 文件上传失败 <span id="agent-error-500-11900001" /> <span id="11900001" />
 
@@ -3709,6 +3751,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** RAG API
 
+  **处理建议：** 导入文档时，请先[查看原任务状态](https://help.aliyun.com/zh/model-studio/rag-api-get-sync-job-status)。查询类请求可按 [RAG API 重试策略](https://help.aliyun.com/zh/model-studio/rag-api-errors#h-ragapi-errors-retry)重试。若仍失败，请提供知识库 ID 和 `request_id`，[提交工单](https://smartservice.console.aliyun.com/service/create-ticket)。
+
   #### 处理引擎内部错误 <span id="agent-message-500-processingfailed-parsex" /> <span id="an-internal-error-occurred-in-the-processing-engine" /> <span id="agent-error-500-processingfailed" /> <span id="processingfailed" />
 
   <div className="error-signature">
@@ -3717,6 +3761,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** ParseX API
+
+  **处理建议：** 如果已获得 `biz_id`，请先用它[查询原任务状态](https://help.aliyun.com/zh/model-studio/parse/tasks)。若任务失败，请记录 `biz_id`、`request_id` 和报错时间，[提交工单](https://smartservice.console.aliyun.com/service/create-ticket)。
 
   #### 处理超时 <span id="agent-message-500-processingtimeout-parsex" /> <span id="the-processing-timed-out" /> <span id="agent-error-500-processingtimeout" /> <span id="processingtimeout" />
 
@@ -3727,6 +3773,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** ParseX API
 
+  **处理建议：** 如果已获得 `biz_id`，请先用它[查询原任务状态](https://help.aliyun.com/zh/model-studio/parse/tasks)。若任务失败，请记录 `biz_id`、`request_id` 和报错时间，[提交工单](https://smartservice.console.aliyun.com/service/create-ticket)。
+
   #### 批量处理失败 <span id="agent-message-500-batchprocessingfailed-parsex" /> <span id="the-batch-processing-failed" /> <span id="agent-error-500-batchprocessingfailed" /> <span id="batchprocessingfailed" />
 
   <div className="error-signature">
@@ -3736,6 +3784,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** ParseX API
 
+  **处理建议：** 核对[批量任务响应](https://help.aliyun.com/zh/model-studio/parse/parse-submit)中的 `data.biz_id_list`。用各子任务的 `biz_id` 查询结果，保留已成功的文件。对于未返回 `biz_id` 的文件，请根据该项的 `code` 和 `message` 排查后再单独提交。
+
   #### 写入客户 OSS 失败 <span id="agent-message-500-customerosswritefailed-parsex" /> <span id="failed-to-write-to-the-customer-oss" /> <span id="agent-error-500-customerosswritefailed" /> <span id="customerosswritefailed" />
 
   <div className="error-signature">
@@ -3744,6 +3794,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** ParseX API
+
+  **处理建议：** 按 [ParseX 接入 OSS 的要求](https://help.aliyun.com/zh/model-studio/parse/parse-x-oss-integration)核对目标 Bucket、存储路径和写入权限。修复后，请保留原任务 ID，联系技术支持确认能否重新写入结果。
 
   #### 网络资源目前处于饱和状态，暂时无法处理您的请求 <span id="system_limit" /> <span id="too-many-requests-your-requests-are-being-throttled-due-to-system-capacity-limits-please-try-again-later" /> <span id="16863964ceyeb" /> <span id="500-503-serviceunavailable" /> <span id="http-500-503" /> <span id="serviceunavailable" />
 
@@ -3772,6 +3824,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** RAG API
+
+  **处理建议：** 检查数据源的连接地址和授权是否仍有效。修复连接后，先[查看原同步任务状态](https://help.aliyun.com/zh/model-studio/rag-api-get-sync-job-status)，确认哪些文档尚未同步，再补交这些文档。
 
   ## 503 服务不可用 <span id="http-503" /> <span id="503" />
 
@@ -3810,6 +3864,8 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
   </div>
 
   **适用范围：** ParseX API
+
+  **处理建议：** 记录使用的 ParseX 接口、报错时间和 `request_id`，[提交工单](https://smartservice.console.aliyun.com/service/create-ticket)确认哪项服务配额已用尽。
 
   #### 云安全服务异常 <span id="agent-error-503-12000093" /> <span id="12000093" />
 
@@ -3859,7 +3915,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   **适用范围：** RAG API
 
-  **处理建议：** 建议降低 `top_k` 或启用更小的重排模型。
+  **处理建议：** [单库检索](https://help.aliyun.com/zh/model-studio/rag-api-retrieve#kb-in-rerank_top_n)时，可先调小 `rerank_top_n`，并检查重排模型的响应时间。按 [RAG API 重试策略](https://help.aliyun.com/zh/model-studio/rag-api-errors#h-ragapi-errors-retry)，504 超时最多重试 2 次。若仍超时，请提供知识库 ID 和 `request_id`，[提交工单](https://smartservice.console.aliyun.com/service/create-ticket)。
 
   ## SDK、连接与其他错误 <span id="http-status-unspecified" />
 
@@ -4005,7 +4061,7 @@ Request ID 格式为 UUID（例如 `649b2bbc-c541-9e16-9845-db7fe4fe5b2d`），�
 
   <strong>原因：</strong> 上传文件失败，当前阿里云账号下的阿里云百炼存储空间已满或接近满额。
 
-  <strong>解决方案：</strong> 可以通过[OpenAI兼容-File](https://help.aliyun.com/zh/model-studio/openai-file-interface)接口删除不需要的文件以释放空间。当前存储空间支持最大文件数为10000个，总量不超过100 GB。
+  <strong>解决方案：</strong> 先用 [Files 接口](https://help.aliyun.com/zh/model-studio/openai-file-interface)列出已有文件。报错含 `capacity` 时，检查文件总大小是否达到 100 GB。含 `number` 时，检查文件数量是否达到 10000 个。确认文件没有被任务引用且不再需要后，再清理文件。
 
   #### 使用语音识别的WebSocket API，发送给服务端的JSON格式有误 <span id="443ca522a8yxs" /> <span id="invalid-payload-data" /> <span id="48dfed8a3buwo" /> <span id="websocket-报错" />
 

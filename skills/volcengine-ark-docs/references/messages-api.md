@@ -357,6 +357,24 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/messages-api —— 最�
 > - 开通模型服务并查询 Model ID，请参见 [模型列表](https://ark.volcengine.com/docs/model-list)。
 > - 若需要多个应用分别调用模型服务或做更细粒度的权限管理，可改传 Endpoint ID（在线推理接入点的 ID），详细请参考 [获取 Endpoint ID](https://ark.volcengine.com/docs/online-inference-standard)。
 
+**cache_control** `object` | 设置缓存有效期
+
+> **说明**
+>
+> 支持的模型、有效期档位及选择建议，见 [设置缓存有效期](https://ark.volcengine.com/docs/context-cache#cache-ttl)。
+
+**ttl** `string` `默认值 5m` | 缓存有效期
+
+`cache_control.ttl`
+
+缓存有效期：`5m` 为 5 分钟，`1h` 为 1 小时。
+
+**type** `string` | 缓存类型
+
+`cache_control.type`
+
+取值固定为 `ephemeral`。
+
 **max_tokens** `integer` | 最大输出长度
 
 控制模型本次响应输出的最大长度（单位 token），包含模型回答与思维链内容。
@@ -364,7 +382,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/messages-api —— 最�
 > **说明**
 >
 > - `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215` 模型该字段默认值 262144（256K）。
-> - `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017` 模型该字段默认值 131072（128K）。
+> - `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`kimi-k3-2-flash-261221` 模型该字段默认值 131072（128K）。
 > - 模型输出总长度还受模型的上下文长度限制，实际可用上限以模型列表为准。
 > - 计入的输出 token 包含模型回答与思维链内容之和。
 
@@ -468,7 +486,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/messages-api —— 最�
 > **说明**
 >
 > * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 **temperature** 参数取值固定为 `1.0`，手动指定的参数值将被忽略。
-> * `kimi-k3-1-pro-261024` 模型 **temperature** 参数取值固定为 `1.0`，传入其他取值会报错。
+> * `kimi-k3-2-flash-261221`、`kimi-k3-1-pro-261024` 模型 **temperature** 参数取值固定为 `1.0`，传入其他取值会报错。
 > * `deepseek-v4-1-flash` 系列模型在思考模式下，**temperature** 参数不生效。
 
 **取值范围**：`[0, 2]`
@@ -625,6 +643,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/messages-api —— 最�
 > **说明**
 >
 > * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 top_p 参数取值固定为 `0.95`，手动指定的参数值将被忽略。
+> * `kimi-k3-2-flash-261221` 模型默认值为 `0.95`，取值范围为 `[0, 1]`。
 > * `kimi-k3-1-pro-261024` 模型 top_p 参数取值固定为 `0.95`，传入其他值会报错。
 > * `glm-5-4-261123`、`glm-5-3-flash-260828` 模型默认值为 0.95。
 > * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017` 模型 top_p 参数取值规则如下：
@@ -636,6 +655,20 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/messages-api —— 最�
 **取值范围**：`[0, 1]`
 
 ## 响应参数
+
+### 响应头参数
+
+> 在 HTTP 响应头中返回。
+
+**Usage-Cache-Write-Tokens-1h** `integer` | 1 小时缓存写入量
+
+本次写入 1 小时档缓存的输入 token 数。仅在支持按有效期统计且有该档统计值时返回。`0` 表示没有新增写入；未返回此响应头时，写入量未知。
+
+**Usage-Cache-Write-Tokens-5m** `integer` | 5 分钟缓存写入量
+
+本次写入 5 分钟档缓存的输入 token 数。仅在支持按有效期统计且有该档统计值时返回。`0` 表示没有新增写入；未返回此响应头时，写入量未知。
+
+### 响应体参数
 
 ### 非流式调用响应
 
@@ -808,19 +841,54 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/messages-api —— 最�
 
 **usage** `object` | 本次请求的用量统计信息
 
+Kimi-K3.1-Pro 及后续 Kimi 模型的响应还可能包含服务档位、思考 token 数和其他用量明细。这些字段与缓存有效期无关。
+
+**cache_creation** `object` | 缓存写入明细
+
+`usage.cache_creation`
+
+按有效期统计的缓存写入量。仅在支持按有效期统计时返回。
+
+**ephemeral_1h_input_tokens** `integer` | 1 小时缓存写入量
+
+`usage.cache_creation.ephemeral_1h_input_tokens`
+
+本次写入 1 小时档缓存的输入 token 数。
+
+**ephemeral_5m_input_tokens** `integer` | 5 分钟缓存写入量
+
+`usage.cache_creation.ephemeral_5m_input_tokens`
+
+本次写入 5 分钟档缓存的输入 token 数。
+
 **cache_creation_input_tokens** `integer` | 创建缓存计费的 tokens 数
 
 `usage.cache_creation_input_tokens`
 
-创建缓存计费的 tokens 数，当前暂不支持该计费方式，因此该字段返回为0。
+本次写入缓存的输入 token 总数。按有效期统计时，等于 5 分钟和 1 小时两档写入量之和。
 
 **cache_read_input_tokens** `integer` | 从预填充缓存中读取的提示词 token 数
 
 `usage.cache_read_input_tokens`
 
+**cached_tokens** `integer` | 缓存命中量
+
+`usage.cached_tokens`
+
+本次命中缓存的输入 token 数。
+
+**completion_tokens** `integer` | 输出 token 数
+
+`usage.completion_tokens`
+
 **input_tokens** `integer` | 提示词消耗的 token 数
 
 `usage.input_tokens`
+
+本次请求中按普通输入计费的 token 数，计算规则如下：
+
+- **常规计费**：`input_tokens` = 总输入 token 数 − 命中缓存的 token 数。
+- **按缓存有效期（TTL）计收写入费的模型**：`input_tokens` = 总输入 token 数 − 命中缓存的 token 数 − 成功写入缓存的 token 数。TTL 的含义和支持的模型见 [设置缓存有效期](https://ark.volcengine.com/docs/context-cache#cache-ttl)。
 
 **iterations** `object[]` | 每次模型迭代对应的一条 token 用量记录
 
@@ -846,6 +914,20 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/messages-api —— 最�
 
 `usage.output_tokens`
 
+**output_tokens_details** `object` | 输出 token 明细
+
+`usage.output_tokens_details`
+
+**thinking_tokens** `integer` | 思考 token 数
+
+`usage.output_tokens_details.thinking_tokens`
+
+**prompt_tokens** `integer` | 总输入 token 数
+
+`usage.prompt_tokens`
+
+包含普通输入、缓存读取和缓存写入的 token 数。
+
 **server_tool_use** `object` | 服务端托管工具发起的请求次数统计
 
 `usage.server_tool_use`
@@ -857,6 +939,16 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/messages-api —— 最�
 **web_search_requests** `integer` | 服务端托管工具发起的联网搜索请求次数
 
 `usage.server_tool_use.web_search_requests`
+
+**service_tier** `string` | 服务档位标识
+
+`usage.service_tier`
+
+**total_tokens** `integer` | token 总数
+
+`usage.total_tokens`
+
+总输入与输出 token 数之和。
 
 ### 流式调用响应
 
@@ -1148,6 +1240,8 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/messages-api —— 最�
 
 `MessagesResponseStreamMessageDelta.usage`
 
+Kimi-K3.1-Pro 及后续 Kimi 模型仅返回当前增量可用的用量明细。
+
 **MessagesResponseStreamMessageStart** `object` | 消息开始事件
 
 **message** `object` | 初始消息对象
@@ -1189,6 +1283,8 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/messages-api —— 最�
 **usage** `object` | 当前消息的用量统计
 
 `MessagesResponseStreamMessageStart.message.usage`
+
+Kimi-K3.1-Pro 及后续 Kimi 模型仅返回消息开始时可用的用量明细。
 
 **service_status** `object` | 服务状态
 

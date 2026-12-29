@@ -108,11 +108,13 @@ TXT records used for DCV can be removed from your authoritative DNS provider as 
 
 Even if you manually handle DCV when issuing certificates in a [partial DNS setup](https://developers.cloudflare.com/dns/zone-setups/partial-setup/), at certificate renewal, Cloudflare will attempt to automatically perform DCV via HTTP.
 
-If all of the following conditions are confirmed at the first attempt, the renewal happens automatically via [HTTP](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/http/).
+For a certificate currently using TXT, the renewal happens automatically via [HTTP](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/http/) when Cloudflare confirms these conditions at the first attempt:
 
 - Hostnames are proxied.
-- Hostnames on the certificate resolve to the IPs assigned to the zone.
+- Hostnames on the certificate resolve to the IPs assigned to the zone. A valid Cloudflare IP address that is not assigned to your zone does not meet this condition.
 - The certificate does not contain wildcards.
+
+Cloudflare performs the IP address check when the certificate currently uses TXT. A certificate already using HTTP keeps HTTP at renewal unless it no longer meets structural requirements. For details, refer to [Certificate renewal falling back to TXT](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/#certificate-renewal-falling-back-to-txt).
 
 Note
 
@@ -120,7 +122,7 @@ To automatically renew certificates that do not meet the referred criteria, cons
 
 If any one of the conditions is not met, the certificate renewal falls back to your chosen method and you will need to [repeat the DCV process](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/txt/#get-dcv-values) manually.
 
-Cloudflare generates renewal tokens 30 days before certificate expiration.
+Cloudflare generates renewal tokens when the auto renewal period starts, which depends on the certificate validity period. For certificates with a 90-day validity period, renewal starts 30 days before expiry. Advanced certificates with shorter validity periods, such as 30 or 14 days, enter renewal closer to expiry. For the auto renewal period of each validity period, refer to [Validity periods and renewal](https://developers.cloudflare.com/ssl/reference/certificate-validity-periods/).
 
 Was this helpful?
 

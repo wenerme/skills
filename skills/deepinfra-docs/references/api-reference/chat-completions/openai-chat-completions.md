@@ -20,8 +20,8 @@ openapi: 3.1.0
 info:
   title: DeepInfra API
   description: >-
-    The DeepInfra API provides serverless AI inference, custom model
-    deployments, and GPU rentals.
+    The DeepInfra API provides serverless AI inference and custom model
+    deployments.
   version: 1.0.0
 servers:
   - url: https://api.deepinfra.com
@@ -47,8 +47,6 @@ tags:
     description: Browse, search, and manage AI models.
   - name: Files & Batches
     description: File uploads and batch processing.
-  - name: LoRA Adapters
-    description: Create, manage, and query LoRA adapter models.
   - name: Agents
     description: Manage agent-framework instances (OpenClaw and friends).
   - name: Sandboxes

@@ -78,11 +78,13 @@ To check whether your certificates have been validated and reissued:
 
 Even if you manually handle DCV when issuing certificates in a [partial DNS setup](https://developers.cloudflare.com/dns/zone-setups/partial-setup/), at certificate renewal, Cloudflare will attempt to automatically perform DCV via HTTP.
 
-If all of the following conditions are confirmed at the first attempt, the renewal happens automatically via [HTTP](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/http/).
+For a certificate currently using TXT, the renewal happens automatically via [HTTP](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/http/) when Cloudflare confirms these conditions at the first attempt:
 
 - Hostnames are proxied.
-- Hostnames on the certificate resolve to the IPs assigned to the zone.
+- Hostnames on the certificate resolve to the IPs assigned to the zone. A valid Cloudflare IP address that is not assigned to your zone does not meet this condition.
 - The certificate does not contain wildcards.
+
+Cloudflare performs the IP address check when the certificate currently uses TXT. A certificate already using HTTP keeps HTTP at renewal unless it no longer meets structural requirements. For details, refer to [Certificate renewal falling back to TXT](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/#certificate-renewal-falling-back-to-txt).
 
 Note
 

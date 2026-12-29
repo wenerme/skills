@@ -385,7 +385,7 @@ for question in ["总结关键结论。", "列出三个实施风险。"]:
 
 ## 重要限制
 
-* 推理强度通过请求顶层 `reasoning_effort` 配置，支持 `low` / `medium` / `high` / `xhigh` / `max` 五档（默认 `max`）；K3.2 Flash 始终开启思考模式，日常任务建议优先使用 `low`、`medium` 或 `high`，以压低响应延迟、缩短思考长度，高难任务再使用 `xhigh` 或 `max`。
+* 推理强度通过请求顶层 `reasoning_effort` 配置，支持 `low` / `medium` / `high` / `xhigh` / `max` 五档（默认 `max`）；K3.2 Flash 始终开启思考模式，日常任务建议优先使用 `low`、`medium` 或 `high`，以压低响应延迟、缩短思考过程，高难任务再使用 `xhigh` 或 `max`。
 * `max_completion_tokens` 默认 131072，最大可设置为 1048576。
 * `temperature=1.0`、`top_p=0.95`、`n=1`、`presence_penalty=0`、`frequency_penalty=0` 为固定值，请勿显式传入。
 * 多轮对话和工具调用必须原样回传完整 assistant message。
@@ -398,9 +398,9 @@ for question in ["总结关键结论。", "列出三个实施风险。"]:
 >
 > 计费不按上下文长度分档，缓存命中、缓存写入、未缓存输入和输出分别按对应单价计费，详见 [Kimi K3.2 Flash 定价](../pricing/chat.md)。
 
-> [accordion] Kimi K3.2 Flash 的思维链怎么关？
+> [accordion] Kimi K3.2 Flash 思考过程太长怎么办？
 >
-> 目前关不了，K3.2 Flash 始终开启思考模式。日常使用如果觉得思考过程偏长，建议将 `reasoning_effort` 设置为 `low`、`medium` 或 `high`，详见 [推理强度](use-reasoning-effort.md)。
+> K3.2 Flash 始终开启思考模式，通过请求顶层 `reasoning_effort` 调节推理强度。日常使用推荐 `high`，兼顾回答质量与响应速度；如果希望模型尽量少思考、优先低延迟，可以设为 `low`。详见 [推理强度](use-reasoning-effort.md)。
 
 > [accordion] Kimi K3.2 Flash 和 Kimi K3.1 Pro 怎么选？
 >

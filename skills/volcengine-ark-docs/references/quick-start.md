@@ -199,7 +199,7 @@ import "github.com/volcengine/ark-runtime-go/arkruntime"
 <span id="make-api-request"></span>
 ## 4 发起 API 请求
 
-以下按输入输出类别列举的典型任务，选择任意示例代码体验如何通过 API 调用及体验大模型及方舟平台能力。
+以下按输入输出类别列举的典型任务，选择任意示例代码体验如何通过 API 调用大模型及方舟平台能力。
 
 <span id="text-generation"></span>
 
@@ -980,7 +980,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/contents/generations \
 
 ### 工具使用
 
-通过工具/插件让模型具体读取外部数据及函数的能力，包括
+通过工具/插件让模型具备读取外部数据及函数的能力，包括
 
 * 内置工具：联网搜索、图片处理、知识库检索等已集成至方舟平台的工具。
 * 三方工具：兼容 MCP 的三方工具。
@@ -1172,7 +1172,7 @@ for item in response.output:
 
 * [工具调用](https://ark.volcengine.com/docs/responses-api-tool-calling)：学习如何让模型使用内置工具，如网页搜索、知识库检索、豆包助手等能力。
 * [Function Calling（函数调用）](https://ark.volcengine.com/docs/function-calling)：学习如何让模型调用自定义的工具。
-* [云部署 MCP / Remote MCP](https://ark.volcengine.com/docs/mcp-remote-mcp)：学习如何让模型使用 MCP 服务。
+* [云部署 MCP（Remote MCP）](https://ark.volcengine.com/docs/mcp-remote-mcp)：学习如何让模型使用 MCP 服务。
 
 <span id="api-key-setup-bp-ve"></span>
 

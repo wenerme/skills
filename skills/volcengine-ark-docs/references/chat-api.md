@@ -923,7 +923,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/chat-api —— 最后�
 > * Doubao-Seed-2.0 及后续系列、DeepSeek-V4.1-Flash、GLM-5.4 都不支持该参数。
 > * DeepSeek-V4-Pro、DeepSeek-V4-Flash 在思考模式下也不支持该参数。
 > * GLM-5.3-Flash 支持该参数。
-> * Kimi-K3.1-Pro 该参数取值固定为 0.0，传入其他值会报错。
+> * Kimi-K3.2-Flash、Kimi-K3.1-Pro 的该参数取值固定为 `0.0`，传入其他值会报错。
 
 **取值范围**：`[-2.0, 2.0]`
 
@@ -966,7 +966,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/chat-api —— 最后�
 > **说明**
 >
 > * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`：`max_completion_tokens` 控制模型回答和模型思维链内容长度，超出长度后不报错，默认取值 262144（256K）。
-> * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型该参数默认值 131072（128K）。支持该参数的模型及使用说明见 [文档](https://ark.volcengine.com/docs/deep-thinking)。
+> * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214`、`kimi-k3-2-flash-261221` 模型该参数默认值 131072（128K）。支持该参数的模型及使用说明见 [文档](https://ark.volcengine.com/docs/deep-thinking)。
 
 **取值范围**：`[1, 65536]`
 
@@ -977,7 +977,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/chat-api —— 最后�
 > **说明**
 >
 > * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`：`max_tokens` 控制模型回答和模型思维链内容长度，超出长度后不报错，默认取值 262144（256K）。
-> * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214`：`max_tokens` 控制模型回答和模型思维链内容长度，超出长度后不报错，默认取值 131072（128K）。
+> * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214`、`kimi-k3-2-flash-261221`：`max_tokens` 控制模型回答和模型思维链内容长度，超出长度后不报错，默认取值 131072（128K）。
 > * 除上述模型的其他模型：`max_tokens` 控制模型回答长度，不包含思维链内容，模型回答 = 模型输出 - 模型思维链（如有）
 > * 输出 token 的总长度还受模型的上下文长度限制。
 
@@ -997,7 +997,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/chat-api —— 最后�
 > * Doubao-Seed-2.0 及后续系列、DeepSeek-V4.1-Flash、GLM-5.4 都不支持该参数。
 > * DeepSeek-V4-Pro、DeepSeek-V4-Flash 在思考模式下也不支持该参数。
 > * GLM-5.3-Flash 支持该参数。
-> * Kimi-K3.1-Pro 该参数取值固定为 0.0，传入其他值会报错。
+> * Kimi-K3.2-Flash、Kimi-K3.1-Pro 的该参数取值固定为 `0.0`，传入其他值会报错。
 
 **取值范围**：`[-2.0, 2.0]`
 
@@ -1010,6 +1010,28 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/chat-api —— 最后�
 * 同一取值对应的请求总流量建议控制在每分钟 15 个请求以内。超过该范围时，部分请求可能回退到常规路由。
 * 使用不可读的内部 Session ID，避免传入手机号、邮箱、访问凭证或 Prompt 原文。
 * 服务扩缩容、发布、故障切换、映射过期或保护策略触发时，请求可能重新路由，因此该字段无法保证每次请求都命中缓存。
+
+**prompt_cache_options** `object` | 缓存选项
+
+设置缓存模式和有效期（TTL）。
+
+> **说明**
+>
+> 支持的模型、有效期档位及选择建议，见 [设置缓存有效期](https://ark.volcengine.com/docs/context-cache#cache-ttl)。
+
+**mode** `string` | 缓存模式
+
+`prompt_cache_options.mode`
+
+* `implicit`：使用隐式缓存，可指定缓存有效期。
+* `explicit`：使用显式缓存，忽略请求中指定的缓存有效期。
+
+**ttl** `string` `默认值 5m` | 缓存有效期
+
+`prompt_cache_options.ttl`
+
+* `5m`：保留 5 分钟。
+* `1h`：保留 1 小时。
 
 **reasoning_effort** `string` | 思考深度
 
@@ -1149,7 +1171,7 @@ JSON Schema 的名称，用于标识本次响应格式
 > **说明**
 >
 > * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 **temperature** 参数取值固定为 `1.0`，手动指定的参数值将被忽略。
-> * `kimi-k3-1-pro-261024` 模型 **temperature** 参数取值固定为 `1.0`，传入其他取值会报错。
+> * `kimi-k3-2-flash-261221`、`kimi-k3-1-pro-261024` 模型 **temperature** 参数取值固定为 `1.0`，传入其他取值会报错。
 > * `DeepSeek-V4.1-Flash` 系列模型在思考模式下，**temperature** 参数不生效。
 
 **取值范围**：`[0, 2]`
@@ -1285,6 +1307,7 @@ JSON Schema 的名称，用于标识本次响应格式
 > **说明**
 >
 > * `doubao-seed-2-2-turbo-261215`、`coze-2-2-turbo-261215`、`doubao-seed-2-0-pro-260215` 模型 top_p 参数取值固定为 `0.95`，手动指定的参数值将被忽略。
+> * `kimi-k3-2-flash-261221` 模型默认值为 `0.95`，取值范围为 `[0, 1]`。
 > * `kimi-k3-1-pro-261024` 模型 top_p 参数取值固定为 `0.95`，传入其他值会报错。
 > * `glm-5-4-261123`、`glm-5-3-flash-260828` 模型默认值为 `0.95`。
 > * `deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-260910`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-economy-261214` 模型 top_p 参数取值规则如下：
@@ -1356,6 +1379,20 @@ Chat API 的联网搜索配置。当前仅支持豆包搜索 Custom 版。
 位置类型。当前固定使用 `approximate`。
 
 ## 响应参数
+
+### 响应头参数
+
+> 在 HTTP 响应头中返回。
+
+**Usage-Cache-Write-Tokens-1h** `integer` | 1 小时缓存写入量
+
+本次写入 1 小时档缓存的输入 token 数。仅在支持按有效期统计且有该档统计值时返回。`0` 表示没有新增写入；未返回此响应头时，写入量未知。
+
+**Usage-Cache-Write-Tokens-5m** `integer` | 5 分钟缓存写入量
+
+本次写入 5 分钟档缓存的输入 token 数。仅在支持按有效期统计且有该档统计值时返回。`0` 表示没有新增写入；未返回此响应头时，写入量未知。
+
+### 响应体参数
 
 ### 非流式调用响应
 
@@ -1640,7 +1677,7 @@ URL 引用详情。
 
 `usage.prompt_tokens`
 
-输入给模型处理的内容 token 数量
+输入给模型处理的内容 token 数量，包含普通输入、缓存读取和缓存写入三部分。
 
 **prompt_tokens_details** `object` | 输入 Token 明细
 
@@ -1665,6 +1702,24 @@ URL 引用详情。
 `usage.prompt_tokens_details.audio_tokens`
 
 音频输入内容所消耗的 token 数量
+
+**cache_write_tokens** `integer` | 缓存写入总量
+
+`usage.prompt_tokens_details.cache_write_tokens`
+
+本次写入缓存的输入 token 总数。按有效期统计时，等于 5 分钟和 1 小时两档写入量之和。
+
+**input_cache_write_1h_tokens** `integer` | 1 小时缓存写入量
+
+`usage.prompt_tokens_details.input_cache_write_1h_tokens`
+
+本次写入 1 小时档缓存的输入 token 数。仅在支持按有效期统计时返回；`0` 表示该档没有新增写入。
+
+**input_cache_write_5m_tokens** `integer` | 5 分钟缓存写入量
+
+`usage.prompt_tokens_details.input_cache_write_5m_tokens`
+
+本次写入 5 分钟档缓存的输入 token 数。仅在支持按有效期统计时返回；`0` 表示该档没有新增写入。
 
 **total_tokens** `integer` | 总 Token 数
 
@@ -1951,7 +2006,7 @@ message 列表中每个 content 元素中的 token 对数概率信息
 
 `usage.prompt_tokens`
 
-输入给模型处理的内容 token 数量
+输入给模型处理的内容 token 数量，包含普通输入、缓存读取和缓存写入三部分。
 
 **prompt_tokens_details** `object` | 输入 Token 明细
 
@@ -1976,6 +2031,24 @@ message 列表中每个 content 元素中的 token 对数概率信息
 `usage.prompt_tokens_details.audio_tokens`
 
 音频输入内容所消耗的 token 数量
+
+**cache_write_tokens** `integer` | 缓存写入总量
+
+`usage.prompt_tokens_details.cache_write_tokens`
+
+本次写入缓存的输入 token 总数。按有效期统计时，等于 5 分钟和 1 小时两档写入量之和。
+
+**input_cache_write_1h_tokens** `integer` | 1 小时缓存写入量
+
+`usage.prompt_tokens_details.input_cache_write_1h_tokens`
+
+本次写入 1 小时档缓存的输入 token 数。仅在支持按有效期统计时返回；`0` 表示该档没有新增写入。
+
+**input_cache_write_5m_tokens** `integer` | 5 分钟缓存写入量
+
+`usage.prompt_tokens_details.input_cache_write_5m_tokens`
+
+本次写入 5 分钟档缓存的输入 token 数。仅在支持按有效期统计时返回；`0` 表示该档没有新增写入。
 
 **total_tokens** `integer` | 总 Token 数
 

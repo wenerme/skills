@@ -194,6 +194,10 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/error-codes —— 最�
 |400 |BadRequest |InvalidPayload |Request payload is invalid. |请求体不符合接口约定，可能由 JSON 解析失败、事件列表结构非法或事件参数非法导致。请对照接口文档校验请求体。 |
 |400 |BadRequest |InvalidParameter.LimitedNetworkSnapshotUnsupported |Snapshot prebuilds are not supported in environments with limited network access. |受限网络环境（`networking.type` 为 `limited`）不支持预构建快照。请移除快照预构建配置，或改用不受限网络的环境。 |
 |400 |BadRequest |InvalidParameter.DeniedHostsNetworkSnapshotUnsupported |当前环境配置了域名黑名单（denied_hosts），暂不支持预构建快照。 |环境配置了 `denied_hosts` 域名黑名单，不支持预构建快照。请移除 `denied_hosts` 或快照预构建配置后重试。 |
+|400 |BadRequest |InvalidParameter.MissingUpgradeTarget |At least one of agent / environment / vault_ids must be provided for session upgrade. |升级请求未提供 `agent`、`environment` 或 `vault_ids` 中的任一项。请至少提供一个升级目标后重试。 |
+|400 |BadRequest |InvalidParameter.InvalidAgentUpgradeType |`agent.type` must be `agent_with_upgrades`. |升级请求中的 `agent.type` 不是 `agent_with_upgrades`。请按 [升级会话](https://ark.volcengine.com/region:cn-beijing/docs/upgrade-session-api) 接口文档填写 `agent.type` 后重试。 |
+|400 |BadRequest |InvalidParameter.InvalidEnvironmentUpgradeType |`environment.type` must be `environment_with_upgrades`. |升级请求中的 `environment.type` 不是 `environment_with_upgrades`，或 `environment.config.type` 与当前会话环境类型不一致。请按 [升级会话](https://ark.volcengine.com/region:cn-beijing/docs/upgrade-session-api) 接口文档填写后重试。 |
+|400 |BadRequest |InvalidParameter.SelfHostedEnvironmentFieldNotAllowed |self_hosted sessions do not accept these runtime fields. |自托管环境的会话升级不接受这些运行时字段（如 `environment.config.networking`、`packages`、`env`）。请移除后重试。 |
 |400 |BadRequest |InvalidGithubInput |Invalid GitHub address format. |GitHub 地址格式非法。请使用 `owner/repo` 或仓库 URL 形式。 |
 |400 |BadRequest |TarballTooLarge |Repository snapshot exceeds the 30 MB limit. |仓库快照超过 30 MB 上限。请精简仓库内容后重试。 |
 |400 |BadRequest |TarballLikelyTooLarge |Repository is too large (over 60 MB) to import. |仓库超过 60 MB，无法导入。请精简仓库内容后重试。 |
@@ -206,6 +210,15 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/error-codes —— 最�
 |401 |Unauthorized |MCPNeedsReauth |The MCP credential is unauthorized after refresh; re-authorization is required. |出向 MCP 凭证在自动刷新后仍返回 401，说明 refresh token 已失效。请重新走 OAuth 授权流程获取新凭证。 |
 |403 |Forbidden |AccessDenied |The request failed because you do not have access to the requested resource. |调用方对目标资源无访问权限。请检查资源所属账号、项目授权及白名单配置。 |
 |403 |Forbidden |OperationDenied(.\<cause\>) |Operation is denied [because \<cause\>]. |操作被拒绝，携带子原因码 `<cause>` 指明具体原因，例如：商品未开通、子账号缺少所需权限、账号实名认证未通过、账号欠费导致服务暂停等。请根据 `<cause>` 与 `message` 定位并解决。 |
+|403 |Forbidden |OperationDenied.SessionTerminated |The session is terminated and can no longer be upgraded. |会话已终止，不能再升级。需要继续任务时，请创建新会话。 |
+|403 |Forbidden |OperationDenied.SessionNotIdle |The session is not idle. |会话当前不是 `idle`，不满足升级前置条件。请查询会话状态并等待恢复为 `idle` 后再升级：`running` 可按需中断，`upgrading` 需等待升级完成，`rescheduling`、`initializing` 需等待状态收敛，`failed` 可发送新事件尝试恢复；也可创建新会话继续任务。 |
+|403 |Forbidden |OperationDenied.SessionNotEndTurn |The previous turn did not end with end_turn or retries_exhausted. |上一轮的结束原因不满足升级要求。请先处理待完成动作，确认以 `end_turn` 或 `retries_exhausted` 结束后再升级。 |
+|403 |Forbidden |OperationDenied.UpgradeInProgress |Another session upgrade is currently in progress. |当前会话已有升级正在进行。请等待升级完成，不要发送 `user.interrupt` 中断升级。 |
+|403 |Forbidden |OperationDenied.AgentMismatch |`agent.id` does not match the current session agent. |请求中的 `agent.id` 与当前会话绑定的 Agent 不一致。升级不能更换 Agent，请传入当前会话的 Agent ID 后重试。 |
+|403 |Forbidden |OperationDenied.EnvironmentMismatch |`environment.id` does not match the current session environment. |请求中的 `environment.id` 与当前会话绑定的 Environment 不一致。升级不能更换 Environment，请传入当前会话的 Environment ID 后重试。 |
+|403 |Forbidden |OperationDenied.EnvironmentTypeMismatch |`environment.config.type` does not match the current session environment type. |请求中的 `environment.config.type` 与当前会话环境类型不一致。升级不支持切换环境类型，请按当前环境类型填写。 |
+|403 |Forbidden |OperationDenied.ModelNotOpen |The model is not enabled for this account. |请求的模型未在当前账号开通。请先在 [方舟控制台开通管理页](https://ark.volcengine.com/region:cn-beijing/openManagement) 开通对应模型后再重试。 |
+|403 |Forbidden |OperationDenied.SandboxNetworkingUpgradeNotSupported |networking upgrade requires an egress sandbox. |当前会话的沙箱不支持通过升级更新出网策略。请创建新会话使用新的出网策略。 |
 |403 |Forbidden |AccountOverdueError |The request failed because your account has an overdue balance. |当前账号存在欠费或计费项未开通，服务被禁止调用。请前往火山引擎费用中心完成充值或开通对应计费项后重试。 |
 |403 |Forbidden |MCPNetworkDenied |Network access to the requested MCP server is denied. |目标 MCP server 未通过接入控制（connector 未启用，或 host 不在出向白名单）。请在方舟控制台开通对应的 MCP 出向策略。 |
 |403 |Forbidden |GithubForbidden |Cannot access the repository. |无法访问目标 GitHub 仓库（私有仓库或无权限）。请检查仓库可见性与访问权限。 |

@@ -698,3 +698,23 @@ Used to improve our products
 * A customer-submitted request to Gemini may result in one or
 more queries to Google Search. You will be charged for each individual search
 query performed.
+
+
+## Performance {#performance}
+
+The following table compares Gemini Hydrogen with other models across standard benchmarks. Bold values mark the highest score in each row.
+
+| Category | Benchmark | Gemini Hydrogen | Claude Sonnet 5.5 | GPT-6.1 Terra |
+| :--- | :--- | :--- | :--- | :--- |
+| Agentic coding | SWE-sweep (Antigravity CLI for Gemini) | **13.5%** | 3.1% | 5.8% |
+| Agentic coding | Terminal-Bench 4.1 (cheating-adjusted, mini-SWE-agent vision for Gemini) | 57.0% | **63.9%** | - |
+| Knowledge work | Agents' Last Exam v1.1 (score, Antigravity CLI for Gemini) | **71.6%** | 60.4% | 69.8% |
+| Knowledge work | AutomationBench-AA | **76.1%** | 71.8% | 60.2% |
+| Knowledge work | Vending-Bench 2 (bank balance, USD) | **$14,549** | $11,165 | $9,107 |
+| Computer use | OSWorld-2.1 (offline subset) | 77.6% | **83.9%** | 74.2% |
+| Multimodal understanding | MKA (Climb WSR accuracy) | **53.4%** | 52.0% | 43.8% |
+| Multimodal understanding | Chartography | **66.6%** | 61.6% | 63.2% |
+| Science and math | Terminal-Bench-Science 0.1 (mini-SWE-agent vision for Gemini) | 51.4% | **59.9%** | 58.3% |
+| Reasoning | HLE-Diamond | **58.8%** | 53.3% | 47.3% |
+
+See the [Gemini Hydrogen evaluation methodology](https://deepmind.google/models/evals-methodology/gemini-4-hydrogen) for details.

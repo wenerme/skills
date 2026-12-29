@@ -100,7 +100,7 @@ backend cost measurements.
 
 See [Reduce backend latency](https://developers.openai.com/api/docs/guides/live-delegation.md#reduce-backend-latency)
 for model, connection, streaming, and tool optimizations. Validate useful spoken
-response time and task success with [voice agent evaluations](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation).
+response time and task success with [voice agent evaluations](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme).
 
 #### Close the session during long tasks
 
@@ -164,7 +164,7 @@ and the voice-session savings exceed its additional token costs. A cheaper
 model can cost more overall if it takes longer, repeats tool calls, or fails
 the task.
 
-Compare cost per successful task alongside completion rate and time to completion. Include failed attempts and retries in the total so a cheaper configuration does not look better because it completes less work. Use the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) when planning your comparison.
+Compare cost per successful task alongside completion rate and time to completion. Include failed attempts and retries in the total so a cheaper configuration does not look better because it completes less work. Use the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme) when planning your comparison.
 
 ### Monitor actual usage
 

@@ -489,9 +489,9 @@ for question in ["总结关键结论。", "列出三个实施风险。"]:
 >
 > 可以，适用于 Kimi K3.1 Pro；高速版 Kimi K3.1 Pro Highspeed 不适用。详见 [账号与财务](account-and-payments.md)。
 
-> [accordion] Kimi K3.1 Pro 的思维链怎么关？
+> [accordion] Kimi K3.1 Pro 思考过程太长怎么办？
 >
-> 目前关不了，K3.1 Pro 始终开启思考模式。如果觉得思考过程太长，可以将 `reasoning_effort` 设置为 `low` 降低推理强度，详见 [推理强度](use-reasoning-effort.md)。
+> K3.1 Pro 始终开启思考模式，推理强度默认为 `max`，可通过请求顶层 `reasoning_effort` 调节。如果希望模型尽量少思考、优先低延迟，可以设为 `low`。详见 [推理强度](use-reasoning-effort.md)。
 
 ## 相关文档
 

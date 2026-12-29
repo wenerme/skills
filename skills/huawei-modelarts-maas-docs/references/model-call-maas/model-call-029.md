@@ -33,7 +33,6 @@ GET https://api.modelarts-maas.com/v2/models
    
 #### 请求示例
 ```
-GET https://api.modelarts-maas.com/v2/models
 import requests
 if __name__ == '__main__':
     url = "https://api.modelarts-maas.com/v2/models"  # API地址

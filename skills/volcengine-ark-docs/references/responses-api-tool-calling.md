@@ -553,4 +553,4 @@ print(final_answer.content[0].text)
 <span id="mcp"></span>
 ### 云部署 MCP 或 Remote MCP
 
-Responses API 支持通过 Streamable HTTP 链接的 MCP 调用。适用于复杂任务（如多步数据查询 + 分析）场景，支持与自定义函数、Web Search 工具混合使用。详情请参见 [云部署 MCP / Remote MCP](https://ark.volcengine.com/docs/mcp-remote-mcp)。
+Responses API 支持通过 Streamable HTTP 链接的 MCP 调用。适用于复杂任务（如多步数据查询 + 分析）场景，支持与自定义函数、Web Search 工具混合使用。详情请参见 [云部署 MCP（Remote MCP）](https://ark.volcengine.com/docs/mcp-remote-mcp)。

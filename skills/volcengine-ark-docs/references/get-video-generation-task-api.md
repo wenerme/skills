@@ -171,18 +171,6 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/get-video-generation-tas
 
 实际处理任务使用的服务等级
 
-**tools** `object[]` | 实际使用的工具
-
-本次请求模型实际使用的工具。未使用工具时不返回
-
-**type** `string` | 工具类型
-
-`tools.type`
-
-实际使用的工具类型。
-
-* `web_search`：联网搜索工具
-
 **updated_at** `integer` | 更新时间
 
 任务当前状态更新时间的 Unix 时间戳（秒）
@@ -206,18 +194,6 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/get-video-generation-tas
 `usage.total_tokens`
 
 本次请求消耗的总 token 数量。视频生成模型不统计输入 token，输入 token 为 0，故 `total_tokens` = `completion_tokens`
-
-**tool_usage** `object` | 工具用量
-
-`usage.tool_usage`
-
-使用工具的用量信息
-
-**web_search** `integer` | 联网搜索调用次数
-
-`usage.tool_usage.web_search`
-
-实际调用联网搜索工具的次数，仅开启联网搜索时返回
 
 
 ## 代码示例
