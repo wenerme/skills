@@ -43,7 +43,7 @@ Do not switch by changing `image` alone.
    ```
 
 3. Choose `:latest-rootless` (stable), `:28-rootless` (latest 28.x) or `:28.5.0-rootless` (pinned).
-   Nightly tags are `:main-nightly-rootless` (development) and `:28-nightly-rootless` (release branch).
+   Nightly tags are `:main-nightly-rootless` (development) and `:29-nightly-rootless` (release branch).
 4. Give the container user (default `1000:1000`) ownership of both directories to prevent startup errors.
 
    ```sh

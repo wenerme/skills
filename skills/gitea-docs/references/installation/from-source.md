@@ -43,7 +43,7 @@ aliases:
 1. Install [Make](https://github.com/go-gitea/gitea/blob/@sourceBranch@/docs/build-setup.md) and the tools for your [build targets](https://github.com/go-gitea/gitea/blob/@sourceVersion@/Makefile).
 
    - `make backend` needs [Go](https://go.dev/dl/) @minGoVersion@ or later.
-   - `make frontend` needs [Node.js](https://nodejs.org/en/download/) @minNodeVersion@ or later and [pnpm](https://pnpm.io/installation) 12.29.0 or later.
+   - `make frontend` needs [Node.js](https://nodejs.org/en/download/) @minNodeVersion@ or later and [pnpm](https://pnpm.io/installation) 12.30.1 or later.
 
 2. Choose build tags.
 

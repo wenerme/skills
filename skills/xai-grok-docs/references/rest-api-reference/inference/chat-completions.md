@@ -33,6 +33,8 @@ Create a chat response from text/image chat prompts. This is the endpoint for ma
 
 * `messages` (array\<object | object | object | object | object | object>) — A list of messages that make up the chat conversation. Different models support different message types, such as image and text.
 
+* `min_p` (number | null) — Min-p sampling: tokens whose probability is below \`min\_p\` times the probability of the most likely token are excluded from sampling. Disabled when unset.
+
 * `model` (string) — Model name for the model to use. Obtainable from \<https://console.x.ai/team/default/models> or \<https://docs.x.ai/docs/models>.
 
 * `n` (integer | null) — How many chat completion choices to generate for each input message. Note that you will be charged based on the number of generated tokens across all of the choices. Keep n as 1 to minimize costs.

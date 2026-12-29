@@ -4,7 +4,7 @@
 
 DeepSeek `/chat/completions` API 是一个“无状态” API，即服务端不记录用户请求的上下文，用户在每次请求时，**需将之前所有对话历史拼接好后**，传递给对话 API。
 
-使用 [联网工具](web_tools.md) 或 [模型内容安全](safety.md) 的请求，历史的回传方式不同，见 [联网工具 - 多轮对话](web_tools.md#multi-turn)。
+使用 [联网工具](web_tools.md) 的请求，历史的回传方式不同，见 [联网工具 - 多轮对话](web_tools.md#multi-turn)。
 
 下面的代码以 Python 语言，展示了如何进行上下文拼接，以实现多轮对话。
 

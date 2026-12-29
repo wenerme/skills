@@ -46,6 +46,8 @@ Specify at least one of `PROPERTIES`, a new INSERT statement, or a `FROM ... TO 
 
 For the CDC Stream TVF, the target table, TVF type, `type`, `jdbc_url`, `database`, `schema`, `table`, `snapshot_split_key`, `slot_name`, and `publication_name` must stay the same. You can use the INSERT statement to rotate credentials or change drivers and other mutable properties.
 
+Starting with 4.2.1, you cannot set `skip_snapshot_backfill` to `false` while a CDC Stream TVF job uses previously committed compact snapshot progress.
+
 You can modify the following source properties after pausing a job.
 
 | Property | Applicable modes | Effect |

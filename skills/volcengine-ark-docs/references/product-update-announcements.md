@@ -112,7 +112,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/product-update-announcem
 |API |支持通过 Files API 下载 Managed Agents [session 产物](https://ark.volcengine.com/docs/search-files-api?lang=zh) 文件 | \
 | |[错误码](https://ark.volcengine.com/docs/error-codes?lang=zh) 优化：Managed Agents 的错误按下发通道，区分 HTTP 阶段错误码、SSE 阶段错误码 | \
 | |新增 [session 查询](https://ark.volcengine.com/docs/get-session-api?lang=zh) 接口返回子 agent 配置快照 | \
-| |Chat / Responses API 支持 [reasoning_effort 参数兼容](https://ark.volcengine.com/docs/deep-thinking?lang=zh#fc5eac89)，超出当前模型或 API 支持范围的取值可按兼容逻辑处理 |
+| |Chat / Responses API 支持 [reasoning_effort 参数兼容](https://ark.volcengine.com/docs/deep-thinking?lang=zh#reasoning-effort-compatibility)，超出当前模型或 API 支持范围的取值可按兼容逻辑处理 |
 |Agent Plan / Coding Plan |新增 [跨服务授权能力](https://console.volcengine.com/ark/region:cn-beijing/subscription/agent-plan-enterprise) 并优化企业版用户组方案，新增预设角色、权限入口和分层用户组配置 | \
 | |Agent / Coding Plan [创建](https://ark.volcengine.com/docs/create-personal-plan-api?lang=zh) 和 [续费](https://ark.volcengine.com/docs/renew-personal-plan-api?lang=zh) 接口新增 `AgreementAccepted` 字段 |
 |Managed Agents |新增支持 [下载自定义 skill](https://console.volcengine.com/ark/region:cn-beijing/managed-agents/skills) | \
