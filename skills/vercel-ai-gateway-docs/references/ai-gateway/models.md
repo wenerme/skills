@@ -35,7 +35,7 @@
 | alibaba/qwen3.8-max-0902 | chat | 991K | $2.00/1M | $6.00/1M | alibaba | reasoning, tool-use, vision, file-input, implicit-caching, explicit-caching, structured-output |
 | alibaba/qwen3.8-max-prime | chat | 1M | $4.00/1M | $12.00/1M | alibaba | implicit-caching, reasoning, structured-output, tool-use, vision, explicit-caching |
 | alibaba/qwen3.8-omni-flash | chat | 1M | $0.15/1M | $0.47/1M | alibaba | audio-input, implicit-caching, reasoning, structured-output, tool-use, video-input, vision |
-| alibaba/qwen4-35b-a3b | chat | 1.0M | $0.06/1M | $0.36/1M | alibaba, callstack, modal, deepinfra | reasoning, tool-use, structured-output, vision, video-input, implicit-caching, explicit-caching, open-weights |
+| alibaba/qwen4-35b-a3b | chat | 1.0M | $0.05/1M | $0.29/1M | alibaba, callstack, modal, deepinfra | reasoning, tool-use, structured-output, vision, video-input, implicit-caching, explicit-caching, open-weights |
 | alibaba/qwen4-max | chat | 1M | $1.50/1M | $4.50/1M | alibaba, fireworks | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | alibaba/wan-v2.5-t2v-preview | video | 0 | $0.00/1M | $0.00/1M | alibaba | text-to-video |
 | alibaba/wan-v2.6-i2v | video | 0 | $0.00/1M | $0.00/1M | alibaba | image-to-video |
@@ -539,12 +539,12 @@
 | zai/glm-5.1 | chat | 204.8K | $1.38/1M | $4.40/1M | zai, novita | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.2 | chat | 1M | $0.56/1M | $1.80/1M | zai, baseten, wafer, deepinfra, parasail, togetherai, streamlake, novita, alibaba, digitalocean, runware, tencent | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.2-fast | chat | 1M | $2.10/1M | $6.60/1M | baseten, alibaba | reasoning, tool-use, implicit-caching, structured-output, open-weights |
-| zai/glm-5.3 | chat | 1.0M | $0.32/1M | $1.76/1M | zai, deepinfra, friendli, baseten, fireworks, modal, parasail, togetherai, digitalocean, morph, novita, wafer, runware, streamlake, crusoe, alibaba, inference-net, relace, bedrock, tencent, sail-research, telnyx, mistral, piris, scx-ai | reasoning, tool-use, implicit-caching, structured-output, open-weights |
+| zai/glm-5.3 | chat | 1.0M | $0.34/1M | $1.76/1M | zai, deepinfra, friendli, baseten, fireworks, modal, parasail, togetherai, digitalocean, morph, novita, wafer, runware, streamlake, crusoe, alibaba, inference-net, relace, bedrock, tencent, sail-research, telnyx, mistral, piris, scx-ai | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.3-fast | chat | 1.0M | $2.10/1M | $6.60/1M | baseten, alibaba | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.3-flash | chat | 1.0M | $0.06/1M | $0.22/1M | zai, baseten, novita, deepinfra, wafer, modal, togetherai, morph, parasail, friendli, digitalocean, fireworks, runware, particle, streamlake, boundless, inference-net, tencent, pareto, sail-research, telnyx, nebius, mistral, piris | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | zai/glm-5.3-flashx | chat | 1M | $0.37/1M | $1.25/1M | zai | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | zai/glm-5.3-flashx-legal | chat | 1M | $0.37/1M | $1.25/1M | zai | implicit-caching, reasoning, structured-output, tool-use, vision |
-| zai/glm-5.4 | chat | 1.0M | $1.26/1M | $3.96/1M | zai, baseten, modal, friendli, scx-ai, mistral, bedrock, nebius, wafer | implicit-caching, reasoning, structured-output, tool-use, vision |
+| zai/glm-5.4 | chat | 1.0M | $1.19/1M | $3.74/1M | zai, baseten, modal, friendli, scx-ai, mistral, bedrock, nebius, wafer | implicit-caching, reasoning, structured-output, tool-use, vision |
 | zai/glm-5v-turbo | chat | 200K | $1.20/1M | $4.00/1M | zai | reasoning, tool-use, implicit-caching, vision, file-input, structured-output |
 
 ---
@@ -793,7 +793,7 @@ Qwen3.8-Omni-Flash is Alibaba’s native multimodal model for understanding text
 Qwen 4 35B A3B is the first open-weight model in the Qwen 4 family: a natively multimodal mixture-of-experts model with 35 billion total and about 3 billion active parameters. It takes text, image, and video input with a 1M-token context window, and is built for agentic coding, professional knowledge work, long-document analysis, and high-volume serving.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.003/1M
+- **Cached input cost:** $0.0024/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/alibaba/qwen4-35b-a3b>
@@ -4982,7 +4982,7 @@ GLM 5.3 FlashX Legal is Z.ai’s model optimized for legal workflows, including 
 GLM-5.4 is Z.ai's flagship model and the first built on its Loop Transformer architecture, which runs a shared block of GLM-5 base layers for two passes to reason more deeply without adding parameters. It is built for coding and agentic work, accepts text and image input, and supports thinking mode, tool calling, structured output, and context caching with a 1M-token context window and up to 128K output tokens.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.14/1M
+- **Cached input cost:** $0.18/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Token Pass:** included

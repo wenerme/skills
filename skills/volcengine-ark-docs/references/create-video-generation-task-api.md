@@ -643,22 +643,6 @@ Seedance-2.6 系列和 Seedance-2.5 系列 的**全模态参考生视频任务**
 
 推荐传入对用户名、用户 ID 或邮箱进行哈希处理后生成的字符串，避免泄露用户隐私信息。
 
-**tools** `object[]` | 工具配置
-
-配置模型要调用的工具。
-
-**type** `string` `必选` | 工具类型
-
-`tools.type`
-
-指定使用的工具类型。
-
-* `web_search`：联网搜索工具。开启联网搜索后，模型会根据用户的提示词自主判断是否搜索互联网内容（如商品、天气等）。可提升生成视频的时效性，但也会增加一定的时延。
-
-> **说明**
->
-> 实际搜索次数可通过 [查询视频生成任务 API](https://ark.volcengine.com/docs/get-video-generation-task-api) 返回的 `usage.tool_usage.web_search` 字段获取，如果为 0 表示未搜索。
-
 ## 响应参数
 
 **id** `string` | 任务 ID

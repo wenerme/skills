@@ -804,3 +804,32 @@ Not available
 </table>
 
 * Discounts and model availability are subject to change.
+
+
+## Performance {#performance}
+
+The following table compares Gemini Neon with other models across standard benchmarks. Bold values mark the highest score in each row.
+
+| Category | Benchmark | Gemini Neon | Claude Opus 5.5 | GPT-6.2 Sol |
+| :--- | :--- | :--- | :--- | :--- |
+| Capability indices | AA Index v5.0.1 | **61** | 59 | 57 |
+| Capability indices | Vals Index v2.2 | **70.9%** | 70.1% | 66.1% |
+| Agentic coding | CursorBench 4.1 (score) | **65.4%** | 58.1% | - |
+| Agentic coding | Terminal-Bench 4.1 (cheating-adjusted accuracy) | 65.2% | **65.8%** | 61.5% |
+| Agentic coding | FrontierCode 2.0 (main score) | 46.2% | **47.3%** | 43.8% |
+| Agentic coding | SWE-sweep (provider harness) | **39.0%** | 10.1% | 8.3% |
+| Agentic coding | SWE-sweep (Mini-SWE harness) | **12.8%** | 3.6% | 11.6% |
+| Knowledge work | AutomationBench | **56.3%** | 42.5% | 41.3% |
+| Knowledge work | Agents' Last Exam v1.1 | **75.8%** | 71.6% | 73.0% |
+| Science and math | RiemannBench | **84.0%** | 80.0% | 80.0% |
+| Science and math | Terminal-Bench-Science 0.1 | **70.5%** | 63.3% | 68.0% |
+| Reasoning | HLE-Diamond | **71.3%** | 67.9% | 64.0% |
+| Multimodal understanding | MKA (Climb WSR) | **56.5%** | 53.0% | 52.7% |
+| Multimodal understanding | Chartography | 73.5% | 66.3% | **75.1%** |
+| Multimodal understanding | LVBench | **89.0%** | 83.7% | 87.6% |
+| Long context | GraphWalks (256k to 1M, BFS F1) | **95.2%** | 66.8% | 80.1% |
+| Cybersecurity | CWE-Bench v2 | **70.7%** | 67.1% | 66.0% |
+| Cybersecurity | SEC-bench Pro | **90.5%** | - | 88.3% |
+| Cybersecurity | WebExploitBench v1.2 | **51.3%** | 37.1% | - |
+
+Cybersecurity benchmark results reflect performance when accessed through the [Fairwind Program](https://deepmind.google/fairwind-program/) rather than the standard public endpoint. See the [Gemini Neon evaluation methodology](https://deepmind.google/models/evals-methodology/gemini-4-neon) for details.

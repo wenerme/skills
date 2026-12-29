@@ -250,7 +250,7 @@ class ContextCachePromptCacheKey {
 
 - **默认门槛**：至少 1024 Tokens。
 - **128 Tokens**：`deepseek-v4-1-flash-261017`、`deepseek-v4-1-flash-economy-261017`、`deepseek-v4-1-flash-261214`、`deepseek-v4-1-flash-economy-261214`、`glm-5-4-261123`。
-- **256 Tokens**：`deepseek-v4-1-flash-260910`、`kimi-k3-1-pro-261024`。
+- **256 Tokens**：`deepseek-v4-1-flash-260910`、`kimi-k3-2-flash-261221`、`kimi-k3-1-pro-261024`。
 - **2048 Tokens**：`doubao-seed-2-1-turbo-260628`、`glm-5-2-260617`、`deepseek-v4-pro-ga-260813`、`deepseek-v4-flash-ga-260731`。
 - **8960 Tokens**：`glm-5-3-flash-260828`。
 
@@ -270,6 +270,19 @@ class ContextCachePromptCacheKey {
 - **流量控制**：同一取值的总流量建议控制在每分钟 15 个请求以内；超过后部分请求可能回退到常规路由。
 - **敏感信息**：使用不可读的内部会话 ID，不传入手机号、邮箱、访问凭证或提示词原文。
 - **重路由边界**：服务扩缩容、发布、故障切换、映射过期或保护策略触发时可能重新路由，无法保证每次命中。
+
+<span id="cache-ttl"></span>
+
+#### 设置缓存有效期
+
+目前仅 Kimi-K3.2-Flash 支持通过 `prompt_cache_options.ttl`（Chat API、Responses API）或 `cache_control.ttl`（Messages API）设置隐式缓存的有效期（TTL）。未指定有效期时，系统按 `5m`（5 分钟）写入符合条件的请求前缀。
+
+根据两次请求复用同一前缀的时间间隔选择档位：
+
+- `5m`（5 分钟）：适合连续追问。前缀写入后 5 分钟内有效；每次命中该前缀，都从命中时刻起重新计算 5 分钟。
+- `1h`（1 小时）：适合请求间隔超过 5 分钟、但仍在 1 小时内复用相同前缀的场景。前缀写入后 1 小时内有效；每次命中该前缀，都从命中时刻起重新计算 1 小时。
+
+前缀首次写入缓存时，按所选档位的写入单价和写入的 token 数一次性收费。后续请求命中该前缀时，命中的部分只按缓存命中单价计费，续期不重复收取写入费。缓存过期后，如果同一前缀再次写入，则重新收取写入费。具体单价请参见 [模型价格](https://ark.volcengine.com/docs/model-pricing)。
 
 <span id="implicit-observation-billing"></span>
 

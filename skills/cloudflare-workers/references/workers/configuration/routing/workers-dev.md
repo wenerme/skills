@@ -62,50 +62,6 @@ To allow automated clients to reach your Worker:
 
 2. Serve your Worker on a [Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) or [route](https://developers.cloudflare.com/workers/configuration/routing/routes/) in a zone you own. You can then create a [configuration rule](https://developers.cloudflare.com/rules/configuration-rules/) that turns off Browser Integrity Check, or a [custom rule](https://developers.cloudflare.com/waf/custom-rules/skip/) that skips it, for only the paths that need it.
 
-## Receive email on `workers.dev`
-
-A Worker that exports an [`email()` handler](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/) can also receive email at `<YOUR_WORKER_NAME>@<YOUR_SUBDOMAIN>.workers.dev`. The `workers.dev` route of the Worker must be enabled. Workers named `postmaster` or `abuse` cannot receive email on `workers.dev`.
-
-This feature is in beta. During the beta, the email address is off by default.
-
-### Turn on email in the dashboard
-
-To turn on the email address of a Worker:
-
-1. In the Cloudflare dashboard, go to the **Workers & Pages** page. [Go to **Workers & Pages** ↗](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
-2. In **Overview**, select your Worker.
-3. Go to **Settings** > **Trigger events**.
-4. Under **Email triggers**, turn on the `workers.dev` email address.![Worker Settings tab, with the workers.dev email address turned on in the Email triggers card under Trigger events.](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=2052,height=1200,format=webp/_astro/workers-dev-email-trigger.BJ9X7a7T.png)
-5. Select **Save**.
-
-### Turn on email with the `cf` CLI
-
-To turn on the email address of a Worker, include the following in your Worker's [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/):
-
-*cloudflare.config.tsts*
-
-```ts
-import { defineConfig } from "cf/config";
-import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
-
-export default defineConfig({
-	worker: {
-		name: "my-worker",
-		entrypoint,
-		compatibilityDate: "<COMPATIBILITY_DATE>",
-		workersDev: { url: true, email: true },
-	},
-});
-```
-
-Run `cf deploy` to apply the configuration.
-
-After you turn on the email address, wait about one minute before you send email to it. Email that arrives earlier can bounce.
-
-Caution
-
-If you turn on the email address in the Cloudflare dashboard but do not update your Worker's `cloudflare.config.ts`, the next deploy resets it to the default. During the beta, this turns the email address off.
-
 ## Disabling `workers.dev`
 
 ### Disabling `workers.dev` in the dashboard
@@ -132,7 +88,7 @@ To disable the `workers.dev` route for a Worker, include the following in your W
 workers_dev = false
 ```
 
-When you redeploy your Worker with this change, the `workers.dev` route will be disabled. The `workers.dev` email address stops receiving email too. Disabling your `workers.dev` route does not disable [Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/), [Preview URLs](https://developers.cloudflare.com/workers/previews/), or Deployment URLs.
+When you redeploy your Worker with this change, the `workers.dev` route will be disabled. Disabling your `workers.dev` route does not disable [Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/), [Preview URLs](https://developers.cloudflare.com/workers/previews/), or Deployment URLs.
 
 If you do not specify `workers_dev = false` but add a [`routes` component](https://developers.cloudflare.com/workers/wrangler/configuration/#routes) to your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/), the value of `workers_dev` will be inferred as `false` on the next deploy.
 
@@ -168,5 +124,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/configuration/routing/workers-dev/#page","headline":"workers.dev","description":"Deploy Cloudflare Workers on a workers.dev subdomain for quick testing and personal projects.","url":"https://developers.cloudflare.com/workers/configuration/routing/workers-dev/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/configuration/routing/workers-dev/og.png?v=61666caf444ad8be","dateModified":"2026-12-28","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/configuration/routing/workers-dev/#page","headline":"workers.dev","description":"Deploy Cloudflare Workers on a workers.dev subdomain for quick testing and personal projects.","url":"https://developers.cloudflare.com/workers/configuration/routing/workers-dev/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/configuration/routing/workers-dev/og.png?v=61666caf444ad8be","dateModified":"2026-12-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

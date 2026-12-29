@@ -8,6 +8,14 @@ agent:
 
 # Changelog
 
+**December 28, 2026**
+
+## Fine-tuning files are deleted after 90 days without use
+
+Fine-tuning and calibration files are now deleted 90 days after they were last used. A file counts as used when it's uploaded, downloaded, previewed, or used by a fine-tuning or FP4 job. Deleting a file removes its contents and keeps its record, so `tg files retrieve` still shows it and the error for a deleted file names the date it was deleted. To use a deleted file again, upload it again and use the new file ID.
+
+See [Zero data retention](https://docs.together.ai/docs/administration/zero-data-retention.md#what-together-still-retains) and [Files](https://docs.together.ai/reference/cli/files.md#delete) for details.
+
 **December 22, 2026**
 
 ## Post-training: multi-LoRA deployment for DeepSeek V4.1 Flash 1214

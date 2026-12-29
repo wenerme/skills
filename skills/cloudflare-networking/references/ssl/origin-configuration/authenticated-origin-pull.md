@@ -43,7 +43,7 @@ AOP is not compatible with origins connected through [Cloudflare Tunnel](https:/
 
 ## Configuration levels
 
-AOP has three independent configuration levels. Each uses its own certificate and enablement setting, and each requires configuration on your origin server. Refer to the specific setup guides for details.
+AOP has three configuration levels. Each uses its own certificate and enablement setting, and each requires configuration on your origin server. Refer to the specific setup guides for details.
 
 - [Global](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/global/): Uses a Cloudflare-provided certificate that is shared across all Cloudflare accounts. Applies to all proxied traffic on the zone. This is the simplest setup but only guarantees that a request is coming from the Cloudflare network.
 - [Zone-level](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/zone-level/): Uses a certificate that you upload. Applies to all proxied traffic on the zone. To distinguish your zone's traffic, use a dedicated certificate and restrict origin trust as described in [When to use your own certificate](#when-to-use-your-own-certificate). Zone-level certificates take precedence over global certificates.
@@ -51,7 +51,43 @@ AOP has three independent configuration levels. Each uses its own certificate an
 
 Note
 
-[Global AOP](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/global/), [zone-level AOP](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/zone-level/), and [per-hostname AOP](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/per-hostname/) are three independent configurations. Enabling or disabling one does not affect the others.
+[Global AOP](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/global/), [zone-level AOP](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/zone-level/), and [per-hostname AOP](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/per-hostname/) are three configurations that are designed to work independently. A [known issue](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/#known-issue-aop-levels-can-affect-each-other) can cause a change at one level to stop Cloudflare from presenting a certificate configured at another level.
+
+## Known issue: AOP levels can affect each other
+
+Global, zone-level, and per-hostname AOP are designed to work independently. However, global AOP (the [`tls_client_auth`](https://developers.cloudflare.com/api/resources/zones/subresources/settings/methods/edit/) zone setting) and zone-level and per-hostname AOP (the [`origin_tls_client_auth`](https://developers.cloudflare.com/api/resources/origin_tls_client_auth/subresources/settings/methods/update/) endpoints) are currently managed by separate systems that do not check each other's settings before they make changes.
+
+As a result, a change at one level can stop Cloudflare from presenting a client certificate that is configured at another level. When this happens, Cloudflare sends no client certificate to your origin, even though the dashboard can still show AOP as enabled. If your origin requires a client certificate, it rejects the connection, and visitors receive HTTP `520` or `525` errors.
+
+Known triggers:
+
+- Uploading a zone-level certificate while zone-level AOP is disabled and global AOP is enabled.
+- Enabling AOP in the dashboard, and then uploading a custom certificate.
+- Uploading a certificate to the [Custom Origin Trust Store](https://developers.cloudflare.com/ssl/origin-configuration/custom-origin-trust-store/).
+
+Deleting the certificate you uploaded does not restore certificate presentation.
+
+### Restore certificate presentation
+
+Treat this as a recovery step, and run it in a maintenance window if your origin requires a client certificate. Repeating an upload or deletion on a production zone to test the behavior can cause another interruption.
+
+If your origin stops receiving a client certificate after one of these changes:
+
+1. Turn global AOP off, and then turn it on again. Use the **Global** toggle on the **Authenticated Origin Pulls** tab, or the `tls_client_auth` zone setting.
+2. If your origin still does not receive a client certificate, re-enable zone-level AOP. This restores certificate presentation in some cases.
+3. Check your origin logs to confirm that Cloudflare presents the expected client certificate.
+
+### Reduce the risk of an outage
+
+Before you upload or change AOP certificates on a production zone:
+
+- Configure your origin to trust both the certificate it accepts today and the new certificate or CA.
+- If global AOP is enabled and you plan to use zone-level AOP, enable zone-level AOP first with the [Set Enablement for Zone](https://developers.cloudflare.com/api/resources/origin_tls_client_auth/subresources/settings/methods/update/) endpoint, and then upload your zone-level certificate.
+- After each change, confirm in your origin logs that Cloudflare presents the expected client certificate. A successful upload response or an `active` certificate status does not confirm this.
+- Try the change on a non-critical zone or a small number of hostnames first.
+- Do not stop trusting your previous certificate until Cloudflare has successfully presented the new certificate for a sustained period.
+
+These steps reduce the risk but do not remove it, and you should not rely on disabling or deleting an uploaded certificate to roll back.
 
 ## When to use your own certificate
 
@@ -78,5 +114,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/#page","headline":"Authenticated Origin Pulls (mTLS)","description":"Authenticated Origin Pulls helps ensure requests to your origin server come from the Cloudflare network.","url":"https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/og.png?v=ff27e67c5c00c750","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["mTLS"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/#page","headline":"Authenticated Origin Pulls (mTLS)","description":"Authenticated Origin Pulls helps ensure requests to your origin server come from the Cloudflare network.","url":"https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/og.png?v=ff27e67c5c00c750","dateModified":"2026-12-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["mTLS"]}
 ```

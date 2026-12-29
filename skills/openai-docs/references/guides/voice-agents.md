@@ -45,6 +45,8 @@ Use the chained path when you want to inspect or transform text between speech r
 2. The agent workflow itself
 3. Text-to-speech
 
+Install the voice dependencies, including NumPy, with `python -m pip install "openai-agents[voice]"`. Set `OPENAI_API_KEY` before running the Python example.
+
 Run a chained voice pipeline
 
 ```python
@@ -108,9 +110,9 @@ Use **Crawl, Walk, and Run** to add complexity in stages:
 
 Complement automated scores with human listening to assess pronunciation, naturalness, and whether the conversation feels appropriately paced.
 
-For a GPT-Live evaluation harness, see the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation).
+For a GPT-Live evaluation harness, see the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme).
 
-For a Realtime evaluation harness and worked examples, use the [Realtime evaluation guide in the OpenAI Cookbook](https://developers.openai.com/cookbook/examples/realtime_eval_guide).
+For a Realtime evaluation harness and worked examples, use the [Realtime evaluation guide in the OpenAI Cookbook](https://developers.openai.com/cookbook/examples/evals/realtime_evals/readme).
 
 ### Measure latency
 

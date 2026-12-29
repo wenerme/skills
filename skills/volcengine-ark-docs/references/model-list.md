@@ -166,10 +166,9 @@ low/medium/high/minimal
 | |多模态理解 |最大输出: 128K | | \
 | |工具调用 |最大思维链: 128K | | \
 | |结构化输出 | | |
-|[kimi-k3-1-pro-261024](https://ark.volcengine.com/region:cn-beijing/model/detail?name=kimi-k3-1-pro) |深度思考 |上下文窗口: 1024K |最大 RPM: 3000 | \
-| |文本生成 |最大输入: 1024K |最大 TPM: 3000000 | \
-| | | |最大并发（每 1M TPM）: 10 | \
-| |多模态理解 |最大输出: 1024K | | \
+|[kimi-k3-2-flash-261221](https://ark.volcengine.com/region:cn-beijing/model/detail?name=kimi-k3-2-flash) |深度思考 |上下文窗口: 1024K |最大 RPM: 3000 | \
+| |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
+| |多模态理解 |最大输出: 1024K |最大并发（每 1M TPM）: 5 | \
 | |工具调用 |最大思维链: 128K | | \
 | |结构化输出 | | |
 
@@ -215,6 +214,12 @@ low/medium/high/minimal
 | |> 翻译增强 |最大输入: 1K |最大 TPM: 500000 | \
 | | |最大输出: 3K | | \
 | | |最大思维链: - | |
+|[kimi-k3-1-pro-261024](https://ark.volcengine.com/region:cn-beijing/model/detail?name=kimi-k3-1-pro) |深度思考 |上下文窗口: 1024K |最大 RPM: 3000 | \
+| |文本生成 |最大输入: 1024K |最大 TPM: 3000000 | \
+| | | |最大并发（每 1M TPM）: 10 | \
+| |多模态理解 |最大输出: 1024K | | \
+| |工具调用 |最大思维链: 128K | | \
+| |结构化输出 | | |
 |[deepseek-v4-1-flash-261017](https://ark.volcengine.com/region:cn-beijing/model/detail?name=deepseek-v4-1-flash) |深度思考 |上下文窗口: 1024K |最大 RPM: 3000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
 | | | |最大并发（每 1M TPM）: 5 | \
@@ -308,6 +313,11 @@ low/medium/high/minimal
 |[glm-5-4-261123](https://ark.volcengine.com/region:cn-beijing/model/detail?name=glm-5-4) |深度思考 |上下文窗口: 1024K |最大 RPM: 3000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 3000000 | \
 | |多模态理解 |最大输出: 128K | | \
+| |工具调用 |最大思维链: 128K | | \
+| |结构化输出 | | |
+|[kimi-k3-2-flash-261221](https://ark.volcengine.com/region:cn-beijing/model/detail?name=kimi-k3-2-flash) |深度思考 |上下文窗口: 1024K |最大 RPM: 3000 | \
+| |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
+| |多模态理解 |最大输出: 1024K |最大并发（每 1M TPM）: 5 | \
 | |工具调用 |最大思维链: 128K | | \
 | |结构化输出 | | |
 
@@ -530,6 +540,7 @@ low/medium/high/minimal
 |[glm-5-4-261123](https://ark.volcengine.com/region:cn-beijing/model/detail?name=glm-5-4) |◉ |◉ |◉ |◉ |◉ |◯ |◯ |◉ |
 |[glm-5-3-flash-260828](https://ark.volcengine.com/region:cn-beijing/model/detail?name=glm-5-3-flash) |◉ |◉ |◉ |◉ |◉ |◯ |◯ |◉ |
 |[glm-5-2-260617](https://ark.volcengine.com/region:cn-beijing/model/detail?Id=glm-5-2) |◉ |◉ |◉ |◉ |◉ |◯ |◯ |◉ |
+|[kimi-k3-2-flash-261221](https://ark.volcengine.com/region:cn-beijing/model/detail?name=kimi-k3-2-flash) |◉ |◉ |◉ |◉ |◉ |◉ |◉ |◉ |
 |[kimi-k3-1-pro-261024](https://ark.volcengine.com/region:cn-beijing/model/detail?name=kimi-k3-1-pro) |◉ |◉ |◉ |◉ |◉ |◯ |◯ |◉ |
 |[deepseek-v4-1-flash-261214](https://ark.volcengine.com/region:cn-beijing/model/detail?name=deepseek-v4-1-flash) |◉ |◉ |◉ |◉ |◉ |◯ |◯ |◉ |
 |[deepseek-v4-1-flash-economy-261214](https://ark.volcengine.com/region:cn-beijing/model/detail?name=deepseek-v4-1-flash-economy) |◉ |◉ |◉ |◉ |◉ |◯ |◯ |◉ |
@@ -548,7 +559,7 @@ low/medium/high/minimal
 相关教程：
 * [Function Calling（函数调用）](https://ark.volcengine.com/docs/function-calling)
 * [Knowledge Search（私域知识库搜索工具）](https://ark.volcengine.com/docs/knowledge-search)
-* [云部署 MCP / Remote MCP](https://ark.volcengine.com/docs/mcp-remote-mcp)
+* [云部署 MCP（Remote MCP）](https://ark.volcengine.com/docs/mcp-remote-mcp)
 * [联网搜索工具](https://ark.volcengine.com/docs/web-search)
 * [Image Process（图像处理工具）](https://ark.volcengine.com/docs/image-process)
 * [豆包助手 API](https://ark.volcengine.com/docs/doubao-assistant)（Beta）
@@ -592,6 +603,9 @@ low/medium/high/minimal
 |[glm-5-4-261123](https://ark.volcengine.com/region:cn-beijing/model/detail?name=glm-5-4) |[Responses API](https://ark.volcengine.com/docs/create-model-responses-api) |\- | | \
 | |[Chat API](https://ark.volcengine.com/docs/chat-api) | | | \
 | |[Messages API](https://ark.volcengine.com/docs/messages-api) | | |
+|[kimi-k3-2-flash-261221](https://ark.volcengine.com/region:cn-beijing/model/detail?name=kimi-k3-2-flash) |[Responses API](https://ark.volcengine.com/docs/create-model-responses-api) |[Responses API](https://ark.volcengine.com/docs/create-model-responses-api) | | \
+| |[Chat API](https://ark.volcengine.com/docs/chat-api) |前缀缓存 | | \
+| |[Messages API](https://ark.volcengine.com/docs/messages-api) |Session 缓存 | |
 
 <span id="more-models-context-caching-capability"></span>
 
@@ -697,6 +711,11 @@ low/medium/high/minimal
 |[glm-5-4-261123](https://ark.volcengine.com/region:cn-beijing/model/detail?name=glm-5-4) |深度思考 |上下文窗口: 1024K |最大 RPM: 3000 | \
 | |文本生成 |最大输入: 1024K |最大 TPM: 3000000 | \
 | |多模态理解 |最大输出: 128K | | \
+| |工具调用 |最大思维链: 128K | | \
+| |结构化输出 | | |
+|[kimi-k3-2-flash-261221](https://ark.volcengine.com/region:cn-beijing/model/detail?name=kimi-k3-2-flash) |深度思考 |上下文窗口: 1024K |最大 RPM: 3000 | \
+| |文本生成 |最大输入: 1024K |最大 TPM: 5000000 | \
+| |多模态理解 |最大输出: 1024K |最大并发（每 1M TPM）: 5 | \
 | |工具调用 |最大思维链: 128K | | \
 | |结构化输出 | | |
 

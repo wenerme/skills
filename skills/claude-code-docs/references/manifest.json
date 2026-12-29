@@ -355,9 +355,9 @@
   },
   "desktop-ios-simulator.md": {
     "url": "https://code.claude.com/docs/en/desktop-ios-simulator",
-    "lastModified": "Thu, 24 Dec 2026 05:45:13 GMT",
-    "size": 26830,
-    "updatedAt": "2026-12-24T05:49:33.952Z"
+    "lastModified": "Tue, 29 Dec 2026 16:42:06 GMT",
+    "size": 26629,
+    "updatedAt": "2026-12-29T17:54:05.734Z"
   },
   "desktop-linux.md": {
     "url": "https://code.claude.com/docs/en/desktop-linux",
@@ -739,9 +739,9 @@
   },
   "sandbox-admin-config.md": {
     "url": "https://code.claude.com/docs/en/sandbox-admin-config",
-    "lastModified": "Tue, 22 Dec 2026 06:10:35 GMT",
-    "size": 18172,
-    "updatedAt": "2026-12-22T06:26:36.049Z"
+    "lastModified": "Tue, 29 Dec 2026 16:42:09 GMT",
+    "size": 18364,
+    "updatedAt": "2026-12-29T17:54:37.172Z"
   },
   "sandbox-environments.md": {
     "url": "https://code.claude.com/docs/en/sandbox-environments",
@@ -907,9 +907,9 @@
   },
   "settings-reference.md": {
     "url": "https://code.claude.com/docs/en/settings-reference",
-    "lastModified": "Tue, 29 Dec 2026 06:15:12 GMT",
-    "size": 503329,
-    "updatedAt": "2026-12-29T06:55:11.930Z"
+    "lastModified": "Tue, 29 Dec 2026 16:41:18 GMT",
+    "size": 503342,
+    "updatedAt": "2026-12-29T17:54:46.527Z"
   },
   "setup.md": {
     "url": "https://code.claude.com/docs/en/setup",

@@ -23,7 +23,7 @@ is deprecated, removed, or not found. Choose an available model from the catalog
 
 Task TypesCapabilitiesProvidersAuthorsNewest first
 
-We found 323 modelsClear filters
+We found 327 modelsClear filters
 
 ## Compare models
 
@@ -643,6 +643,12 @@ Compare
 
 Compare
 
+[![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg)<h3>gemini-live-1</h3>Googlewebsocket Gemini Live 1 is Google's real-time voice model. It takes streaming audio, text, and images over a WebSocket and answers with natural speech, with barge-in, function calling, configurable thinking, and Google Search grounding.](https://developers.cloudflare.com/ai/models/google/gemini-live-1/)
+
+- Third-party
+
+Compare
+
 [![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg)<h3>gemini-omni-1.1-flash</h3>GoogleText-to-Video High-performance multimodal video generation and editing model with conversational controls and generated audio.](https://developers.cloudflare.com/ai/models/google/gemini-omni-1.1-flash/)
 
 - Third-party
@@ -901,7 +907,6 @@ Compare
 [![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-4d03d101eaca7459.svg)![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-dark-c204964989531c07.svg)<h3>muse-image-2.0</h3>MetaText-to-Image Muse Image 2 is Meta's most capable image model. It generates and edits images from text and up to 10 input images, with clean lettering and people and products that stay recognizable from one image to the next.](https://developers.cloudflare.com/ai/models/meta/muse-image-2.0/)
 
 - Third-party
-- +1
 
 Compare
 
@@ -924,6 +929,12 @@ Compare
 Compare
 
 [![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-4d03d101eaca7459.svg)![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-dark-c204964989531c07.svg)<h3>muse-spark-open</h3>MetaText Generation Muse Spark Open is Meta's open-weights reasoning model for coding and agentic workflows. It supports native image understanding and function calling, and is served through Fireworks serverless inference.](https://developers.cloudflare.com/ai/models/meta/muse-spark-open/)
+
+- Third-party
+
+Compare
+
+[![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-4d03d101eaca7459.svg)![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-dark-c204964989531c07.svg)<h3>muse-video-2.0</h3>MetaText-to-Video Muse Video 2 is Meta's video model. It generates 4 to 30 second clips with synchronized dialogue and sound from a text prompt, reference images and voice or music clips, keeping characters consistent from one shot to the next.](https://developers.cloudflare.com/ai/models/meta/muse-video-2.0/)
 
 - Third-party
 
@@ -966,6 +977,12 @@ Compare
 Compare
 
 [![MiniMax logo](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-93fa673a0daeb78f.svg)![MiniMax logo](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-dark-7dcda19bc9b6dae8.svg)<h3>h3-max</h3>MiniMaxText-to-Video A fast multimodal video generation model supporting text-to-video and image-to-video generation at 480P and 768P.](https://developers.cloudflare.com/ai/models/minimax/h3-max/)
+
+- Third-party
+
+Compare
+
+[![MiniMax logo](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-93fa673a0daeb78f.svg)![MiniMax logo](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-dark-7dcda19bc9b6dae8.svg)<h3>hailuo-02</h3>MiniMaxText-to-Video MiniMax Hailuo 02 generates native 1080P video with realistic physics and precise instruction following. It supports text-to-video, image-to-video, and first-and-last-frame video, plus in-prompt camera commands such as \[Pan left\] or \[Push in\].](https://developers.cloudflare.com/ai/models/minimax/hailuo-02/)
 
 - Third-party
 
@@ -1379,6 +1396,12 @@ Compare
 Compare
 
 [![Pruna AI logo](https://examples.aig.cloudflare.com/provider-icons/prunaai/brand-7f9dd9bd2e82a091.svg)![Pruna AI logo](https://examples.aig.cloudflare.com/provider-icons/prunaai/brand-dark-9bfe4ade0422023c.svg)<h3>p-image-edit-lora</h3>Pruna AIImage-to-Image Pruna's P-Image-Edit-LoRA runs P-Image-Edit with your own LoRA from Hugging Face, so a learned style or edit (anime, retouching, cinematic next shots) applies in one call. Edits 1-5 reference images at $0.01 per image.](https://developers.cloudflare.com/ai/models/pruna/p-image-edit-lora/)
+
+- Third-party
+
+Compare
+
+[![Pruna AI logo](https://examples.aig.cloudflare.com/provider-icons/prunaai/brand-7f9dd9bd2e82a091.svg)![Pruna AI logo](https://examples.aig.cloudflare.com/provider-icons/prunaai/brand-dark-9bfe4ade0422023c.svg)<h3>p-image-ideogram</h3>Pruna AIText-to-Image P-Image-Ideogram is a text-to-image model from Pruna with strong typography and prompt understanding, well suited to posters, logos and layouts with rendered text. A thinking level trades speed for quality, at 1K or 2K resolution.](https://developers.cloudflare.com/ai/models/pruna/p-image-ideogram/)
 
 - Third-party
 

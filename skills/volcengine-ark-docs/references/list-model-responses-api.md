@@ -1488,6 +1488,22 @@ MCP 工具调用 `object`
 
 本次请求时传入的历史响应 ID。
 
+**prompt_cache_options** `object` | 实际使用的缓存选项
+
+创建该 Response 时使用的缓存选项。
+
+**mode** `string` | 缓存模式
+
+`prompt_cache_options.mode`
+
+创建响应时使用的缓存模式，`implicit` 表示隐式缓存，`explicit` 表示显式缓存。
+
+**ttl** `string` | 缓存有效期
+
+`prompt_cache_options.ttl`
+
+创建响应时使用的隐式缓存有效期，`5m` 表示 5 分钟，`1h` 表示 1 小时。
+
 **reasoning** `object` | 思考工作量
 
 本次请求实际生效的深度思考工作量配置。

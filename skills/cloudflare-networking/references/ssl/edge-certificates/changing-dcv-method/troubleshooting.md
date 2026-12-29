@@ -260,15 +260,33 @@ Once the fallback occurs, Cloudflare generates TXT tokens that you must place ma
 
 ### Certificate renewal falling back to TXT
 
-At certificate renewal, Cloudflare always attempts HTTP DCV first, regardless of the method used at initial issuance. Renewal completes automatically via HTTP only if all of the following conditions are met:
+Caution
+
+In a [partial (CNAME) setup](https://developers.cloudflare.com/dns/zone-setups/partial-setup/), a manually managed renewal that uses TXT stays in **Pending Validation** until you add the new TXT records at your authoritative DNS provider. To automate TXT renewals, use [Delegated DCV](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv/) with an [advanced certificate](https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/). Cloudflare manages the TXT records for you, but Delegated DCV does not make renewals use HTTP.
+
+For a certificate currently using TXT, automatic renewal via HTTP requires all of these conditions:
 
 - All hostnames on the certificate are proxied through Cloudflare.
 - All hostnames resolve to the Cloudflare IP addresses assigned to the zone.
 - The certificate contains no wildcard hostnames.
 
-If any condition is not met, renewal falls back to your configured method and you must manually place new DCV records. Renewal tokens are generated 30 days before certificate expiry.
+Cloudflare generates renewal tokens when the auto renewal period starts, which depends on the certificate validity period. For certificates with a 90-day validity period, renewal starts 30 days before expiry. Advanced certificates with shorter validity periods, such as 30 or 14 days, enter renewal closer to expiry. For the auto renewal period of each validity period, refer to [Validity periods and renewal](https://developers.cloudflare.com/ssl/reference/certificate-validity-periods/).
 
-To avoid manual renewal steps in a partial setup, consider using [Delegated DCV](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv/), which lets Cloudflare manage DCV on your behalf even when you control the authoritative DNS.
+#### Renewal checks by validation method
+
+Renewal checks depend on the current validation method of the certificate pack.
+
+**TXT certificates**: Cloudflare checks all three conditions, including the IP addresses assigned to the zone. If any check fails, the renewal uses TXT.
+
+**HTTP certificates**: Cloudflare keeps HTTP for the renewal and does not compare public DNS results with the IP addresses assigned to the zone. Cloudflare switches the renewal to TXT when the certificate no longer meets structural requirements, for example after you add a wildcard hostname. HTTP DCV can also fall back to TXT after continuous failures, as described in [HTTP DCV configured but falling back to TXT over time](#http-dcv-configured-but-falling-back-to-txt-over-time).
+
+Therefore, two zones with the same DNS configuration can renew differently. A certificate already using HTTP skips the address comparison, while a certificate using TXT must pass it to switch to HTTP.
+
+#### Cloudflare IP address eligibility
+
+The address check compares public DNS results with the IP addresses assigned to your zone. A valid Cloudflare IP address fails this check when it is not assigned to your zone. This failure can occur even when the hostname is proxied and traffic reaches Cloudflare.
+
+To troubleshoot an unexpected TXT renewal, check the current validation method. Compare public DNS results for each hostname with the IP addresses assigned to your zone.
 
 Was this helpful?
 
@@ -279,5 +297,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/#page","headline":"Troubleshooting","description":"Resolve domain control validation failures.","url":"https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/og.png?v=04b850695bb032e9","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/#page","headline":"Troubleshooting","description":"Resolve domain control validation failures.","url":"https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/og.png?v=04b850695bb032e9","dateModified":"2026-12-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

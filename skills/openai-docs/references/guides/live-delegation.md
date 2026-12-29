@@ -38,7 +38,7 @@ In both modes, your application tracks task progress and checks permissions and 
 
 Client delegation also requires your application to [maintain conversation context](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=client#keep-the-conversation-context-in-your-application). The delegation event contains metadata, not task text; use transcript events and application state to prepare the backend request.
 
-Compare latency, task success, and cost on your own workload when [evaluating your voice agent](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation). For guidance specific to your existing architecture, see [Migrate to GPT-Live](https://developers.openai.com/api/docs/guides/live-migration.md#choose-your-delegation-mode).
+Compare latency, task success, and cost on your own workload when [evaluating your voice agent](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme). For guidance specific to your existing architecture, see [Migrate to GPT-Live](https://developers.openai.com/api/docs/guides/live-migration.md#choose-your-delegation-mode).
 
 Choose the mode when you create the session; to change modes, start a new session.
 
@@ -48,7 +48,7 @@ Add this delegation configuration when [creating your Live session](https://deve
 
 ```typescript
 export const session = {
-  model: "gpt-live-1.1",
+  model: "gpt-live-1.2",
   delegation: {
     type: "responses",
     responses: {
@@ -63,7 +63,7 @@ export const session = {
 from openai.types.live.session_config_param import SessionConfigParam
 
 session: SessionConfigParam = {
-    "model": "gpt-live-1.1",
+    "model": "gpt-live-1.2",
     "delegation": {
         "type": "responses",
         "responses": {
@@ -80,7 +80,7 @@ import (
 	"github.com/openai/openai-go/v3/live"
 )
 
-var session = live.SessionConfigParam{Model: "gpt-live-1.1", Delegation: live.SessionConfigDelegationUnionParam{OfResponses: &live.SessionConfigDelegationResponsesParam{Responses: live.ResponsesDelegationConfigParam{Model: "gpt-6-luna", Instructions: openai.String("[Your backend prompt]")}}}}
+var session = live.SessionConfigParam{Model: "gpt-live-1.2", Delegation: live.SessionConfigDelegationUnionParam{OfResponses: &live.SessionConfigDelegationResponsesParam{Responses: live.ResponsesDelegationConfigParam{Model: "gpt-6-luna", Instructions: openai.String("[Your backend prompt]")}}}}
 ```
 
 ```java
@@ -88,7 +88,7 @@ import com.openai.models.live.*;
 
 var session =
     SessionConfig.builder()
-        .model("gpt-live-1.1")
+        .model("gpt-live-1.2")
         .responsesDelegation(
             ResponsesDelegationConfig.builder()
                 .model("gpt-6-luna")
@@ -100,7 +100,7 @@ var session =
 ```ruby
 require "openai"
 session = OpenAI::Models::Live::SessionConfig.new(
-  model: "gpt-live-1.1", delegation: {
+  model: "gpt-live-1.2", delegation: {
     type: :responses,
     responses: {
       model: "gpt-6-luna",
@@ -395,7 +395,7 @@ Set `delegation` when [creating your Live session](https://developers.openai.com
 
 ```typescript
 export const session = {
-  model: "gpt-live-1.1",
+  model: "gpt-live-1.2",
   delegation: {
     type: "client",
   },
@@ -406,7 +406,7 @@ export const session = {
 from openai.types.live.session_config_param import SessionConfigParam
 
 session: SessionConfigParam = {
-    "model": "gpt-live-1.1",
+    "model": "gpt-live-1.2",
     "delegation": {"type": "client"},
 }
 ```
@@ -416,7 +416,7 @@ import (
 	"github.com/openai/openai-go/v3/live"
 )
 
-var session = live.SessionConfigParam{Model: "gpt-live-1.1", Delegation: live.SessionConfigDelegationUnionParam{OfClient: &live.ClientDelegationParam{}}}
+var session = live.SessionConfigParam{Model: "gpt-live-1.2", Delegation: live.SessionConfigDelegationUnionParam{OfClient: &live.ClientDelegationParam{}}}
 ```
 
 ```java
@@ -424,14 +424,14 @@ import com.openai.models.live.*;
 
 var session =
     SessionConfig.builder()
-        .model("gpt-live-1.1")
+        .model("gpt-live-1.2")
         .delegation(ClientDelegation.builder().build())
         .build();
 ```
 
 ```ruby
 require "openai"
-session = OpenAI::Models::Live::SessionConfig.new(model: "gpt-live-1.1", delegation: { type: :client })
+session = OpenAI::Models::Live::SessionConfig.new(model: "gpt-live-1.2", delegation: { type: :client })
 ```
 
 
@@ -1064,7 +1064,7 @@ Keep backend image input separate from `session.input`, which seeds the Live fro
 
 ## Reduce backend latency
 
-Reduce the time between a request for backend work and a useful result for the conversation. Measure [latency at each stage](https://developers.openai.com/api/docs/guides/voice-agents.md#measure-latency) to locate delays. Compare useful spoken response time and task success on the same scenarios, and see the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) for evaluation guidance.
+Reduce the time between a request for backend work and a useful result for the conversation. Measure [latency at each stage](https://developers.openai.com/api/docs/guides/voice-agents.md#measure-latency) to locate delays. Compare useful spoken response time and task success on the same scenarios, and see the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme) for evaluation guidance.
 
 
 
@@ -1139,4 +1139,4 @@ Verify that the backend completed the intended action and that the client played
 
 Track each application action with its own operation ID and each changed request with a task revision, alongside the GPT-Live delegation ID. Use those records to recognize completed work after reconnects or retries and to discard results for outdated requests.
 
-Use [Evaluating voice agents](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) for repeatable tests. For an existing Realtime tool loop or chained backend, follow [Migrate to GPT-Live](https://developers.openai.com/api/docs/guides/live-migration.md).
+Use [Evaluating voice agents](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme) for repeatable tests. For an existing Realtime tool loop or chained backend, follow [Migrate to GPT-Live](https://developers.openai.com/api/docs/guides/live-migration.md).

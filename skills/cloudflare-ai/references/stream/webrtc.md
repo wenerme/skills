@@ -122,6 +122,10 @@ For a complete, no-dependency example of playing WebRTC in a browser, see the [F
 
 This URL can also be used with any client that supports the [WebRTC-HTTP Egress Protocol (WHEP) ↗︎](https://www.ietf.org/archive/id/draft-murillo-whep-01.html). See [supported WHEP clients](#supported-whip-and-whep-clients) for a list of clients we have tested and confirmed compatibility with Cloudflare Stream.
 
+Signed URLs for WHEP playback
+
+When signed URLs are enabled on a live input, Stream validates tokens during WHEP HTTP signaling (`POST`, `PATCH`, and `DELETE`). Already-established WebRTC playback sessions continue streaming if a token expires or its signing key is revoked. Only new sessions and reconnects are rejected. For more information, refer to [WebRTC (WHEP) token expiration and key revocation](https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/#webrtc-whep-token-expiration-and-key-revocation).
+
 ## Debugging WebRTC
 
 - **Chrome**: Navigate to `chrome://webrtc-internals` to view detailed logs and graphs.
@@ -179,6 +183,7 @@ You can find the specific version of WHIP and WHEP being used in the `protocol-v
 - Recording and live HLS playback are not yet supported
 - Simulcasting (restreaming via RTMP/SRT) is not supported
 - Live viewer counts are not supported
+- Allowed Origins ( `allowedOrigins`) is only enforced on the embedded Stream Player iframe, not on direct WHEP playback endpoints ( `/webRTC/play`) — use [signed URLs](https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/) to restrict direct WHEP playback
 
 ## Pricing
 
@@ -193,5 +198,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/stream/webrtc/#page","headline":"Ultra-low Latency with WebRTC","description":"Sub-second latency live streaming and playback using WHIP and WHEP protocols in Cloudflare Stream.","url":"https://developers.cloudflare.com/stream/webrtc/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/webrtc/og.png?v=2a826ff3607a8dd8","dateModified":"2026-10-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/stream/webrtc/#page","headline":"Ultra-low Latency with WebRTC","description":"Sub-second latency live streaming and playback using WHIP and WHEP protocols in Cloudflare Stream.","url":"https://developers.cloudflare.com/stream/webrtc/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/webrtc/og.png?v=2a826ff3607a8dd8","dateModified":"2026-12-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

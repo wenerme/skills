@@ -283,7 +283,7 @@ Responses API 和 Chat API 在定义 function 函数方面有细微区别，具�
 #### 使用内置工具
 
 Chat API 的联网搜索当前仅支持豆包搜索 Custom 版，不支持联网内容插件、图像处理、私域知识库搜索、云部署 MCP 或代码补丁工具。
-可通过 Responses API 使用上述工具，具体教程参见 [联网搜索工具](https://ark.volcengine.com/docs/web-search)、[图像处理 Image Process](https://ark.volcengine.com/docs/image-process)、[Knowledge Search（私域知识库搜索工具）](https://ark.volcengine.com/docs/knowledge-search)、[云部署 MCP / Remote MCP](https://ark.volcengine.com/docs/mcp-remote-mcp) 和 [代码补丁工具](https://ark.volcengine.com/docs/apply-patch)。
+可通过 Responses API 使用上述工具，具体教程参见 [联网搜索工具](https://ark.volcengine.com/docs/web-search)、[图像处理 Image Process](https://ark.volcengine.com/docs/image-process)、[Knowledge Search（私域知识库搜索工具）](https://ark.volcengine.com/docs/knowledge-search)、[云部署 MCP（Remote MCP）](https://ark.volcengine.com/docs/mcp-remote-mcp) 和 [代码补丁工具](https://ark.volcengine.com/docs/apply-patch)。
 
 **选项：豆包搜索 Custom 版**
 

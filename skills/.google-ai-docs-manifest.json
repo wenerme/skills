@@ -272,14 +272,14 @@
   "google-ai-docs/models/gemini-4-carbon.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-4-carbon",
     "skill": "google-ai-docs",
-    "size": 8844,
-    "updatedAt": "2026-12-19T05:04:59.948Z"
+    "size": 10798,
+    "updatedAt": "2026-12-29T18:04:50.366Z"
   },
   "google-ai-docs/models/gemini-4-neon.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-4-neon",
     "skill": "google-ai-docs",
-    "size": 8832,
-    "updatedAt": "2026-12-19T05:05:00.326Z"
+    "size": 10754,
+    "updatedAt": "2026-12-29T18:04:50.710Z"
   },
   "google-ai-docs/whats-new-gemini-4-carbon.md": {
     "url": "https://aistudio.google.com/docs/whats-new-gemini-4-carbon",
@@ -554,8 +554,8 @@
   "google-ai-docs/models/gemini-4-hydrogen.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
     "skill": "google-ai-docs",
-    "size": 7774,
-    "updatedAt": "2026-12-19T05:05:18.240Z"
+    "size": 9065,
+    "updatedAt": "2026-12-29T18:05:07.279Z"
   },
   "google-ai-docs/antigravity-agent.md": {
     "url": "https://aistudio.google.com/docs/antigravity-agent",
@@ -1214,8 +1214,8 @@
   "google-ai-docs/models/gemini-helium.md": {
     "url": "https://aistudio.google.com/docs/models/gemini-helium",
     "skill": "google-ai-docs",
-    "size": 7837,
-    "updatedAt": "2026-12-19T05:04:56.826Z"
+    "size": 9238,
+    "updatedAt": "2026-12-29T18:04:47.295Z"
   },
   "google-ai-docs/whats-new-gemini-helium.md": {
     "url": "https://aistudio.google.com/docs/whats-new-gemini-helium",

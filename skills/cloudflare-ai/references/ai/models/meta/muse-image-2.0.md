@@ -27,17 +27,15 @@ Model ID
 
 Use with the [Workers AI binding](https://developers.cloudflare.com/ai-gateway/usage/worker-binding-methods/), the AI Gateway [REST API](https://developers.cloudflare.com/ai-gateway/usage/rest-api/), or the [Unified API](https://developers.cloudflare.com/ai-gateway/usage/chat-completion/).
 
-Calling the provider directly? Use the provider's model name instead, including with [provider-native endpoints](https://developers.cloudflare.com/ai-gateway/usage/providers/) or the provider's own SDK. For example, Anthropic's name for `anthropic/claude-opus-4.8` is `claude-opus-4-8`.
+Calling the provider directly? Use the provider's model name instead, including with [provider-native endpoints](https://developers.cloudflare.com/ai-gateway/usage/providers/) or the provider's own SDK. For example, Anthropic's name for `anthropic/claude-opus-5.6` is `claude-opus-5-6`.
 
 - Third-party
-- Zero data retention
 
 Muse Image 2 is Meta's most capable image model. It generates and edits images from text and up to 10 input images, with clean lettering and people and products that stay recognizable from one image to the next.
 
 | Model Info | |
 | --- | --- |
 | More information | [link ↗](https://dev.meta.ai/docs/muse-image) |
-| Zero data retention | Yes |
 
 ## Providers
 

@@ -25,6 +25,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/model-release-announceme
 
 |**提供方** |**模型 ID** |**模型类型** |**版本说明** |**其它说明** |
 |---|---|---|---|---|
+|月之暗面 |kimi-k3-2-flash-261221 |深度思考模型 |新发布 |Kimi 首个 Flash 模型，面向需要快速响应的场景，适用于日常问答、内容摘要和高频工作流。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |
 |字节跳动 |doubao-seedance-2-6-261215 |视频生成模型 |新发布 |Seedance 系列的新一代模型，在高动态表现、画面美感和指令遵循方面进一步提升。调用指南请参考 [Doubao-Seedance-2.6 与 2.5 系列教程](https://ark.volcengine.com/docs/seedance-2-5-and-2-6)。 |
 |字节跳动 |doubao-seedance-2-6-flash-261215 |视频生成模型 |新发布 |面向高频、批量视频生产的轻量级模型，延续 Seedance-2.6 的核心创作能力，兼顾生成效果与成本。调用指南请参考 [Doubao-Seedance-2.6 与 2.5 系列教程](https://ark.volcengine.com/docs/seedance-2-5-and-2-6)。 |
 |字节跳动 |doubao-seed-evolving |深度思考模型 |更新 |本次升级围绕多模态理解与 Agent 能力展开：新增音频输入，模型可统一理解文本、图像、视频与音频；面向专业办公与创作类任务，任务规划、工具编排与成果交付进一步成熟。调用指南请参考 [深度思考](https://ark.volcengine.com/docs/deep-thinking)。 |

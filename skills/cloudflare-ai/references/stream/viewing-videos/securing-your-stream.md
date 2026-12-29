@@ -389,6 +389,10 @@ To allow access to [MP4 or audio downloads](https://developers.cloudflare.com/st
 
 You can create up to 1,000 keys and rotate them at your convenience. Once revoked all tokens created with that key will be invalidated.
 
+Note
+
+For [WebRTC (WHEP)](https://developers.cloudflare.com/stream/webrtc/) playback, revoking a signing key blocks new sessions and reconnects, but does not disconnect viewers with already-established WebRTC sessions. For more information, refer to [WebRTC (WHEP) token expiration and key revocation](#webrtc-whep-token-expiration-and-key-revocation).
+
 ```bash
 curl --request DELETE \
 "https://api.cloudflare.com/client/v4/accounts/{account_id}/stream/keys/{key_id}" \
@@ -516,9 +520,19 @@ export default {
 
 The Allowed Origins feature lets you specify which origins are allowed for playback. This feature works even if you are using your own video player. When using your own video player, Allowed Origins restricts which domain the HLS/DASH manifests and the video segments can be requested from.
 
+For [WebRTC (WHEP)](https://developers.cloudflare.com/stream/webrtc/) playback, Allowed Origins restricts embedding the built-in Stream Player iframe, but does not apply to direct requests to the WHEP endpoint (`/webRTC/play`). To restrict direct WHEP playback, use signed URLs.
+
 ### Signed URLs
 
 Combining signed URLs with embedding restrictions allows you to strongly control how your videos are viewed. This lets you serve only trusted users while preventing the signed URL from being hosted on an unknown site.
+
+### WebRTC (WHEP) token expiration and key revocation
+
+For [WebRTC (WHEP)](https://developers.cloudflare.com/stream/webrtc/) playback, Stream validates signed tokens during WHEP HTTP signaling (`POST`, `PATCH`, and `DELETE`), not continuously over the active media stream.
+
+Any new WHEP request using an expired token or a revoked signing key is rejected with `401 Unauthorized`.
+
+Once a viewer establishes a WebRTC peer connection, media flows directly over that connection and continues playing even if the token expires or its signing key is revoked. The viewer must present a new valid token only if the connection drops and attempts to reconnect. Unlike HLS and DASH — where players make recurring HTTP requests for playlists and media segments — expiring a token or revoking a signing key does not immediately disconnect active WHEP viewers.
 
 Was this helpful?
 
@@ -529,5 +543,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/#page","headline":"Secure your Stream","description":"Restrict access to Cloudflare Stream videos using signed URLs and tokens.","url":"https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/og.png?v=de718c2fda3a6680","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/#page","headline":"Secure your Stream","description":"Restrict access to Cloudflare Stream videos using signed URLs and tokens.","url":"https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/og.png?v=de718c2fda3a6680","dateModified":"2026-12-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

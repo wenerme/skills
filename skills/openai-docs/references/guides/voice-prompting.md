@@ -2213,6 +2213,8 @@ This approach reduces the model’s cognitive load, making it easier for it to h
 Build the conversation state
 
 ```typescript
+import type { RealtimeClientEvent } from "openai/resources/realtime/realtime";
+
 type State = "verify" | "resolve";
 const transitions: Record<State, State[]> = {
   verify: ["resolve"],
@@ -2765,6 +2767,6 @@ For GPT-Live:
 For Realtime:
 
 - See the [archived Realtime prompting guide](https://developers.openai.com/cookbook/examples/realtime_prompting_guide) for examples of pronunciation and tool instructions.
-- Review the [Realtime eval guide](https://developers.openai.com/cookbook/examples/realtime_eval_guide) to test representative voice-agent behavior.
+- Review the [Realtime eval guide](https://developers.openai.com/cookbook/examples/evals/realtime_evals/readme) to test representative voice-agent behavior.
 - Connect with [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime), [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=realtime), or [SIP](https://developers.openai.com/api/docs/guides/voice-sip.md?api=realtime).
 - Learn the [Realtime conversation lifecycle](https://developers.openai.com/api/docs/guides/realtime-conversations.md) and review [Realtime costs](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=realtime).

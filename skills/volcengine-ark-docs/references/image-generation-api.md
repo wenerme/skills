@@ -2914,7 +2914,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/images/generations \
   -H "Authorization: Bearer $ARK_API_KEY" \
   -d '{
     "model": "doubao-seedream-4-0-260415",
-    "prompt": "参考图1，生成四图片，图中人物分别带着墨镜，骑着摩托，带着帽子，拿着棒棒糖",
+    "prompt": "参考图1，生成四张图片，图中人物分别戴着墨镜，骑着摩托，戴着帽子，拿着棒棒糖",
     "image": "https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imageToimages_1.png",
     "sequential_image_generation": "auto",
     "sequential_image_generation_options": {
@@ -2995,7 +2995,7 @@ if __name__ == "__main__":
     stream = client.images.generate(
         # Replace with Model ID
     model="doubao-seedream-4-0-260415",
-        prompt="参考图1，生成四图片，图中人物分别带着墨镜，骑着摩托，带着帽子，拿着棒棒糖",
+        prompt="参考图1，生成四张图片，图中人物分别戴着墨镜，骑着摩托，戴着帽子，拿着棒棒糖",
         image="https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imageToimages_1.png",
         size="2K",
         sequential_image_generation="auto",
@@ -3106,7 +3106,7 @@ public class ImageGenerationsExample {
         // CreateImageGenerationRequestImage requires ark-runtime 0.6.0 or later.
         CreateImageGenerationRequest generateRequest = CreateImageGenerationRequest.builder()
                  .model("doubao-seedream-4-0-260415") // Replace with Model ID
-                 .prompt("参考图1，生成四图片，图中人物分别带着墨镜，骑着摩托，带着帽子，拿着棒棒糖")
+                 .prompt("参考图1，生成四张图片，图中人物分别戴着墨镜，骑着摩托，戴着帽子，拿着棒棒糖")
 
                  .image(CreateImageGenerationRequestImage.ofString("https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imageToimages_1.png"))
 
@@ -3226,7 +3226,7 @@ func main() {
 
     generateReq := &model.CreateImageGenerationRequest{
        Model:          "doubao-seedream-4-0-260415",
-       Prompt:         model.NewOptString("参考图1，生成四图片，图中人物分别带着墨镜，骑着摩托，带着帽子，拿着棒棒糖"),
+       Prompt:         model.NewOptString("参考图1，生成四张图片，图中人物分别戴着墨镜，骑着摩托，戴着帽子，拿着棒棒糖"),
 
        Image: model.NewOptCreateImageGenerationRequestImage(model.NewStringArrayCreateImageGenerationRequestImage([]string{"https://asset.ark-doc-resources.cn/images/image-generation/seedream4_imageToimages_1.png"})),
 
@@ -3340,7 +3340,7 @@ client = OpenAI(
 if __name__ == "__main__":
     stream = client.images.generate(
     model="doubao-seedream-4-0-260415",
-        prompt="参考图1，生成四图片，图中人物分别带着墨镜，骑着摩托，带着帽子，拿着棒棒糖",
+        prompt="参考图1，生成四张图片，图中人物分别戴着墨镜，骑着摩托，戴着帽子，拿着棒棒糖",
         size="2K",
         response_format="b64_json",
         stream=True,
