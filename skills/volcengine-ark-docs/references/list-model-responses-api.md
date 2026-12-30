@@ -2213,6 +2213,11 @@ MCP 工具用量明细。
 
 联网搜索工具用量明细。
 
+<span id="error-codes"></span>
+## 错误码
+
+统一错误码见 [错误码](https://ark.volcengine.com/docs/error-codes)。
+
 
 ## 代码示例
 

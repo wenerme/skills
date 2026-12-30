@@ -1,38 +1,18 @@
 # 千问-图像生成与编辑 API参考
 
-> 千问-图像生成与编辑模型同时支持文生图（T2I）和图生图/图像编辑（I2I），可根据文本提示词直接生成图像，也可基于参考图结合编辑指令进行精确编辑。支持通过OpenAI 兼容或DashScope协议调用。
+> 通过 OpenAI 兼容接口或 DashScope 接口调用千问图像模型，根据文本生成图像或编辑参考图。
 
 
 
-## 模型概览 <span id="6740266-model-title" />
+## 适用范围 <span id="hh01scope-title" /> <span id="6740266-model-title" /> <span id="模型概览" />
 
-<table style={{ display: "table", tableLayout: "fixed", width: "100%" }}><colgroup><col style={{ width: "24%" }} /><col style={{ width: "38%" }} /><col style={{ width: "38%" }} /></colgroup><thead><tr><th><p><strong>模型名称</strong></p></th><th><p><strong>模型简介</strong></p></th><th><p><strong>输出图像规格</strong></p></th></tr></thead><tbody><tr><td><p>qwen-image-3.0-pro</p></td><td><p>千问图像生成与编辑3.0 Pro系列，同时支持文生图（T2I）和图生图/图像编辑（I2I）。</p></td><td rowSpan={4}><p>图像分辨率：</p> <ul><li><p><strong>文生图（T2I）</strong>：总像素需在512\*512至2048\*2048之间。</p></li> <li><p><strong>图生图（I2I）</strong>：总像素需在512\*512至2048\*2048之间。</p></li> <li><p><strong>默认</strong>：不指定<code>size</code>时，模型根据提示词自动推荐分辨率。</p></li></ul> <p>图像格式：png</p></td></tr><tr><td><p>qwen-image-3.0</p></td><td><p>千问图像生成与编辑3.0标准模型，同时支持文生图（T2I）和图生图/图像编辑（I2I），兼顾质量与速度。</p></td></tr><tr><td><p>qwen-image-2.1-pro</p></td><td><p>千问图像生成与编辑2.1 Pro模型，图生图/图像编辑（I2I）支持传入最多10张参考图，且能够根据提示词描述自动决定输出普通图像还是带有透明通道的图像。</p></td></tr><tr><td><p>qwen-image-2.1-turbo</p></td><td><p>千问图像生成与编辑2.1 Turbo模型，是目前Qwen-Image系列中综合表现与性价比最优的模型，图生图/图像编辑（I2I）支持传入最多10张参考图，且能够根据提示词描述自动决定输出普通图像还是带有透明通道的图像。</p></td></tr></tbody></table>
-
-## 适用范围 <span id="hh01scope-title" />
-
-为确保调用成功，请务必保证模型、endpoint URL 和 API Key 均属于<strong>同一地域</strong>。跨地域调用将会失败。
-
-- [<strong>选择模型</strong>](https://help.aliyun.com/zh/model-studio/qwen-image-edit-guide#435d878036n1t)：确认模型所属的地域。
-- <strong>选择 URL</strong>：选择对应的地域 Endpoint URL，支持HTTP URL或 DashScope SDK URL。
-- <strong>配置 API Key</strong>：获取该地域的[API Key](get-api-key.md)，再[配置API Key到环境变量](https://help.aliyun.com/zh/model-studio/configure-api-key-through-environment-variables)。
-- <strong>安装 SDK</strong>：如需通过SDK进行调用，请[安装DashScope SDK](https://help.aliyun.com/zh/model-studio/install-sdk)。
+千问图像 3.5、3.0 和 2.1 系列共用以下接口。请根据[各型号支持的地域与部署范围](https://help.aliyun.com/zh/model-studio/qwen-image-edit-guide#435d878036n1t)选择请求地址。
 
 <Note>
-  本文的示例代码适用于<strong>华北2（北京）地域</strong>。
+  在控制台选择与请求地址相同的地域。将地址中的 `{WorkspaceId}` 替换为[业务空间 ID](https://bailian.console.aliyun.com/cn-beijing/settings/workspace)，并将环境变量 `DASHSCOPE_API_KEY` 设为该业务空间的 [API Key](https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key)。
 </Note>
 
-<Tip>
-  阿里云百炼为华北2（北京）、新加坡地域推出了业务空间专属域名，<strong>能够为推理请求提供卓越的性能和更高的稳定性</strong>，建议迁移至新域名：
-
-  - 华北2（北京）地域：从 `https://dashscope.aliyuncs.com` 迁移至 `https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com`
-  - 新加坡地域：从 `https://dashscope-intl.aliyuncs.com` 迁移至 `https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com`
-
-  其中 `{WorkspaceId}` 为您的业务空间 ID，可在阿里云百炼控制台的<strong>业务空间详情</strong>页面查看。现有域名仍可正常使用。
-</Tip>
-
 ## 接入方式 <span id="6740266-access-title" />
-
-千问-图像生成与编辑提供三种接入方式，模型能力一致，请根据业务情况选择：
 
 <table style={{ display: "table", tableLayout: "fixed", width: "100%" }}><colgroup><col style={{ width: "28%" }} /><col style={{ width: "72%" }} /></colgroup><thead><tr><th><p><strong>接入方式</strong></p></th><th><p><strong>适用场景</strong></p></th></tr></thead><tbody><tr><td><p><a href="/zh/model-studio/qwen-image-generation-and-editing-api-reference#6740266-openai-title">OpenAI 兼容</a></p></td><td><p>已基于 OpenAI Images 协议或 OpenAI SDK 开发的应用，只需切换<code>base\_url</code>和<code>model</code>即可接入。仅支持同步调用，图像输入支持公网 URL 和 Base64。</p></td></tr><tr><td><p><a href="/zh/model-studio/qwen-image-generation-and-editing-api-reference#6740266-sync-title">DashScope同步调用</a></p></td><td><p>推荐方式，功能最完整，支持公网 URL 和 Base64 两种图像输入。</p></td></tr><tr><td><p><a href="/zh/model-studio/qwen-image-generation-and-editing-api-reference#6740266-async-title">DashScope异步调用</a></p></td><td><p>批量生成或不希望长时间占用连接的场景。提交任务后通过<code>task\_id</code>轮询结果。</p></td></tr></tbody></table>
 
@@ -76,9 +56,13 @@
 
     SDK调用配置的base\_url：`https://{WorkspaceId}.ap-northeast-1.maas.aliyuncs.com/compatible-mode/v1`
   </Tab>
-</Tabs>
 
-调用时请将`{WorkspaceId}`替换为真实的[业务空间ID](regions.md#h2_migrate_domain)。
+  <Tab title="中国香港">
+    HTTP请求地址：`POST https://{WorkspaceId}.cn-hongkong.maas.aliyuncs.com/compatible-mode/v1/images/generations`
+
+    SDK调用配置的base\_url：`https://{WorkspaceId}.cn-hongkong.maas.aliyuncs.com/compatible-mode/v1`
+  </Tab>
+</Tabs>
 
 <table bordertype="no-border" style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
   <colgroup>
@@ -108,16 +92,16 @@
 
         <strong>model</strong> `string` <strong>（必选）</strong>
 
-        模型名称，可选值为`qwen-image-3.0-pro`、`qwen-image-3.0`、`qwen-image-2.1-pro`和`qwen-image-2.1-turbo`。
+        模型名称。可选值为 qwen-image-3.5、qwen-image-3.0-pro、qwen-image-3.0、qwen-image-2.1-pro 和 qwen-image-2.1-turbo。
 
         <strong>response\_format</strong> `string` （可选）
 
-        输出图像的返回格式。默认值为 `url`，可选值：
+        图像的返回格式。默认值为 `url`。
 
         - `url`：通过 `data[].url` 返回图像临时签名 URL。
         - `b64_json`：通过 `data[].b64_json` 返回图像的 Base64 编码数据，不返回图像临时签名 URL。
 
-        `b64_json` 仅支持 `qwen-image-3.0`、`qwen-image-3.0-pro`、`qwen-image-2.1-pro` 和 `qwen-image-2.1-turbo` 的同步调用。
+        当 `response_format` 为 `b64_json` 时，`n` 只能为 `1`。
 
         <strong>prompt</strong> `string` <strong>（必选）</strong>
 
@@ -125,7 +109,9 @@
 
         <strong>image</strong> `string`<strong> 或 </strong>`array` （可选）
 
-        输入图像的 URL 或 Base64 编码数据。不传此参数为文生图（T2I）；传入此参数为图生图（I2I），qwen-image-2.1系列支持传入1-10张图像，qwen-image-3.0系列支持传入1-3张图像。单张图像可直接传字符串，多张图像传字符串数组，按数组顺序定义图像顺序。
+        输入图像的 URL 或 Base64 编码数据。文生图时不传。编辑图像时，单张图像可传字符串，多张图像传字符串数组，提示词中的图像序号对应数组中的顺序。
+
+        Qwen-Image 3.5 和 2.1 系列支持 1～10 张参考图，3.0 系列支持 1～3 张。
 
         <strong>注意</strong>：不能传入`null`或空数组，否则将返回400错误。
 
@@ -143,7 +129,7 @@
 
         <strong>n</strong> `integer` （可选）
 
-        输出图像的数量，支持输出1-6张图片，默认值为1。必须传入整数，传入字符串形式（如`"1"`）将返回400错误。
+        输出图像的数量。取值范围为 `1`～`6`，默认值为 `1`。必须传入整数，传入字符串（如 `"1"`）会返回 HTTP 400 错误。当 `response_format` 为 `b64_json` 时，`n` 只能为 `1`。
 
         <strong>size</strong> `string` （可选）
 
@@ -158,33 +144,45 @@
 
         <strong>negative\_prompt</strong> `string` （可选）
 
-        反向提示词，用来描述不希望在画面中看到的内容，可以对画面进行限制。仅 qwen-image-3.0 系列支持此参数。
+        反向提示词，用于描述不希望出现在图像中的内容。仅 Qwen-Image 3.0 系列支持。
 
-        <strong>seed</strong> `integer`（可选）
+        <strong>seed</strong> `integer` （可选）
 
-        随机数种子，取值范围为`[0, 2147483647]`，未传入时，服务会随机选择种子。固定种子可使生成结果相对稳定。
+        随机数种子。取值范围为 `0`～`2147483647`，不传时随机生成。固定种子可使生成结果相对稳定。
 
         <strong>prompt\_extend</strong> `boolean` （可选）
 
-        是否开启提示词智能改写，默认值为 `true`（建议开启）。开启后，模型会按照`prompt_extend_mode`指定的方式优化正向提示词，对描述较简单的提示词效果提升明显。
+        是否开启提示词智能改写。默认值为 `true`（推荐）。开启后，模型按 `prompt_extend_mode` 指定的方式优化提示词，对简短的提示词效果更明显。
 
         <strong>prompt\_extend\_mode</strong> `string` （可选）
 
-        提示词改写方式，默认值为`direct`。可选值：
+        提示词改写方式。仅在 `prompt_extend=true` 时生效。Qwen-Image 3.5 默认为 `agent`，Qwen-Image 3.0 和 2.1 系列默认为 `direct`。
 
-        - `direct`：直接提示词增强（DPE），适用于大多数场景。T2I和I2I均支持。
-        - `agent`：智能体提示词增强（APE），提供更精细的改写效果。仅支持文生图（T2I），图生图（I2I）场景传入`agent`将返回400错误。
+        - `direct`：直接提示词增强（DPE）。支持文生图和图像编辑，适用于大多数场景。
+        - `agent`：智能体提示词增强（APE）。Qwen-Image 3.5 支持文生图和图像编辑。Qwen-Image 3.0 和 2.1 系列仅支持文生图，编辑图像时传入 `agent` 会返回 HTTP 400 错误。
 
         <strong>enable\_thinking</strong> `boolean` （可选）
 
-        是否开启思考模式，默认值为`true`。开启时，模型将增强推理能力以提升出图质量，但会增加生成耗时。仅在 prompt\_extend=true 时生效，适用于 Direct T2I、Direct I2I 和 Agent T2I，I2I Agent 暂不支持。
+        是否在改写提示词时开启思考。默认值为 `true`。仅在 `prompt_extend=true` 时生效。开启后可提升图像质量，但会增加生成耗时。
+
+        <strong>consistent\_edit</strong> `boolean` （可选）
+
+        是否开启持续编辑。仅适用于 Qwen-Image 3.5 的图像编辑。默认值为 `false`。仅接受布尔值 `true` 和 `false`。该参数与 `force_rgba` 互斥。开启持续编辑时，请使用 RGB 参考图，并避免在提示词中要求透明背景。
+
+        设为 `true` 时，必须传入参考图。模型会尽量保留未指定修改的区域。若要继续编辑，请将上一轮的输出图像作为本轮的参考图。
+
+        传入多张参考图时，模型以提示词改写后排序的第一张为底图。若要指定底图，建议只传入一张参考图。
+
+        <strong>force\_rgba</strong> `boolean` （可选）
+
+        是否强制输出带透明通道的 RGBA 图像。仅适用于 Qwen-Image 3.5，默认值为 `false`。设为 `true` 时，即使关闭提示词改写，也会输出 RGBA 图像。该参数与 `consistent_edit` 互斥。
 
         <strong>watermark</strong> `boolean` （可选）
 
-        是否添加水印，默认值为 `false`。
+        是否添加可见水印。默认值为 `false`。
 
         <Note>
-          `image`、`negative_prompt`、`seed`、`prompt_extend`、`prompt_extend_mode`、`enable_thinking`、`watermark`为阿里云百炼扩展字段，不属于 OpenAI 官方参数。直接发送HTTP请求时放在请求体顶层即可；使用 OpenAI SDK 时需通过`extra_body`传入。
+          `image`、`negative_prompt`（仅限 3.0 系列）、`seed`、`prompt_extend`、`prompt_extend_mode`、`enable_thinking`、`consistent_edit`（仅限 3.5）、`force_rgba`（仅限 3.5）和 `watermark` 是百炼扩展字段。发送 HTTP 请求时，将这些字段放在请求体顶层。使用 OpenAI Python SDK 时，通过 `extra_body` 传入。
         </Note>
       </td>
 
@@ -195,7 +193,7 @@
           --header 'Content-Type: application/json' \
           --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
           --data '{
-              "model": "qwen-image-3.0-pro",
+              "model": "qwen-image-3.5",
               "prompt": "画面是一张竖幅户外人像摄影，整体从上到下呈现温暖的午后街景氛围。顶部左侧到上方大面积被深绿色藤蔓和橙色小花覆盖，花叶从建筑檐口自然垂落，受阳光照射的叶片呈黄绿色高光，阴影处则偏深绿，形成浓密而柔和的背景层次。左上至中上区域是一块深蓝色横向招牌，招牌表面较暗、略带磨砂质感，上面以白色哥特体大字写着 Il Messaggero，文字位于画面左侧偏上，部分被前景花叶轻微遮挡，字体高对比、带装饰性尖角和粗细变化。招牌下方是报刊亭或书报摊的玻璃展示窗，黑色金属框架将橱窗分隔成多个矩形区域，内部陈列着许多报纸、杂志和书刊封面，但大多因景深虚化和光线反射而难以辨读，形成浅色纸张与深色边框交错的背景纹理。画面右上方是强烈的逆光区域，阳光从街道尽头照入，背景建筑被虚化成米灰色块面，边缘柔和，呈现明显的浅景深效果。画面中部偏右是一名年轻成年女性的半身至膝上人像，她回头面向镜头微笑，身体略向右转，肩背朝向观者，姿态自然放松。她有长而浓密的黑色波浪卷发，发丝被逆光勾勒出金色轮廓光，发梢在右侧向外散开，显得轻盈蓬松。她肤色白皙，脸型柔和偏鹅蛋形，眉形细致，眼睛明亮，眼妆清透，睫毛明显，面部带有自然高光，唇部为柔和珊瑚红色，笑容露齿，表情亲切明朗。她佩戴小巧耳饰，身穿黑色细肩带露背连衣裙，面料颜色深黑、轮廓简洁，细肩带从肩部向背部延伸，背部线条清晰。画面下部偏左到中部，她双手抱着一束玫瑰花，花束体积较大，主要由橙色、杏色、粉色和浅桃色玫瑰组成，花瓣层层卷曲，边缘被阳光照亮，绿色叶片和长花茎从花束下方垂出，花束与黑色裙装形成鲜明色彩对比。右侧背景是一条被阳光照亮的城市街道，地面呈暖灰与金黄色调，远处建筑、街边设施和一个模糊的红色圆形交通标志位于右下远景，均因焦外虚化而只保留色块和轮廓。整张照片采用暖色胶片感处理，带有细腻颗粒、柔和对比和明显逆光边缘光，人物位于视觉焦点，背景报刊亭、花藤、街道和阳光共同营造出浪漫、明亮、都市漫步式的氛围。",
               "size": "1024x1024",
               "n": 1,
@@ -208,13 +206,62 @@
           --header 'Content-Type: application/json' \
           --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
           --data '{
-              "model": "qwen-image-3.0-pro",
+              "model": "qwen-image-3.5",
               "prompt": "帮我生成一张充满高级感的都市风格女性写真，画面中人物完美保留输入图片中这位年轻女性的面部特征与一头柔顺的黑色长发。人物脱下原本的米色针织上衣，换上一套彰显高雅气质的都市职场穿搭，身穿一件质感垂顺的香槟色真丝衬衫，外搭一件剪裁利落的深灰色休闲西装外套，下身搭配同色系的高腰阔腿裤，整体造型既干练又富有女人味。场景设定在一家装修现代简约的高端咖啡店内，背景是通透的落地玻璃窗，窗外隐约可见繁华的城市街景，室内摆放着深色实木长桌和舒适的皮质座椅，桌面上放置着一台打开的银色笔记本电脑、一份文件和一杯热气腾腾的美式咖啡。人物呈现出慵懒而放松的办公姿态，身体微微后仰倚靠在椅背上，一只手臂自然搭在扶手上，另一只手轻轻握着咖啡杯置于桌边，头部微侧，眼神清澈从容且带有一丝慵懒地直视镜头，嘴角挂着一抹优雅自信的微笑。人物化着精致得体的正式场合妆容，底妆清透干净，眉眼线条清晰利落，唇部涂抹着显气色的豆沙色口红，展现出成熟知性的魅力。光线采用午后柔和的自然光，从侧面透过落地窗洒入，在人物的面部轮廓和衣物褶皱上留下细腻的光影过渡，背景呈现自然的景深虚化效果，色彩以大地色、灰色和暖白色为主调，营造出宁静、高级且充满故事感的都市办公氛围，构图采用经典的竖幅七分身人像视角，人物位于画面视觉中心略偏右，比例协调，画质清晰细腻。",
               "image": "https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/yBRq1ZPYEaXdyOdv/img/33a80a19-7ac7-4c64-b0fa-7d685b7046a0.png",
               "size": "1024x1024",
               "n": 1,
               "prompt_extend": true
           }'
+          ```
+
+          ```bash 持续编辑 expandable
+          # 需要 Bash 和 jq。
+          (
+          set -eo pipefail
+
+          edit() {
+            jq -n --arg image "$1" --arg prompt "$2" '
+              {
+                model: "qwen-image-3.5",
+                image: $image,
+                prompt: $prompt,
+                size: "1536x1920",
+                prompt_extend: true,
+                prompt_extend_mode: "agent",
+                consistent_edit: true
+              }' |
+            curl -sS --max-time 600 "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/images/generations" \
+              -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+              -H "Content-Type: application/json" \
+              --data-binary @- |
+            jq -er '.data[0].url // error(.error.message // .message // "No image URL")'
+          }
+
+          # 第一轮：将日场海报改为夜场海报。
+          original_url="https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/images/6a4b3c2d1e0f8acc.png"
+          night_prompt="为同一场云上书市制作夜场版。\
+          右上印章里的“日场”改成“夜场”。\
+          票根三栏从左到右依次改成“18:00”“诗歌朗读”、\
+          “19:30”“灯影剧场”、\
+          “21:00”“星空夜谈”，仍然上排是时间，\
+          下排是活动名称。标题、副标题和日期保持不变，\
+          保留票根的浅色纸张、齿孔和分栏线。\
+          把白天的云海变成深蓝星夜，\
+          在右侧钟楼后方升起一轮淡金色圆月。\
+          书摊之间挂起成串暖黄小灯，书页间飞出金色萤火虫。\
+          让热气球从内部透出暖光。保留书本、热气球、黄色电车、\
+          钟楼和白色折纸鸟的位置与比例，\
+          确保深色天空上标题清晰。"
+          night_url=$(edit "$original_url" "$night_prompt")
+          printf '%s\n' "$night_url"
+
+          # 第二轮：用第一轮返回的图片，只修改印章底色。
+          stamp_prompt="只把右上角印章的底色改成青绿色。保留印章文字、夜空、\
+          标题、日期和三栏日程，其他区域不变。"
+          final_url=$(edit "$night_url" "$stamp_prompt")
+          printf '%s\n' "$final_url"
+          )
           ```
         </CodeGroup>
       </td>
@@ -258,7 +305,7 @@
 
         <Accordion title="属性" defaultOpen>
           <Tabs>
-            <Tab title="qwen-image-3.0 系列">
+            <Tab title="Qwen-Image 3.5 / 3.0">
               <strong>output\_width</strong> `integer`
 
               最终输出图片的宽度（像素）。
@@ -269,7 +316,7 @@
 
               <strong>input\_image\_count</strong> `integer`
 
-              用户请求中输入图片的数量。文生图（T2I）时为0，图生图（I2I）按实际输入图片数返回。
+              本轮请求中用户传入的图像数量。文生图时为 0。使用 Qwen-Image 3.5 时，回传的上一轮图像计入本轮输入，改写时检索的图像不计入。
 
               <strong>input\_image\_type</strong> `string`
 
@@ -333,7 +380,7 @@
             图像URL仅保留24小时，超时后会被自动清除。请您务必及时保存生成的图像。
 
             <CodeGroup>
-              ```json qwen-image-3.0 系列
+              ```json Qwen-Image 3.5 / 3.0
               {
                   "created": 1788339600,
                   "data": [
@@ -414,7 +461,7 @@ pip install -U openai
   )
 
   response = client.images.generate(
-      model="qwen-image-3.0-pro",
+      model="qwen-image-3.5",
       prompt="画面是一张竖幅户外人像摄影，整体从上到下呈现温暖的午后街景氛围。顶部左侧到上方大面积被深绿色藤蔓和橙色小花覆盖，花叶从建筑檐口自然垂落，受阳光照射的叶片呈黄绿色高光，阴影处则偏深绿，形成浓密而柔和的背景层次。左上至中上区域是一块深蓝色横向招牌，招牌表面较暗、略带磨砂质感，上面以白色哥特体大字写着 Il Messaggero，文字位于画面左侧偏上，部分被前景花叶轻微遮挡，字体高对比、带装饰性尖角和粗细变化。招牌下方是报刊亭或书报摊的玻璃展示窗，黑色金属框架将橱窗分隔成多个矩形区域，内部陈列着许多报纸、杂志和书刊封面，但大多因景深虚化和光线反射而难以辨读，形成浅色纸张与深色边框交错的背景纹理。画面右上方是强烈的逆光区域，阳光从街道尽头照入，背景建筑被虚化成米灰色块面，边缘柔和，呈现明显的浅景深效果。画面中部偏右是一名年轻成年女性的半身至膝上人像，她回头面向镜头微笑，身体略向右转，肩背朝向观者，姿态自然放松。她有长而浓密的黑色波浪卷发，发丝被逆光勾勒出金色轮廓光，发梢在右侧向外散开，显得轻盈蓬松。她肤色白皙，脸型柔和偏鹅蛋形，眉形细致，眼睛明亮，眼妆清透，睫毛明显，面部带有自然高光，唇部为柔和珊瑚红色，笑容露齿，表情亲切明朗。她佩戴小巧耳饰，身穿黑色细肩带露背连衣裙，面料颜色深黑、轮廓简洁，细肩带从肩部向背部延伸，背部线条清晰。画面下部偏左到中部，她双手抱着一束玫瑰花，花束体积较大，主要由橙色、杏色、粉色和浅桃色玫瑰组成，花瓣层层卷曲，边缘被阳光照亮，绿色叶片和长花茎从花束下方垂出，花束与黑色裙装形成鲜明色彩对比。右侧背景是一条被阳光照亮的城市街道，地面呈暖灰与金黄色调，远处建筑、街边设施和一个模糊的红色圆形交通标志位于右下远景，均因焦外虚化而只保留色块和轮廓。整张照片采用暖色胶片感处理，带有细腻颗粒、柔和对比和明显逆光边缘光，人物位于视觉焦点，背景报刊亭、花藤、街道和阳光共同营造出浪漫、明亮、都市漫步式的氛围。",
       size="1024x1024",
       n=1,
@@ -423,7 +470,6 @@ pip install -U openai
 
   for item in response.data:
       print(item.url)
-  print(f"request_id: {response._request_id}")
   ```
 
   ```python 图生图 expandable
@@ -437,7 +483,7 @@ pip install -U openai
   )
 
   response = client.images.generate(
-      model="qwen-image-3.0-pro",
+      model="qwen-image-3.5",
       prompt="帮我生成一张充满高级感的都市风格女性写真，画面中人物完美保留输入图片中这位年轻女性的面部特征与一头柔顺的黑色长发。人物换上一套彰显高雅气质的都市职场穿搭，场景设定在一家装修现代简约的高端咖啡店内。",
       size="1024x1024",
       n=1,
@@ -452,12 +498,11 @@ pip install -U openai
 
   for item in response.data:
       print(item.url)
-  print(f"request_id: {response._request_id}")
   ```
 
-  ```python 读取request_id expandable
+  ```python 持续编辑 expandable
   import os
-  from openai import OpenAI, APIStatusError
+  from openai import OpenAI
 
   client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
@@ -465,16 +510,47 @@ pip install -U openai
       timeout=600.0,
   )
 
-  try:
+  def edit(image_url, prompt):
       response = client.images.generate(
-          model="qwen-image-3.0-pro",
-          prompt="画面是一张竖幅户外人像摄影，整体从上到下呈现温暖的午后街景氛围。",
+          model="qwen-image-3.5",
+          prompt=prompt,
+          size="1536x1920",
+          extra_body={
+              "image": image_url,
+              "prompt_extend": True,
+              "prompt_extend_mode": "agent",
+              "consistent_edit": True,
+          },
       )
-      print(response.data[0].url)
-  except APIStatusError as exc:
-      print(f"status_code: {exc.status_code}")
-      print(f"request_id: {exc.request_id}")
-      print(exc)
+      return response.data[0].url
+
+  # 第一轮：将日场海报改为夜场海报。
+  original_url = "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/images/6a4b3c2d1e0f8acc.png"
+  night_prompt = (
+      "为同一场云上书市制作夜场版。"
+      "右上印章里的“日场”改成“夜场”。"
+      "票根三栏从左到右依次改成“18:00”“诗歌朗读”、"
+      "“19:30”“灯影剧场”、"
+      "“21:00”“星空夜谈”，仍然上排是时间，"
+      "下排是活动名称。标题、副标题和日期保持不变，"
+      "保留票根的浅色纸张、齿孔和分栏线。"
+      "把白天的云海变成深蓝星夜，"
+      "在右侧钟楼后方升起一轮淡金色圆月。"
+      "书摊之间挂起成串暖黄小灯，书页间飞出金色萤火虫。"
+      "让热气球从内部透出暖光。保留书本、热气球、黄色电车、"
+      "钟楼和白色折纸鸟的位置与比例，"
+      "确保深色天空上标题清晰。"
+  )
+  night_url = edit(original_url, night_prompt)
+  print(night_url)
+
+  # 第二轮：用第一轮返回的图片，只修改印章底色。
+  stamp_prompt = (
+      "只把右上角印章的底色改成青绿色。保留印章文字、夜空、"
+      "标题、日期和三栏日程，其他区域不变。"
+  )
+  final_url = edit(night_url, stamp_prompt)
+  print(final_url)
   ```
 </CodeGroup>
 
@@ -508,8 +584,6 @@ pip install -U openai
   </Tab>
 </Tabs>
 
-调用时请将`{WorkspaceId}`替换为真实的[业务空间ID](regions.md#h2_migrate_domain)。
-
 <table bordertype="no-border" style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
   <colgroup>
     <col style={{ width: "50%" }} />
@@ -536,7 +610,7 @@ pip install -U openai
 
         <strong>model</strong> `string` <strong>（必选）</strong>
 
-        模型名称，可选值为`qwen-image-3.0-pro`、`qwen-image-3.0`、`qwen-image-2.1-pro`和`qwen-image-2.1-turbo`。
+        模型名称。可选值为 qwen-image-3.5、qwen-image-3.0-pro、qwen-image-3.0、qwen-image-2.1-pro 和 qwen-image-2.1-turbo。
 
         <strong>input</strong> `object` <strong>（必选）</strong>
 
@@ -545,7 +619,7 @@ pip install -U openai
         <Accordion title="属性" defaultOpen>
           <strong>messages</strong> `array` <strong>（必选）</strong>
 
-          请求内容数组。<strong>当前仅支持单轮对话</strong>，因此数组内<strong>有且只有一个对象</strong>，该对象包含`role`和`content`两个属性。
+          消息数组。每次请求必须包含且仅包含一条 `user` 消息。持续编辑时，在该消息的 `content` 中传入上一轮输出的图片和本轮编辑指令。
 
           <Accordion title="属性" defaultOpen>
             <strong>role</strong>`string` <strong>（必选）</strong>
@@ -557,12 +631,12 @@ pip install -U openai
             消息内容数组，根据使用场景有不同的组合方式：
 
             - <strong>文生图（T2I）</strong>：仅包含一个`{"text": "..."}`对象。
-            - <strong>图生图（I2I）</strong>：qwen-image-2.1系列包含1-10个`{"image": "..."}`对象，qwen-image-3.0系列包含1-3个，以及1个`{"text": "..."}`对象。
+            - <strong>图生图（I2I）</strong>：传入 1 个 `{"text": "..."}` 对象和至少 1 个 `{"image": "..."}` 对象。Qwen-Image 3.5 和 2.1 系列支持 1～10 张参考图，3.0 系列支持 1～3 张。
 
             <Accordion title="属性" defaultOpen>
               <strong>image</strong> `string` （可选）
 
-              输入图像的 URL 或 Base64 编码数据。I2I场景下，qwen-image-2.1系列支持传入1-10张图像，qwen-image-3.0系列支持传入1-3张图像。多图输入时，按照数组顺序定义图像顺序。
+              输入图像的 URL 或 Base64 编码数据。多图输入时，提示词中的图像序号对应数组中的顺序。
 
               <strong>图像要求：</strong>
 
@@ -592,31 +666,43 @@ pip install -U openai
         <Accordion title="属性" defaultOpen>
           <strong>response\_format</strong> `string` （可选）
 
-          输出图像的返回格式。默认值为 `url`，可选值：
+          图像的返回格式。默认值为 `url`。
 
           - `url`：通过 `output.choices[].message.content[].image` 返回图像临时签名 URL。
           - `b64_json`：通过 `output.choices[].message.content[].image` 返回图像的 Data URL，包含 MIME 类型和 Base64 编码数据，不返回图像临时签名 URL。
 
-          `b64_json` 仅支持 `qwen-image-3.0`、`qwen-image-3.0-pro`、`qwen-image-2.1-pro` 和 `qwen-image-2.1-turbo` 的同步调用。异步调用设置 `parameters.response_format="b64_json"` 时，任务失败，错误码为 `InvalidParameter`。
+          当 `response_format` 为 `b64_json` 时，`n` 只能为 `1`。异步调用仅支持 `url`，设置 `parameters.response_format="b64_json"` 会导致请求失败，错误码为 `InvalidParameter`。
 
           <strong>prompt\_extend</strong> `boolean` （可选）
 
-          是否开启提示词智能改写，默认值为 `true`（建议开启）。开启后，模型会按照`prompt_extend_mode`指定的方式优化正向提示词，对描述较简单的提示词效果提升明显。
+          是否开启提示词智能改写。默认值为 `true`（推荐）。开启后，模型按 `prompt_extend_mode` 指定的方式优化提示词，对简短的提示词效果更明显。
 
           <strong>prompt\_extend\_mode</strong> `string` （可选）
 
-          提示词改写方式，默认值为`direct`。可选值：
+          提示词改写方式。仅在 `prompt_extend=true` 时生效。Qwen-Image 3.5 默认为 `agent`，Qwen-Image 3.0 和 2.1 系列默认为 `direct`。
 
-          - `direct`：直接提示词增强（DPE），适用于大多数场景。T2I和I2I均支持。
-          - `agent`：智能体提示词增强（APE），提供更精细的改写效果。仅支持文生图（T2I），图生图（I2I）场景传入`agent`将返回400错误。
+          - `direct`：直接提示词增强（DPE）。支持文生图和图像编辑，适用于大多数场景。
+          - `agent`：智能体提示词增强（APE）。Qwen-Image 3.5 支持文生图和图像编辑。Qwen-Image 3.0 和 2.1 系列仅支持文生图，编辑图像时传入 `agent` 会返回 HTTP 400 错误。
 
           <strong>enable\_thinking</strong> `boolean` （可选）
 
-          是否开启思考模式，默认值为`true`。开启时，模型将增强推理能力以提升出图质量，但会增加生成耗时。仅在 prompt\_extend=true 时生效，适用于 Direct T2I、Direct I2I 和 Agent T2I，I2I Agent 暂不支持。
+          是否在改写提示词时开启思考。默认值为 `true`。仅在 `prompt_extend=true` 时生效。开启后可提升图像质量，但会增加生成耗时。
+
+          <strong>consistent\_edit</strong> `boolean` （可选）
+
+          是否开启持续编辑。仅适用于 Qwen-Image 3.5 的图像编辑。默认值为 `false`。仅接受布尔值 `true` 和 `false`。该参数与 `force_rgba` 互斥。开启持续编辑时，请使用 RGB 参考图，并避免在提示词中要求透明背景。
+
+          设为 `true` 时，必须传入参考图。模型会尽量保留未指定修改的区域。若要继续编辑，请将上一轮的输出图像作为本轮的参考图。
+
+          传入多张参考图时，模型以提示词改写后排序的第一张为底图。若要指定底图，建议只传入一张参考图。
+
+          <strong>force\_rgba</strong> `boolean` （可选）
+
+          是否强制输出带透明通道的 RGBA 图像。仅适用于 Qwen-Image 3.5，默认值为 `false`。设为 `true` 时，即使关闭提示词改写，也会输出 RGBA 图像。该参数与 `consistent_edit` 互斥。
 
           <strong>n</strong> `integer` （可选）
 
-          输出图像的数量，支持输出1-6张图片，默认值为1。
+          输出图像的数量。取值范围为 `1`～`6`，默认值为 `1`。必须传入整数，传入字符串（如 `"1"`）会返回 HTTP 400 错误。当 `response_format` 为 `b64_json` 时，`n` 只能为 `1`。
 
           <strong>size</strong> `string` （可选）
 
@@ -627,15 +713,15 @@ pip install -U openai
 
           <strong>negative\_prompt</strong> `string` （可选）
 
-          反向提示词，用来描述不希望在画面中看到的内容，可以对画面进行限制。仅 qwen-image-3.0 系列支持此参数。
+          反向提示词，用于描述不希望出现在图像中的内容。仅 Qwen-Image 3.0 系列支持。
 
-          <strong>seed</strong> `integer`（可选）
+          <strong>seed</strong> `integer` （可选）
 
-          随机数种子，取值范围为`[0, 2147483647]`，未传入时，服务会随机选择种子。固定种子可使生成结果相对稳定。
+          随机数种子。取值范围为 `0`～`2147483647`，不传时随机生成。固定种子可使生成结果相对稳定。
 
           <strong>watermark</strong> `boolean` （可选）
 
-          是否添加水印，默认值为 `false`。
+          是否添加可见水印。默认值为 `false`。
         </Accordion>
       </td>
 
@@ -646,7 +732,7 @@ pip install -U openai
           --header 'Content-Type: application/json' \
           --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
           --data '{
-              "model": "qwen-image-3.0-pro",
+              "model": "qwen-image-3.5",
               "input": {
                   "messages": [
                       {
@@ -670,7 +756,7 @@ pip install -U openai
           --header 'Content-Type: application/json' \
           --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
           --data '{
-              "model": "qwen-image-3.0-pro",
+              "model": "qwen-image-3.5",
               "input": {
                   "messages": [
                       {
@@ -690,6 +776,62 @@ pip install -U openai
                   "prompt_extend": true
               }
           }'
+          ```
+
+          ```bash 持续编辑 expandable
+          # 需要 Bash 和 jq。
+          (
+          set -eo pipefail
+
+          edit() {
+            jq -n --arg image "$1" --arg prompt "$2" '
+              {
+                model: "qwen-image-3.5",
+                input: {
+                  messages: [{
+                    role: "user",
+                    content: [{image: $image}, {text: $prompt}]
+                  }]
+                },
+                parameters: {
+                  size: "1536*1920",
+                  prompt_extend: true,
+                  prompt_extend_mode: "agent",
+                  consistent_edit: true
+                }
+              }' |
+            curl -sS --max-time 600 "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation" \
+              -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+              -H "Content-Type: application/json" \
+              --data-binary @- |
+            jq -er 'first(.output.choices[]?.message.content[]? | .image // empty)
+                // error(.message // "No image URL")'
+          }
+
+          # 第一轮：将日场海报改为夜场海报。
+          original_url="https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/images/6a4b3c2d1e0f8acc.png"
+          night_prompt="为同一场云上书市制作夜场版。\
+          右上印章里的“日场”改成“夜场”。\
+          票根三栏从左到右依次改成“18:00”“诗歌朗读”、\
+          “19:30”“灯影剧场”、\
+          “21:00”“星空夜谈”，仍然上排是时间，\
+          下排是活动名称。标题、副标题和日期保持不变，\
+          保留票根的浅色纸张、齿孔和分栏线。\
+          把白天的云海变成深蓝星夜，\
+          在右侧钟楼后方升起一轮淡金色圆月。\
+          书摊之间挂起成串暖黄小灯，书页间飞出金色萤火虫。\
+          让热气球从内部透出暖光。保留书本、热气球、黄色电车、\
+          钟楼和白色折纸鸟的位置与比例，\
+          确保深色天空上标题清晰。"
+          night_url=$(edit "$original_url" "$night_prompt")
+          printf '%s\n' "$night_url"
+
+          # 第二轮：用第一轮返回的图片，只修改印章底色。
+          stamp_prompt="只把右上角印章的底色改成青绿色。保留印章文字、夜空、\
+          标题、日期和三栏日程，其他区域不变。"
+          final_url=$(edit "$night_url" "$stamp_prompt")
+          printf '%s\n' "$final_url"
+          )
           ```
         </CodeGroup>
       </td>
@@ -757,7 +899,7 @@ pip install -U openai
 
         <Accordion title="属性" defaultOpen>
           <Tabs>
-            <Tab title="qwen-image-3.0 系列">
+            <Tab title="Qwen-Image 3.5 / 3.0">
               <strong>output\_width</strong> `integer`
 
               最终输出图片的宽度（像素）。
@@ -768,7 +910,7 @@ pip install -U openai
 
               <strong>input\_image\_count</strong> `integer`
 
-              用户请求中输入图片的数量。文生图（T2I）时为0，图生图（I2I）按实际输入图片数返回。
+              本轮请求中用户传入的图像数量。文生图时为 0。使用 Qwen-Image 3.5 时，回传的上一轮图像计入本轮输入，改写时检索的图像不计入。
 
               <strong>input\_image\_type</strong> `string`
 
@@ -818,7 +960,7 @@ pip install -U openai
             任务数据（如任务状态、图像URL等）仅保留24小时，超时后会被自动清除。请您务必及时保存生成的图像。
 
             <CodeGroup>
-              ```json qwen-image-3.0 系列
+              ```json Qwen-Image 3.5 / 3.0
               {
                   "output": {
                       "choices": [
@@ -894,7 +1036,7 @@ pip install -U openai
 
 ### SDK调用 <span id="6740266-sdk-title" />
 
-以下以图生图/图像编辑（I2I）为示例，展示Python和Java SDK的调用方式。
+先[安装 DashScope SDK](https://help.aliyun.com/zh/model-studio/install-sdk)。以下示例使用 Python 和 Java SDK 编辑图像。
 
 <CodeGroup dropdown>
   ```python Python expandable
@@ -922,7 +1064,7 @@ pip install -U openai
 
   response = MultiModalConversation.call(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      model="qwen-image-3.0-pro",
+      model="qwen-image-3.5",
       messages=[{
           "role": "user",
           "content": [
@@ -976,7 +1118,7 @@ pip install -U openai
               .build();
           MultiModalConversationParam param = MultiModalConversationParam.builder()
               .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-              .model("qwen-image-3.0-pro")
+              .model("qwen-image-3.5")
               .messages(Arrays.asList(userMessage))
               .parameter("prompt_extend", true)
               .build();
@@ -1017,11 +1159,7 @@ pip install -U openai
 
 ## DashScope异步调用 <span id="6740266-async-title" />
 
-千问-图像生成与编辑模型除了支持上文的同步调用外，还支持异步调用。异步接口与同步接口共用相同的请求参数结构，仅需在请求头中增加`X-DashScope-Async: enable`，服务受理后返回任务ID（`task_id`），再通过任务ID轮询查询接口获取最终结果。
-
-<Tip>
-  异步接口的请求地址与同步接口不同，请使用本节给出的Endpoint，不要沿用同步接口地址。
-</Tip>
+异步调用与同步调用的请求体结构相同。请使用步骤 1 中的异步请求地址提交任务，并添加请求头 `X-DashScope-Async: enable`。异步调用仅支持通过 URL 返回图片。
 
 ### HTTP调用 <span id="6740266-async-http-title" />
 
@@ -1092,7 +1230,7 @@ pip install -U openai
 
         <strong>model</strong> `string` <strong>（必选）</strong>
 
-        模型名称，可选值为`qwen-image-3.0-pro`、`qwen-image-3.0`、`qwen-image-2.1-pro`和`qwen-image-2.1-turbo`。
+        模型名称。可选值为 qwen-image-3.5、qwen-image-3.0-pro、qwen-image-3.0、qwen-image-2.1-pro 和 qwen-image-2.1-turbo。
 
         <strong>input</strong> `object` <strong>（必选）</strong>
 
@@ -1101,7 +1239,7 @@ pip install -U openai
         <Accordion title="属性" defaultOpen>
           <strong>messages</strong> `array` <strong>（必选）</strong>
 
-          请求内容数组。<strong>当前仅支持单轮对话</strong>，因此数组内<strong>有且只有一个对象</strong>，该对象包含`role`和`content`两个属性。
+          消息数组。每次请求必须包含且仅包含一条 `user` 消息。持续编辑时，在该消息的 `content` 中传入上一轮输出的图片和本轮编辑指令。
 
           <Accordion title="属性" defaultOpen>
             <strong>role</strong>`string` <strong>（必选）</strong>
@@ -1113,12 +1251,12 @@ pip install -U openai
             消息内容数组，根据使用场景有不同的组合方式：
 
             - <strong>文生图（T2I）</strong>：仅包含一个`{"text": "..."}`对象。
-            - <strong>图生图（I2I）</strong>：qwen-image-2.1系列包含1-10个`{"image": "..."}`对象，qwen-image-3.0系列包含1-3个，以及1个`{"text": "..."}`对象。
+            - <strong>图生图（I2I）</strong>：传入 1 个 `{"text": "..."}` 对象和至少 1 个 `{"image": "..."}` 对象。Qwen-Image 3.5 和 2.1 系列支持 1～10 张参考图，3.0 系列支持 1～3 张。
 
             <Accordion title="属性" defaultOpen>
               <strong>image</strong> `string` （可选）
 
-              输入图像的 URL 或 Base64 编码数据。I2I场景下，qwen-image-2.1系列支持传入1-10张图像，qwen-image-3.0系列支持传入1-3张图像。多图输入时，按照数组顺序定义图像顺序。
+              输入图像的 URL 或 Base64 编码数据。多图输入时，提示词中的图像序号对应数组中的顺序。
 
               <strong>图像要求：</strong>
 
@@ -1148,22 +1286,34 @@ pip install -U openai
         <Accordion title="属性" defaultOpen>
           <strong>prompt\_extend</strong> `boolean` （可选）
 
-          是否开启提示词智能改写，默认值为 `true`（建议开启）。开启后，模型会按照`prompt_extend_mode`指定的方式优化正向提示词，对描述较简单的提示词效果提升明显。
+          是否开启提示词智能改写。默认值为 `true`（推荐）。开启后，模型按 `prompt_extend_mode` 指定的方式优化提示词，对简短的提示词效果更明显。
 
           <strong>prompt\_extend\_mode</strong> `string` （可选）
 
-          提示词改写方式，默认值为`direct`。可选值：
+          提示词改写方式。仅在 `prompt_extend=true` 时生效。Qwen-Image 3.5 默认为 `agent`，Qwen-Image 3.0 和 2.1 系列默认为 `direct`。
 
-          - `direct`：直接提示词增强（DPE），适用于大多数场景。T2I和I2I均支持。
-          - `agent`：智能体提示词增强（APE），提供更精细的改写效果。仅支持文生图（T2I），图生图（I2I）场景传入`agent`将返回400错误。
+          - `direct`：直接提示词增强（DPE）。支持文生图和图像编辑，适用于大多数场景。
+          - `agent`：智能体提示词增强（APE）。Qwen-Image 3.5 支持文生图和图像编辑。Qwen-Image 3.0 和 2.1 系列仅支持文生图，编辑图像时传入 `agent` 会返回 HTTP 400 错误。
 
           <strong>enable\_thinking</strong> `boolean` （可选）
 
-          是否开启思考模式，默认值为`true`。开启时，模型将增强推理能力以提升出图质量，但会增加生成耗时。仅在 prompt\_extend=true 时生效，适用于 Direct T2I、Direct I2I 和 Agent T2I，I2I Agent 暂不支持。
+          是否在改写提示词时开启思考。默认值为 `true`。仅在 `prompt_extend=true` 时生效。开启后可提升图像质量，但会增加生成耗时。
+
+          <strong>consistent\_edit</strong> `boolean` （可选）
+
+          是否开启持续编辑。仅适用于 Qwen-Image 3.5 的图像编辑。默认值为 `false`。仅接受布尔值 `true` 和 `false`。该参数与 `force_rgba` 互斥。开启持续编辑时，请使用 RGB 参考图，并避免在提示词中要求透明背景。
+
+          设为 `true` 时，必须传入参考图。模型会尽量保留未指定修改的区域。若要继续编辑，请将上一轮的输出图像作为本轮的参考图。
+
+          传入多张参考图时，模型以提示词改写后排序的第一张为底图。若要指定底图，建议只传入一张参考图。
+
+          <strong>force\_rgba</strong> `boolean` （可选）
+
+          是否强制输出带透明通道的 RGBA 图像。仅适用于 Qwen-Image 3.5，默认值为 `false`。设为 `true` 时，即使关闭提示词改写，也会输出 RGBA 图像。该参数与 `consistent_edit` 互斥。
 
           <strong>n</strong> `integer` （可选）
 
-          输出图像的数量，支持输出1-6张图片，默认值为1。
+          输出图像的数量。取值范围为 `1`～`6`，默认值为 `1`。必须传入整数，传入字符串（如 `"1"`）会返回 HTTP 400 错误。
 
           <strong>size</strong> `string` （可选）
 
@@ -1174,15 +1324,15 @@ pip install -U openai
 
           <strong>negative\_prompt</strong> `string` （可选）
 
-          反向提示词，用来描述不希望在画面中看到的内容，可以对画面进行限制。仅 qwen-image-3.0 系列支持此参数。
+          反向提示词，用于描述不希望出现在图像中的内容。仅 Qwen-Image 3.0 系列支持。
 
-          <strong>seed</strong> `integer`（可选）
+          <strong>seed</strong> `integer` （可选）
 
-          随机数种子，取值范围为`[0, 2147483647]`，未传入时，服务会随机选择种子。固定种子可使生成结果相对稳定。
+          随机数种子。取值范围为 `0`～`2147483647`，不传时随机生成。固定种子可使生成结果相对稳定。
 
           <strong>watermark</strong> `boolean` （可选）
 
-          是否添加水印，默认值为 `false`。
+          是否添加可见水印。默认值为 `false`。
         </Accordion>
       </td>
 
@@ -1194,7 +1344,7 @@ pip install -U openai
           --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
           --header 'X-DashScope-Async: enable' \
           --data '{
-              "model": "qwen-image-3.0-pro",
+              "model": "qwen-image-3.5",
               "input": {
                   "messages": [
                       {
@@ -1219,7 +1369,7 @@ pip install -U openai
           --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
           --header 'X-DashScope-Async: enable' \
           --data '{
-              "model": "qwen-image-3.0-pro",
+              "model": "qwen-image-3.5",
               "input": {
                   "messages": [
                       {
@@ -1239,6 +1389,86 @@ pip install -U openai
                   "prompt_extend": true
               }
           }'
+          ```
+
+          ```bash 持续编辑 expandable
+          # 需要 Bash 和 jq。
+          (
+          set -eo pipefail
+
+          edit() {
+            local task_id result status i
+            task_id=$(
+              jq -n --arg image "$1" --arg prompt "$2" '
+                  {
+                    model: "qwen-image-3.5",
+                    input: {
+                      messages: [{
+                        role: "user",
+                        content: [{image: $image}, {text: $prompt}]
+                      }]
+                    },
+                    parameters: {
+                      size: "1536*1920",
+                      prompt_extend: true,
+                      prompt_extend_mode: "agent",
+                      consistent_edit: true
+                    }
+                  }' |
+                curl -sS --max-time 600 "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/image-generation/generation" \
+                  -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+                  -H "Content-Type: application/json" \
+                  -H "X-DashScope-Async: enable" \
+                  --data-binary @- |
+              jq -er '.output.task_id // error(.message // "No task ID")'
+            ) || return 1
+
+            for ((i = 0; i < 120; i++)); do
+              sleep 5
+              result=$(curl -sS --max-time 30 "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/tasks/$task_id" \
+                -H "Authorization: Bearer $DASHSCOPE_API_KEY") || return 1
+              status=$(jq -er '.output.task_status // error(.message)' <<< "$result") || return 1
+              case "$status" in
+                SUCCEEDED)
+                  jq -er 'first(.output.choices[]?.message.content[]? | .image // empty)
+                    // error(.message // "No image URL")' <<< "$result"
+                  return
+                  ;;
+                PENDING|RUNNING) continue ;;
+                *)
+                  jq -r '.output.message // .message // .output.task_status' <<< "$result" >&2
+                  return 1
+                  ;;
+              esac
+            done
+            echo "Task timed out: $task_id" >&2
+            return 1
+          }
+
+          # 第一轮：将日场海报改为夜场海报。
+          original_url="https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/images/6a4b3c2d1e0f8acc.png"
+          night_prompt="为同一场云上书市制作夜场版。\
+          右上印章里的“日场”改成“夜场”。\
+          票根三栏从左到右依次改成“18:00”“诗歌朗读”、\
+          “19:30”“灯影剧场”、\
+          “21:00”“星空夜谈”，仍然上排是时间，\
+          下排是活动名称。标题、副标题和日期保持不变，\
+          保留票根的浅色纸张、齿孔和分栏线。\
+          把白天的云海变成深蓝星夜，\
+          在右侧钟楼后方升起一轮淡金色圆月。\
+          书摊之间挂起成串暖黄小灯，书页间飞出金色萤火虫。\
+          让热气球从内部透出暖光。保留书本、热气球、黄色电车、\
+          钟楼和白色折纸鸟的位置与比例，\
+          确保深色天空上标题清晰。"
+          night_url=$(edit "$original_url" "$night_prompt")
+          printf '%s\n' "$night_url"
+
+          # 第二轮：用第一轮返回的图片，只修改印章底色。
+          stamp_prompt="只把右上角印章的底色改成青绿色。保留印章文字、夜空、\
+          标题、日期和三栏日程，其他区域不变。"
+          final_url=$(edit "$night_url" "$stamp_prompt")
+          printf '%s\n' "$final_url"
+          )
           ```
         </CodeGroup>
       </td>
@@ -1381,7 +1611,7 @@ pip install -U openai
       <td>
         <Tabs>
           <Tab title="查询任务结果">
-            将`{task_id}`完整替换为上一步接口返回的`task_id`的值。`task_id`查询有效期为24小时，并请将`{WorkspaceId}`替换为真实的[业务空间ID](/zh/model-studio/regions#h2_migrate_domain)。
+            将 `{task_id}` 替换为上一步返回的 `task_id`。任务 ID 的查询有效期为 24 小时。
 
             ```bash
             curl -X GET https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/tasks/{task_id} \
@@ -1481,7 +1711,7 @@ pip install -U openai
 
         <Accordion title="属性" defaultOpen>
           <Tabs>
-            <Tab title="qwen-image-3.0 系列">
+            <Tab title="Qwen-Image 3.5 / 3.0">
               <strong>output\_width</strong> `integer`
 
               最终输出图片的宽度（像素）。
@@ -1492,7 +1722,7 @@ pip install -U openai
 
               <strong>input\_image\_count</strong> `integer`
 
-              用户请求中输入图片的数量。文生图（T2I）时为0，图生图（I2I）按实际输入图片数返回。
+              本轮请求中用户传入的图像数量。文生图时为 0。使用 Qwen-Image 3.5 时，回传的上一轮图像计入本轮输入，改写时检索的图像不计入。
 
               <strong>input\_image\_type</strong> `string`
 
@@ -1542,7 +1772,7 @@ pip install -U openai
             任务数据（如任务状态、图像URL等）仅保留24小时，超时后会被自动清除。请您务必及时保存生成的图像。
 
             <CodeGroup>
-              ```json qwen-image-3.0 系列
+              ```json Qwen-Image 3.5 / 3.0
               {
                   "output": {
                       "task_id": "17d7d840-82b9-485b-a954-724d06bc88d2",
@@ -1635,6 +1865,10 @@ pip install -U openai
 </table>
 
 ## 常见问题 <span id="faq-image-background" />
+
+### 如何用 OpenAI 兼容接口生成带透明通道的图片？
+
+使用 Qwen-Image 3.5 时，在请求体顶层设置 `force_rgba=true`，并在提示词中说明哪些区域需要透明。请勿同时开启 `consistent_edit`。
 
 ### Qwen-Image 3.0 和 2.1 系列的 OpenAI 兼容接口支持 `background` 参数吗？
 

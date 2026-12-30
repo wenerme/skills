@@ -573,6 +573,11 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/messages-count-tokens-ap
 
 **input_tokens** `integer` | 输入消息对应的 token 数
 
+<span id="error-codes"></span>
+## 错误码
+
+统一错误码见 [错误码](https://ark.volcengine.com/docs/error-codes)。
+
 
 ## 代码示例
 

@@ -17,6 +17,8 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/responses-api-structured
 * 输出可靠：输出结构符合预期数据类型，包括字段层级、名称、类型、顺序等，避免必要字段缺失或枚举值幻觉。
 * 使用简单：通过 API 字段定义输出格式，提示词更加简单，无需在提示词中反复强调或使用强约束措辞。
 
+> 调用前请确保已将 API Key 配置为环境变量 `ARK_API_KEY`，获取方式见 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey)，配置详情参见 [环境变量配置指南](https://ark.volcengine.com/docs/environment-variable-configuration-guide)。
+
 > **说明**
 >
 > 该能力尚在 beta 阶段，受资源与平台负载影响，服务可用性可能随访问情况产生波动，请谨慎在生产环境使用。

@@ -15456,27 +15456,27 @@
 
 <Tabs>
   <Tab title="华北2（北京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20.02%" }} /><col style={{ width: "20.02%" }} /><col style={{ width: "20.02%" }} /><col style={{ width: "20.02%" }} /><col style={{ width: "19.92%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出图像分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/张</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>输入输出共10张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>输入输出共10张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20.02%" }} /><col style={{ width: "20.02%" }} /><col style={{ width: "20.02%" }} /><col style={{ width: "20.02%" }} /><col style={{ width: "19.92%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出图像分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.5</p></td><td style={{ verticalAlign: "top" }}><p>1K</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.05元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.08元/张</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>输入和输出合计 10 张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>0.16元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/张</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>输入输出共10张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>输入输出共10张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="美国（弗吉尼亚）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出图像分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出图像分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.5</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1K</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.05元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.08元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>0.16元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="新加坡">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出图像分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.022483元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.299768元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.562065元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.022483元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.224826元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.224826元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出图像分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.5</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>1K</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.058334元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.087501元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>0.175002元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.5</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1K</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.05元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.08元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>0.16元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.022483元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.299768元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.562065元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.022483元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.224826元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.224826元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="德国（法兰克福）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出图像分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出图像分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.5</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1K</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.05元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.08元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>0.16元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="日本（东京）">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出图像分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出图像分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.5</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1K</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.05元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.08元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>0.16元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr></tbody></table>
   </Tab>
 
   <Tab title="中国香港">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出图像分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /><col style={{ width: "20%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出图像分辨率</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输出单价</strong></p></th></tr></thead><tbody><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.5</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1K</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.05元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.08元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2K</p></td><td style={{ verticalAlign: "top" }}><p>0.16元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.25元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.5元/张</p></td></tr><tr><td rowSpan={2} style={{ verticalAlign: "top" }}><p>qwen-image-3.0</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>1k</p></td><td rowSpan={2} style={{ verticalAlign: "top" }}><p>0.02元/张</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>2k</p></td><td style={{ verticalAlign: "top" }}><p>0.18元/张</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 
@@ -16107,6 +16107,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 计费规则：
 
+- qwen-audio-4-asr：仅按输入音频的完整时长（含静音）计费。
 - `qwen-audio-3.1-asr-flash`：按输入和输出 Token 数分别计费。
 - `qwen-audio-3.0-asr-flash`：按输入音频的秒数计费，输出不计费。
 
@@ -16132,6 +16133,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </thead>
 
       <tbody>
+        <tr><td>qwen-audio-4-asr</td><td>0.0002元/秒</td><td>不计费</td><td>36000 秒</td></tr>
         <tr><td>qwen-audio-3.1-asr-flash</td><td>0.8元/百万 Token</td><td>2.7元/百万 Token</td><td>100万 Token</td></tr>
         <tr><td>qwen-audio-3.0-asr-flash</td><td>0.00022元/秒</td><td>不计费</td><td>无</td></tr>
       </tbody>
@@ -16155,8 +16157,31 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </thead>
 
       <tbody>
+        <tr><td>qwen-audio-4-asr</td><td>国际</td><td>0.000219元/秒</td><td>不计费</td></tr>
         <tr><td>qwen-audio-3.1-asr-flash</td><td>国际</td><td>1.094元/百万 Token</td><td>3.427元/百万 Token</td></tr>
         <tr><td>qwen-audio-3.0-asr-flash</td><td>国际</td><td>0.00026元/秒</td><td>不计费</td></tr>
+      </tbody>
+    </Table>
+  </Tab>
+
+  <Tab title="德国（法兰克福）">
+    部署范围：欧盟
+
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "50%" }} />
+
+        <col style={{ width: "25%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价</th><th>输出单价</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-4-asr</td><td>0.000219元/秒</td><td>不计费</td></tr>
       </tbody>
     </Table>
   </Tab>
@@ -16166,6 +16191,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 计费规则：
 
+- qwen-audio-4-asr-streaming：仅按输入音频时长计费。计费时长从音频起点算至最后一个有效句尾，四舍五入到秒。计入开头和句间的静音，不计入末尾静音。
 - `qwen-audio-3.1-asr-flash-streaming`：按输入和输出 Token 数分别计费。
 - `qwen-audio-3.0-asr-flash-streaming`：按输入音频的秒数计费，输出不计费。
 
@@ -16191,6 +16217,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </thead>
 
       <tbody>
+        <tr><td>qwen-audio-4-asr-streaming</td><td>0.00025元/秒</td><td>不计费</td><td>36,000 秒</td></tr>
         <tr><td>qwen-audio-3.1-asr-flash-streaming</td><td>6元/百万 Token</td><td>4.5元/百万 Token</td><td>100万 Token</td></tr>
         <tr><td>qwen-audio-3.0-asr-flash-streaming</td><td>0.00033元/秒</td><td>不计费</td><td>无</td></tr>
       </tbody>
@@ -16214,6 +16241,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </thead>
 
       <tbody>
+        <tr><td>qwen-audio-4-asr-streaming</td><td>国际</td><td>0.000365元/秒</td><td>不计费</td></tr>
         <tr><td>qwen-audio-3.1-asr-flash-streaming</td><td>国际</td><td>6.781元/百万 Token</td><td>5.104元/百万 Token</td></tr>
         <tr><td>qwen-audio-3.0-asr-flash-streaming</td><td>国际</td><td>0.00066元/秒</td><td>不计费</td></tr>
       </tbody>
@@ -16759,6 +16787,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </thead>
 
       <tbody>
+        <tr><td>qwen-audio-4-tts</td><td>1.4元</td><td>1万字符</td></tr>
         <tr><td>qwen-audio-3.1-tts-plus</td><td>1.4元</td><td>1万字符</td></tr>
         <tr><td>qwen-audio-3.0-tts-plus</td><td>1.4元</td><td>无</td></tr>
         <tr><td>qwen-audio-3.0-tts-flash</td><td>1元</td><td>无</td></tr>
@@ -16799,6 +16828,7 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       </thead>
 
       <tbody>
+        <tr><td>qwen-audio-4-tts</td><td>国际</td><td>1.458348元</td></tr>
         <tr><td>qwen-audio-3.1-tts-plus</td><td>国际</td><td>2.19元</td></tr>
         <tr><td>qwen-audio-3.0-tts-plus</td><td>国际</td><td>1.49884元</td></tr>
         <tr><td>qwen-audio-3.0-tts-flash</td><td>国际</td><td>1.12413元</td></tr>
@@ -17312,21 +17342,66 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
 
 ### Qwen-Audio-Live <span id="qwen-audio-live-pricing" />
 
-Qwen-Audio-Live 按会话时长（秒）计费。连接建立后，单次会话至少按 3 秒计费。超过 3 秒时，按实际会话时长计费。发送文字消息、静音或空闲的时间也计入会话时长。百炼调用后台模型时，按该模型的实际 Token 用量和单价另行计费。
+Qwen-Audio-Live 按会话时长（秒）计费。使用 Responses 模式时，后台模型的 Token 用量单独统计，不计入会话秒数。
+
+- qwen-audio-4-live 分别按正常时长和待机时长计费。待机时长从 `session.paused` 计至 `session.resumed` 或会话关闭。麦克风静音或未发送音频并不代表进入待机。最终时长见 [session.closed](https://help.aliyun.com/zh/model-studio/qwen-audio-live-server-events#live-session-closed)。
+- qwen-audio-3.1-live 单次会话至少按 3 秒计费，超过 3 秒按实际会话时长计费。发送文字消息、静音和空闲时间都计入会话时长。百炼调用后台模型时，按该模型的实际 Token 用量和单价另行计费。
 
 <Tabs>
   <Tab title="华北2（北京）">
-| 模型 ID                 | 单价（元/秒）  |
-| --------------------- | -------- |
-| `qwen-audio-3.1-live` | 0.003330 |
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "26%" }} />
 
-    免费额度为 36,000 秒（10 小时），仅适用于华北2（北京）地域。有效期为 90 天，从开通阿里云百炼、模型发布或模型申请通过之日起计算，以较晚者为准。可在控制台查看额度和余额。详见[新人免费额度](/zh/model-studio/new-free-quota#977b13081ab56)。
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "34%" }} />
+      </colgroup>
+
+      <thead>
+        <tr>
+          <th>模型 ID</th>
+          <th>正常单价（元/秒）</th>
+          <th>待机单价（元/秒）</th>
+
+          <th>
+            <strong>免费额度</strong>[（注）](/zh/model-studio/new-free-quota#977b13081ab56)
+
+            <sup>有效期：自开通百炼/模型发布/申请通过之日起90天内（以较晚者为准）</sup>
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-4-live</td><td>0.003</td><td>0.0015</td><td>36,000 秒</td></tr>
+        <tr><td>qwen-audio-3.1-live</td><td>0.003330</td><td>不适用</td><td>36,000 秒</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 
   <Tab title="新加坡">
-| 模型 ID                 | 单价（元/秒）  |
-| --------------------- | -------- |
-| `qwen-audio-3.1-live` | 0.005177 |
+    部署范围：国际
+
+    <Table style={{ tableLayout: "fixed" }}>
+      <colgroup>
+        <col style={{ width: "36%" }} />
+
+        <col style={{ width: "32%" }} />
+
+        <col style={{ width: "32%" }} />
+      </colgroup>
+
+      <thead>
+        <tr><th>模型 ID</th><th>正常单价（元/秒）</th><th>待机单价（元/秒）</th></tr>
+      </thead>
+
+      <tbody>
+        <tr><td>qwen-audio-4-live</td><td>0.004740</td><td>0.002370</td></tr>
+        <tr><td>qwen-audio-3.1-live</td><td>0.005177</td><td>不适用</td></tr>
+      </tbody>
+    </Table>
   </Tab>
 </Tabs>
 

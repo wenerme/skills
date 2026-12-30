@@ -12,6 +12,9 @@ markdown: https://ark.volcengine.com/region:cn-beijing/docs/responses-api-tool-c
 html: https://ark.volcengine.com/region:cn-beijing/docs/responses-api-tool-calling —— 最后兜底；只保留文章标题、正文、代码块、表格和链接，忽略导航、脚本、样式、页脚和交互控件。
 
 Responses API 支持使用方舟大模型内置工具、函数调用 Function Calling 等工具来扩展模型的功能。这些功能使模型能够搜索网络资料、图片处理、私域知识库搜索或者调用自定义函数。
+
+> 调用前请确保已将 API Key 配置为环境变量 `ARK_API_KEY`，获取方式见 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey)，配置详情参见 [环境变量配置指南](https://ark.volcengine.com/docs/environment-variable-configuration-guide)。
+
 <span id="quick-start"></span>
 ## 快速开始
 
