@@ -2068,6 +2068,11 @@ message 列表中每个 content 元素中的 token 对数概率信息
 
 本次请求内实际执行的联网搜索次数。
 
+<span id="error-codes"></span>
+## 错误码
+
+统一错误码见 [错误码](https://ark.volcengine.com/docs/error-codes)。
+
 
 ## 代码示例
 

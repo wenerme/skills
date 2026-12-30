@@ -5481,6 +5481,11 @@ MCP 工具用量明细。
 
 字段结构详见 [工具调用事件](https://ark.volcengine.com/docs/streaming-responses-tools)。
 
+<span id="error-codes"></span>
+## 错误码
+
+统一错误码见 [错误码](https://ark.volcengine.com/docs/error-codes)。
+
 
 ## 代码示例
 

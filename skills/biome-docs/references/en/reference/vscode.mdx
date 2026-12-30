@@ -102,6 +102,8 @@ For example, to turn off the `noConsole` rule while you develop locally, even th
 
 Enables the [go-to definition](/reference/language-server#go_to_definition) feature in the editor.
 
+The following example enables go-to definition:
+
 ```json title=".vscode/settings.json"
 {
   "biome.gotoDefinition": true
@@ -118,21 +120,23 @@ Path to the `biome` binary, which overrides the one the extension finds. Use it 
 
 This setting replaces `biome.lspBin` from the `2.x` extension. The old name still works, but it is deprecated.
 
+The following examples show both forms of the value, where `<PATH_TO_BIOME>` is the path to the Biome binary:
+
 	
-		```json
+		```json title=".vscode/settings.json"
 		{
-			"biome.lsp.bin": "/path/to/biome"
+			"biome.lsp.bin": "<PATH_TO_BIOME>"
 		}
 		```
 	
 	
 
 		When using an object, the key is the platform identifier, constructed from the `<process.os>-<process.arch>` value, and the value is the path to the binary.
-		```json
+		```json title=".vscode/settings.json"
 		{
 			"biome.lsp.bin": {
-				"darwin-arm64": "/path/to/biome",
-				"win32-x64": "/path/to/biome.exe"
+				"darwin-arm64": "<PATH_TO_BIOME>",
+				"win32-x64": "<PATH_TO_BIOME>.exe"
 			}
 		}
 		```
@@ -143,7 +147,7 @@ The `@biomejs/biome` package does not ship a binary. The file `@biomejs/biome/bi
 The binaries are in the packages that start with `@biomejs/cli-*`, listed [on npm](https://www.npmjs.com/search?q=%40biomejs%2Fcli-*). To point to a binary installed with `npm`, use its path inside `node_modules`:
 
 	
-		```json
+		```json title=".vscode/settings.json"
 		{
 			"biome.lsp.bin": "./node_modules/@biomejs/cli-linux-x64/biome"
 		}
@@ -152,7 +156,7 @@ The binaries are in the packages that start with `@biomejs/cli-*`, listed [on np
 	
 
 		When using an object, the key is the platform identifier, constructed from the `<process.os>-<process.arch>` value, and the value is the path to the binary.
-		```json
+		```json title=".vscode/settings.json"
 		{
 			"biome.lsp.bin": {
 				"darwin-arm64": "./node_modules/@biomejs/cli-darwin-arm64/biome",
@@ -197,11 +201,11 @@ Sets the logging level of the Biome LSP trace. Set it to `verbose` when you enco
 :::caution[Requires Biome 2.4.0 or later]
 Earlier versions of Biome ignore this setting.
 
-Sets how the Biome file watcher behaves. By default, Biome chooses the best watcher strategy for the current operating system, but this can cause issues such as locked folders. Accepted values:
+Sets how the Biome file watcher behaves. By default, Biome chooses the best watcher strategy for the current operating system, but this can cause issues such as locked folders. It accepts the following values:
 
-- `recommended`: The default. Chooses the best watcher for the current platform.
-- `polling`: Uses the polling strategy.
-- `none`: Disables the watcher. Biome no longer records changes to files, which can affect lint rules that rely on updated types or paths.
+- `recommended`: chooses the best watcher for the current platform. This is the default.
+- `polling`: uses the polling strategy.
+- `none`: disables the watcher. Biome no longer records changes to files, which can affect lint rules that rely on updated types or paths.
 
 ### `biome.lsp.watcher.pollingInterval`
 

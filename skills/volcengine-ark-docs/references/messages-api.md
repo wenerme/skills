@@ -1319,6 +1319,11 @@ Kimi-K3.1-Pro 及后续 Kimi 模型仅返回消息开始时可用的用量明细
 
 取值固定为 `message_stop`。
 
+<span id="error-codes"></span>
+## 错误码
+
+统一错误码见 [错误码](https://ark.volcengine.com/docs/error-codes)。
+
 
 ## 代码示例
 

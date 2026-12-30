@@ -38,6 +38,10 @@ keywords: Ultralytics, YOLO, configuration, cfg2dict, get_cfg, check_cfg, save_d
 
 <hr>
 
+## ::: ultralytics.cfg.__init__._require_settings
+
+<hr>
+
 ## ::: ultralytics.cfg.__init__.handle_yolo_login
 
 <hr>

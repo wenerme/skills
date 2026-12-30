@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Use the Durable Objects Alarms API to implement a Time To Live (TTL) for Durable Object instances.
+description: Use the Durable Objects Alarms API to expire persisted state in a Durable Object after a period of inactivity.
 title: Durable Object Time To Live
 image: https://developers.cloudflare.com/durable-objects/examples/durable-object-ttl/og.png?v=b6ad4bf858850a0b
 ---
@@ -17,9 +17,11 @@ image: https://developers.cloudflare.com/durable-objects/examples/durable-object
 
 # Durable Object Time To Live
 
-Implement a Time To Live (TTL) for Durable Object instances.
+Implement a Time To Live (TTL) to expire persisted state in a Durable Object after inactivity.
 
-A common feature request for Durable Objects is a Time To Live (TTL) for Durable Object instances. Durable Objects give developers the tools to implement a custom TTL in only a few lines of code. This example demonstrates how to implement a TTL making use of `alarms`. While this TTL will be extended upon every new request to the Durable Object, this can be customized based on a particular use case.
+Use `alarms` to implement a Time To Live (TTL) that expires persisted state in a Durable Object after a period of inactivity. This example extends the TTL on every incoming request and deletes persisted storage when the alarm fires. You can adapt when the alarm resets to match your use case.
+
+Calling [`deleteAll()`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#deleteall) clears persisted storage, but it does not delete or shut down the Durable Object instance. The Durable Object ID remains routable, and the object may stay warm in memory until Cloudflare evicts it for inactivity. If your Durable Object caches expiring data in class fields or other in-memory state, clear or invalidate that in-memory state in `alarm()` as well. For more information on eviction and in-memory state, refer to [Durable Object lifecycle](https://developers.cloudflare.com/durable-objects/concepts/durable-object-lifecycle/).
 
 Be careful when calling \`setAlarm\` in the Durable Object class constructor
 
@@ -38,12 +40,13 @@ export class MyDurableObject extends DurableObject {
   }
 
   async fetch(_request) {
-    // Extend the TTL immediately following every fetch request to a Durable Object.
+    // Extend the persisted-state TTL on every incoming request.
     await this.ctx.storage.setAlarm(Date.now() + this.timeToLiveMs);
     ...
    }
 
   async alarm() {
+    // Clear persisted storage. Also reset any cached in-memory state here.
     await this.ctx.storage.deleteAll();
   }
 }
@@ -74,12 +77,13 @@ export class MyDurableObject extends DurableObject {
   }
 
   async fetch(_request: Request) {
-    // Extend the TTL immediately following every fetch request to a Durable Object.
+    // Extend the persisted-state TTL on every incoming request.
     await this.ctx.storage.setAlarm(Date.now() + this.timeToLiveMs);
     ...
    }
 
   async alarm() {
+    // Clear persisted storage. Also reset any cached in-memory state here.
     await this.ctx.storage.deleteAll();
   }
 }
@@ -106,11 +110,12 @@ class MyDurableObject(DurableObject):
 		super().__init__(ctx, env)
 
 	async def fetch(self, _request):
-		# Extend the TTL immediately following every fetch request to a Durable Object.
+		# Extend the persisted-state TTL on every incoming request.
 		await self.ctx.storage.setAlarm(int(time.time() * 1000) + self.timeToLiveMs)
 		...
 
 	async def alarm(self):
+		# Clear persisted storage. Also reset any cached in-memory state here.
 		await self.ctx.storage.deleteAll()
 
 # Worker
@@ -171,5 +176,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/durable-objects/examples/durable-object-ttl/#page","headline":"Durable Object Time To Live","description":"Use the Durable Objects Alarms API to implement a Time To Live (TTL) for Durable Object instances.","url":"https://developers.cloudflare.com/durable-objects/examples/durable-object-ttl/","inLanguage":"en","image":"https://developers.cloudflare.com/durable-objects/examples/durable-object-ttl/og.png?v=b6ad4bf858850a0b","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/durable-objects/examples/durable-object-ttl/#page","headline":"Durable Object Time To Live","description":"Use the Durable Objects Alarms API to expire persisted state in a Durable Object after a period of inactivity.","url":"https://developers.cloudflare.com/durable-objects/examples/durable-object-ttl/","inLanguage":"en","image":"https://developers.cloudflare.com/durable-objects/examples/durable-object-ttl/og.png?v=b6ad4bf858850a0b","dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

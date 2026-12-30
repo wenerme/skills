@@ -9,6 +9,105 @@
     ## 2026 年 <span id="region-0-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="asr4-streaming-bj-2026-12-30">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-audio-4-asr-streaming
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">语音识别</span>
+          </div>
+
+          Qwen-Audio-4-ASR-Streaming是面向实时语音识别的流式模型，可随音频输入持续返回增量转写文本，适用于语音输入、实时字幕、会议和客服通话等场景。模型支持多语言与中文方言识别，本次新增可按需开启的实时分角色转写。核心能力:1.流式语音识别：边接收音频边返回增量文本，适合需要随说随看的语音输入、字幕和在线转写。2.实时分角色转写：开启后，在转写过程中输出带说话人标识的文本，可按说话人展示会议、访谈或通话内容。关闭后，输出常规流式转写文本。3.重叠语音识别：支持识别多人同时发言时的语音，适用于讨论中出现插话或发言交叠的场景。4.多语言与方言识别：支持多种语言和中文方言，可进行方言原文转写，也可将中文方言转写为普通话文本。5.热词定制：可提供人名、产品名和专业术语等业务词汇，辅助模型识别容易听错的专有名词。6.上下文辅助识别：可结合业务上下文辅助判断同音词、术语和实体名称，让转写更贴合当前场景。本次主要新增可选的实时分角色能力：需要区分发言人时，可在流式识别过程中获取带说话人标识的转写。语音输入、实时字幕等场景可继续使用常规流式转写。
+
+          [模型详情](https://bailian.console.aliyun.com/cn-beijing/model/market/detail/qwen-audio-4-asr-streaming?serviceSite=asia-pacific-china)
+        </div>
+      </div>
+
+      <div className="rkb-update" id="asr4-bj-2026-12-30">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-audio-4-asr
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">语音识别</span>
+          </div>
+
+          Qwen-Audio-4-ASR 是面向语音识别和分角色转写的音频语言模型，可将录音转换为文本，并输出与说话人对应的转写内容及时间信息，适用于多语言和复杂声学环境中的录音转写。核心能力如下：1.SDR 分角色识别：输出与说话人对应的转写文本和时间信息，保持跨轮次说话人标签一致，并支持短应答与重叠发言。2.多语言与方言识别：支持多语言、中文方言和语种混用，支持方言原文转写与方言转普通话。3.语种指令：支持不指定语种的自动识别，也可指定目标语种，引导模型输出对应的转写结果。4.复杂场景识别：覆盖噪声、远场、背景对话及多人声等复杂声学场景下的语音识别。5.行业实体与热词定制：支持人名、产品名和专业术语等业务实体识别，以及热词定制。6.上下文辅助识别：利用历史转写内容和业务上下文辅助识别同音词、专业术语与实体名称，保持连续对话中的实体表达一致。7.分角色转写：在转写结果中保留说话人、时间信息及重叠发言。8.业务适配：结合语种指令、热词和历史上下文，适配多语言录音与行业转写需求.
+
+          [模型详情](https://bailian.console.aliyun.com/cn-beijing/model/market/detail/qwen-audio-4-asr?serviceSite=asia-pacific-china)
+        </div>
+      </div>
+
+      <div className="rkb-update" id="region-0-2026-12-30-qwen-audio-4-tts">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-audio-4-tts
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">语音合成</span>
+          </div>
+
+          Qwen-Audio-4-TTS 是面向多语言、高自然度语音生成场景打造的语音合成大模型，扩展了语言、中文方言和口音覆盖，并进一步增强了语音表达的可控性。模型支持音色与说话风格解耦，通过灵活组合不同音色与说话风格，实现更加丰富的语音表达。在声音复刻场景中，提供多种复刻模式，以满足不同的声音还原与表达需求。同时，模型支持时长、重音及更灵活的 FineTag 控制，可用于内容创作、有声书、播客和影视配音等语音生成场景。
+
+          [模型详情](https://bailian.console.aliyun.com/cn-beijing/model/market/detail/qwen-audio-4-tts?serviceSite=asia-pacific-china)
+        </div>
+      </div>
+
+      <div className="rkb-update" id="region-0-2026-12-30-qwen-audio-4-live">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-audio-4-live
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">语音转语音</span>
+          </div>
+
+          <p>千问实时语音模型服务（Qwen-Audio-4-Live）是新一代原生全双工语音交互模型服务，全面升级模型智能、低时延双工交互与 Agentic 任务执行能力，带来更聪明、更自然、更能办事的“边听边说、边聊边办”体验。 模型进一步提升复杂问题理解、逻辑推理、多轮上下文理解及指令遵循能力，能够更准确地理解用户需求，处理复杂问题及多约束任务。同时，大幅降低接话时延，通过语义级话轮控制，结合上下文、语气及停顿，更准确地判断用户是在思考、附和、补充信息还是主动打断，并支持模型主动插话与双向打断，实现更流畅、更具主动性、更接近真人的实时交流。 服务采用前台语音模型与后台推理模型协同的架构，进一步强化任务意图识别、执行决策与工具调用能力，支持前后台分别注册工具，实现任务智能分发与协同执行。简单任务由前台快速处理，复杂任务交由后台执行。任务执行期间，用户仍可持续交流，随时补充、修改或取消任务，模型将任务进展与执行结果自然融入对话。 此外，服务进一步提升语音生成的自然度、稳定性与情感表现力，增强方言、唱歌、共情及角色扮演能力，支持多人语音交互，并引入 Standby 待机模式，降低长连接场景下的空闲推理开销，适用于个人智能助手、办公 Agent、智能座舱、具身智能、AI 硬件、客户服务、教育陪练及情感陪伴等场景。</p>
+
+          [模型详情](https://bailian.console.aliyun.com/cn-beijing/model/market/detail/qwen-audio-4-live)
+        </div>
+      </div>
+
+      <div className="rkb-update" id="region-0-2026-12-30-qwen-image-3-5">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-image-3.5
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">部署范围：中国弹性区</span>
+            <span className="rkb-update-tag">图像生成与编辑</span>
+          </div>
+
+          <p>Qwen-Image-3.5 是一款集图像生成与编辑于一体的模型，支持文生图、图生图等多种用法。相比上一代模型，推理速度和一致性保持能力均显著提升。单次支持输入多达 10 张参考图，可同时提供人物、产品、背景和风格参考，并支持圈选、掩码、涂抹等多种输入形式。支持连续多轮编辑，可在超过 100 轮的编辑中保持像素级一致性。支持包含 Alpha 通道的 RGBA 四通道图像输出，可直接生成透明背景的商品图、Logo、图标和精灵图，无需额外抠图。支持数十种语言的文字生成，满足全球化商业图像生成需求。采用全新 Agentic 架构，全面增强模型的知识能力，进一步提升对现实世界的理解。</p>
+        </div>
+      </div>
+
       <div className="rkb-update" id="region-0-2026-12-25-happyshrimp-2-0">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">
@@ -6923,6 +7022,107 @@
     ## 2026 年 <span id="region-1-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="asr4-streaming-sg-2026-12-30">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-audio-4-asr-streaming
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">服务部署范围：国际</span>
+            <span className="rkb-update-tag">语音识别</span>
+          </div>
+
+          Qwen-Audio-4-ASR-Streaming是面向实时语音识别的流式模型，可随音频输入持续返回增量转写文本，适用于语音输入、实时字幕、会议和客服通话等场景。模型支持多语言与中文方言识别，本次新增可按需开启的实时分角色转写。核心能力:1.流式语音识别：边接收音频边返回增量文本，适合需要随说随看的语音输入、字幕和在线转写。2.实时分角色转写：开启后，在转写过程中输出带说话人标识的文本，可按说话人展示会议、访谈或通话内容。关闭后，输出常规流式转写文本。3.重叠语音识别：支持识别多人同时发言时的语音，适用于讨论中出现插话或发言交叠的场景。4.多语言与方言识别：支持多种语言和中文方言，可进行方言原文转写，也可将中文方言转写为普通话文本。5.热词定制：可提供人名、产品名和专业术语等业务词汇，辅助模型识别容易听错的专有名词。6.上下文辅助识别：可结合业务上下文辅助判断同音词、术语和实体名称，让转写更贴合当前场景。本次主要新增可选的实时分角色能力：需要区分发言人时，可在流式识别过程中获取带说话人标识的转写。语音输入、实时字幕等场景可继续使用常规流式转写。
+
+          [模型详情](https://bailian.console.aliyun.com/ap-southeast-1/model/market/detail/qwen-audio-4-asr-streaming?serviceSite=international)
+        </div>
+      </div>
+
+      <div className="rkb-update" id="asr4-sg-2026-12-30">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-audio-4-asr
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">语音识别</span>
+          </div>
+
+          Qwen-Audio-4-ASR 是面向语音识别和分角色转写的音频语言模型，可将录音转换为文本，并输出与说话人对应的转写内容及时间信息，适用于多语言和复杂声学环境中的录音转写。核心能力如下：1.SDR 分角色识别：输出与说话人对应的转写文本和时间信息，保持跨轮次说话人标签一致，并支持短应答与重叠发言。2.多语言与方言识别：支持多语言、中文方言和语种混用，支持方言原文转写与方言转普通话。3.语种指令：支持不指定语种的自动识别，也可指定目标语种，引导模型输出对应的转写结果。4.复杂场景识别：覆盖噪声、远场、背景对话及多人声等复杂声学场景下的语音识别。5.行业实体与热词定制：支持人名、产品名和专业术语等业务实体识别，以及热词定制。6.上下文辅助识别：利用历史转写内容和业务上下文辅助识别同音词、专业术语与实体名称，保持连续对话中的实体表达一致。7.分角色转写：在转写结果中保留说话人、时间信息及重叠发言。8.业务适配：结合语种指令、热词和历史上下文，适配多语言录音与行业转写需求.
+
+          [模型详情](https://bailian.console.aliyun.com/ap-southeast-1/model/market/detail/qwen-audio-4-asr?serviceSite=international)
+        </div>
+      </div>
+
+      <div className="rkb-update" id="region-1-2026-12-30-qwen-audio-4-tts">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-audio-4-tts
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">语音合成</span>
+          </div>
+
+          Qwen-Audio-4-TTS 是面向多语言、高自然度语音生成场景打造的语音合成大模型，扩展了语言、中文方言和口音覆盖，并进一步增强了语音表达的可控性。模型支持音色与说话风格解耦，通过灵活组合不同音色与说话风格，实现更加丰富的语音表达。在声音复刻场景中，提供多种复刻模式，以满足不同的声音还原与表达需求。同时，模型支持时长、重音及更灵活的 FineTag 控制，可用于内容创作、有声书、播客和影视配音等语音生成场景。
+
+          [模型详情](https://bailian.console.aliyun.com/ap-southeast-1/model/market/detail/qwen-audio-4-tts?serviceSite=international)
+        </div>
+      </div>
+
+      <div className="rkb-update" id="region-1-2026-12-30-qwen-audio-4-live">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-audio-4-live
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">部署范围：国际</span>
+            <span className="rkb-update-tag">语音转语音</span>
+          </div>
+
+          <p>千问实时语音模型服务（Qwen-Audio-4-Live）是新一代原生全双工语音交互模型服务，全面升级模型智能、低时延双工交互与 Agentic 任务执行能力，带来更聪明、更自然、更能办事的“边听边说、边聊边办”体验。 模型进一步提升复杂问题理解、逻辑推理、多轮上下文理解及指令遵循能力，能够更准确地理解用户需求，处理复杂问题及多约束任务。同时，大幅降低接话时延，通过语义级话轮控制，结合上下文、语气及停顿，更准确地判断用户是在思考、附和、补充信息还是主动打断，并支持模型主动插话与双向打断，实现更流畅、更具主动性、更接近真人的实时交流。 服务采用前台语音模型与后台推理模型协同的架构，进一步强化任务意图识别、执行决策与工具调用能力，支持前后台分别注册工具，实现任务智能分发与协同执行。简单任务由前台快速处理，复杂任务交由后台执行。任务执行期间，用户仍可持续交流，随时补充、修改或取消任务，模型将任务进展与执行结果自然融入对话。 此外，服务进一步提升语音生成的自然度、稳定性与情感表现力，增强方言、唱歌、共情及角色扮演能力，支持多人语音交互，并引入 Standby 待机模式，降低长连接场景下的空闲推理开销，适用于个人智能助手、办公 Agent、智能座舱、具身智能、AI 硬件、客户服务、教育陪练及情感陪伴等场景。</p>
+
+          [模型详情](https://bailian.console.aliyun.com/ap-southeast-1/model/market/detail/qwen-audio-4-live)
+        </div>
+      </div>
+
+      <div className="rkb-update" id="region-1-2026-12-30-qwen-image-3-5">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-image-3.5
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">部署范围：国际、全球</span>
+            <span className="rkb-update-tag">图像生成与编辑</span>
+          </div>
+
+          <p>Qwen-Image-3.5 是一款集图像生成与编辑于一体的模型，支持文生图、图生图等多种用法。相比上一代模型，推理速度和一致性保持能力均显著提升。单次支持输入多达 10 张参考图，可同时提供人物、产品、背景和风格参考，并支持圈选、掩码、涂抹等多种输入形式。支持连续多轮编辑，可在超过 100 轮的编辑中保持像素级一致性。支持包含 Alpha 通道的 RGBA 四通道图像输出，可直接生成透明背景的商品图、Logo、图标和精灵图，无需额外抠图。支持数十种语言的文字生成，满足全球化商业图像生成需求。采用全新 Agentic 架构，全面增强模型的知识能力，进一步提升对现实世界的理解。</p>
+        </div>
+      </div>
+
       <div className="rkb-update" id="region-1-2026-12-22-happyoyster-1-5-adventure">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">
@@ -10933,6 +11133,25 @@
     ## 2026 年 <span id="region-2-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="region-2-2026-12-30-qwen-image-3-5">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-image-3.5
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">部署范围：全球</span>
+            <span className="rkb-update-tag">图像生成与编辑</span>
+          </div>
+
+          <p>Qwen-Image-3.5 是一款集图像生成与编辑于一体的模型，支持文生图、图生图等多种用法。相比上一代模型，推理速度和一致性保持能力均显著提升。单次支持输入多达 10 张参考图，可同时提供人物、产品、背景和风格参考，并支持圈选、掩码、涂抹等多种输入形式。支持连续多轮编辑，可在超过 100 轮的编辑中保持像素级一致性。支持包含 Alpha 通道的 RGBA 四通道图像输出，可直接生成透明背景的商品图、Logo、图标和精灵图，无需额外抠图。支持数十种语言的文字生成，满足全球化商业图像生成需求。采用全新 Agentic 架构，全面增强模型的知识能力，进一步提升对现实世界的理解。</p>
+        </div>
+      </div>
+
       <div className="rkb-update" id="region-2-2026-12-22-happyoyster-1-5-adventure">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">
@@ -13048,6 +13267,46 @@
     ## 2026 年 <span id="region-3-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="asr4-de-2026-12-30">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-audio-4-asr
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">部署范围：欧盟</span>
+            <span className="rkb-update-tag">语音识别</span>
+          </div>
+
+          Qwen-Audio-4-ASR 是面向语音识别和分角色转写的音频语言模型，可将录音转换为文本，并输出与说话人对应的转写内容及时间信息，适用于多语言和复杂声学环境中的录音转写。核心能力如下：1.SDR 分角色识别：输出与说话人对应的转写文本和时间信息，保持跨轮次说话人标签一致，并支持短应答与重叠发言。2.多语言与方言识别：支持多语言、中文方言和语种混用，支持方言原文转写与方言转普通话。3.语种指令：支持不指定语种的自动识别，也可指定目标语种，引导模型输出对应的转写结果。4.复杂场景识别：覆盖噪声、远场、背景对话及多人声等复杂声学场景下的语音识别。5.行业实体与热词定制：支持人名、产品名和专业术语等业务实体识别，以及热词定制。6.上下文辅助识别：利用历史转写内容和业务上下文辅助识别同音词、专业术语与实体名称，保持连续对话中的实体表达一致。7.分角色转写：在转写结果中保留说话人、时间信息及重叠发言。8.业务适配：结合语种指令、热词和历史上下文，适配多语言录音与行业转写需求.
+
+          [模型详情](https://bailian.console.aliyun.com/eu-central-1/model/market/detail/qwen-audio-4-asr?serviceSite=european-union)
+        </div>
+      </div>
+
+      <div className="rkb-update" id="region-3-2026-12-30-qwen-image-3-5">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-image-3.5
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">部署范围：全球</span>
+            <span className="rkb-update-tag">图像生成与编辑</span>
+          </div>
+
+          <p>Qwen-Image-3.5 是一款集图像生成与编辑于一体的模型，支持文生图、图生图等多种用法。相比上一代模型，推理速度和一致性保持能力均显著提升。单次支持输入多达 10 张参考图，可同时提供人物、产品、背景和风格参考，并支持圈选、掩码、涂抹等多种输入形式。支持连续多轮编辑，可在超过 100 轮的编辑中保持像素级一致性。支持包含 Alpha 通道的 RGBA 四通道图像输出，可直接生成透明背景的商品图、Logo、图标和精灵图，无需额外抠图。支持数十种语言的文字生成，满足全球化商业图像生成需求。采用全新 Agentic 架构，全面增强模型的知识能力，进一步提升对现实世界的理解。</p>
+        </div>
+      </div>
+
       <div className="rkb-update" id="region-3-2026-12-15">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">
@@ -14766,6 +15025,25 @@
     ## 2026 年 <span id="region-4-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="region-4-2026-12-30-qwen-image-3-5">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-image-3.5
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">部署范围：全球</span>
+            <span className="rkb-update-tag">图像生成与编辑</span>
+          </div>
+
+          <p>Qwen-Image-3.5 是一款集图像生成与编辑于一体的模型，支持文生图、图生图等多种用法。相比上一代模型，推理速度和一致性保持能力均显著提升。单次支持输入多达 10 张参考图，可同时提供人物、产品、背景和风格参考，并支持圈选、掩码、涂抹等多种输入形式。支持连续多轮编辑，可在超过 100 轮的编辑中保持像素级一致性。支持包含 Alpha 通道的 RGBA 四通道图像输出，可直接生成透明背景的商品图、Logo、图标和精灵图，无需额外抠图。支持数十种语言的文字生成，满足全球化商业图像生成需求。采用全新 Agentic 架构，全面增强模型的知识能力，进一步提升对现实世界的理解。</p>
+        </div>
+      </div>
+
       <div className="rkb-update" id="region-4-2026-12-15">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">
@@ -15631,6 +15909,25 @@
     ## 2026 年 <span id="region-5-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="region-5-2026-12-30-qwen-image-3-5">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-30
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen-image-3.5
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">部署范围：全球</span>
+            <span className="rkb-update-tag">图像生成与编辑</span>
+          </div>
+
+          <p>Qwen-Image-3.5 是一款集图像生成与编辑于一体的模型，支持文生图、图生图等多种用法。相比上一代模型，推理速度和一致性保持能力均显著提升。单次支持输入多达 10 张参考图，可同时提供人物、产品、背景和风格参考，并支持圈选、掩码、涂抹等多种输入形式。支持连续多轮编辑，可在超过 100 轮的编辑中保持像素级一致性。支持包含 Alpha 通道的 RGBA 四通道图像输出，可直接生成透明背景的商品图、Logo、图标和精灵图，无需额外抠图。支持数十种语言的文字生成，满足全球化商业图像生成需求。采用全新 Agentic 架构，全面增强模型的知识能力，进一步提升对现实世界的理解。</p>
+        </div>
+      </div>
+
       <div className="rkb-update" id="region-5-2026-12-15">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">

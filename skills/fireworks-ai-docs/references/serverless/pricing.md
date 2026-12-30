@@ -41,6 +41,7 @@ Per-model pricing for headline models. Fast, Ultra-fast, and Flex variants appea
 | [Kimi K3.1 Pro](https://app.fireworks.ai/models/fireworks/kimi-k3p1-pro) | \$2.00 / \$0.20 / \$10.00 | \$3.00 / \$0.30 / \$15.00 | \$1.00 / \$0.10 / \$5.00 |
 | [Kimi K3.1 Pro (US)](https://app.fireworks.ai/models/fireworks/kimi-k3p1-pro) | \$2.50 / \$0.25 / \$12.50 | \$3.75 / \$0.375 / \$18.75 | \$1.25 / \$0.125 / \$6.25 |
 | [Kimi K3.1 Pro Ultra-fast (Preview)](https://app.fireworks.ai/models/fireworks/kimi-k3p1-pro) | \$5.00 / \$0.50 / \$25.00 | — | — |
+| [Kimi K3.2 Flash](https://app.fireworks.ai/models/fireworks/kimi-k3p2-flash) | \$0.30 / \$0.006 / \$1.20 | \$0.45 / \$0.009 / \$1.80 | — |
 | [Kimi K3](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$3.00 / \$0.30 / \$15.00 | \$3.75 / \$0.375 / \$18.75 | \$1.50 / \$0.15 / \$7.50 |
 | [Kimi K3 Fast](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$4.50 / \$0.45 / \$22.50 | — | — |
 | [Kimi K3 (US)](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$4.50 / \$0.45 / \$22.50 | \$5.625 / \$0.5625 / \$28.125 | \$2.25 / \$0.225 / \$11.25 |
@@ -70,6 +71,7 @@ Per-model pricing for headline models. Fast, Ultra-fast, and Flex variants appea
 | [MiniMax M4](https://app.fireworks.ai/models/fireworks/minimax-m4) | \$0.80 / \$0.05 / \$3.10 | \$1.20 / \$0.075 / \$4.65 | — |
 | [MiniMax M3](https://app.fireworks.ai/models/fireworks/minimax-m3) | \$0.30 / \$0.06 / \$1.20 | \$0.45 / \$0.09 / \$1.80 | — |
 | [MiniMax M3.1 Flash](https://app.fireworks.ai/models/fireworks/minimax-m3p1-flash) | \$0.15 / \$0.015 / \$0.60 | \$0.225 / \$0.0225 / \$0.90 | \$0.075 / \$0.0075 / \$0.30 |
+| [NVIDIA Nemotron 3.5 Super VL](https://app.fireworks.ai/models/fireworks/nemotron-3p5-super-vl) | \$0.20 / \$0.04 / \$0.50 | \$0.30 / \$0.06 / \$0.75 | — |
 | [NVIDIA Nemotron 3.5 Lightning 30B A3B](https://app.fireworks.ai/models/fireworks/nemotron-lightning-3p5-30b-a3b) | \$0.05 / \$0.01 / \$0.20 | \$0.0625 / \$0.0125 / \$0.25 | \$0.025 / \$0.005 / \$0.10 |
 | [NVIDIA Nemotron 3 Ultra (Preview)](https://app.fireworks.ai/models/fireworks/nemotron-3-ultra-nvfp4) | \$0.60 / \$0.12 / \$2.40 | \$0.75 / \$0.15 / \$3.00 | \$0.30 / \$0.06 / \$1.20 |
 

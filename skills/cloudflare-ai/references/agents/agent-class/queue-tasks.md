@@ -100,70 +100,86 @@ class MyAgent extends Agent {
 
 ### `dequeue()`
 
-Removes a specific task from the queue by ID. This method is synchronous.
+Removes a specific task from the queue by ID. This method is asynchronous and waits for Lifecycle readiness before cancelling the job. `await` the call when subsequent code depends on removal completing.
 
 ```ts
-dequeue(id: string): void
+async dequeue(id: string): Promise<boolean>
 ```
 
 **Parameters:**
 
 - `id` - The ID of the task to remove
 
+**Returns:** A `Promise` that resolves to `true` if a pending task was removed, or `false` if no task matched `id`
+
 **Example:**
 
 ```js
 // Remove a specific task
-agent.dequeue("abc123def");
+const removed = await agent.dequeue("abc123def");
+if (!removed) {
+	console.log("Task was not found in the queue");
+}
 ```
 
 ```ts
 // Remove a specific task
-agent.dequeue("abc123def");
+const removed = await agent.dequeue("abc123def");
+if (!removed) {
+	console.log("Task was not found in the queue");
+}
 ```
 
 ### `dequeueAll()`
 
-Removes all tasks from the queue. This method is synchronous.
+Removes all pending tasks from the queue. This method is asynchronous; `await` the call when subsequent code depends on the queue being cleared.
 
 ```ts
-dequeueAll(): void
+async dequeueAll(): Promise<number>
 ```
+
+**Returns:** A `Promise` that resolves to the number of pending tasks removed (`0` if the queue was empty)
 
 **Example:**
 
 ```js
 // Clear the entire queue
-agent.dequeueAll();
+const removedCount = await agent.dequeueAll();
+console.log(`Removed ${removedCount} queued tasks`);
 ```
 
 ```ts
 // Clear the entire queue
-agent.dequeueAll();
+const removedCount = await agent.dequeueAll();
+console.log(`Removed ${removedCount} queued tasks`);
 ```
 
 ### `dequeueAllByCallback()`
 
-Removes all tasks that match a specific callback method. This method is synchronous.
+Removes all pending tasks that match a specific callback method. This method is asynchronous; `await` the call when subsequent code depends on removal completing.
 
 ```ts
-dequeueAllByCallback(callback: string): void
+async dequeueAllByCallback(callback: string): Promise<number>
 ```
 
 **Parameters:**
 
 - `callback` - Name of the callback method
 
+**Returns:** A `Promise` that resolves to the number of matching pending tasks removed (`0` if no pending tasks matched)
+
 **Example:**
 
 ```js
 // Remove all email processing tasks
-agent.dequeueAllByCallback("processEmail");
+const removedCount = await agent.dequeueAllByCallback("processEmail");
+console.log(`Removed ${removedCount} email tasks`);
 ```
 
 ```ts
 // Remove all email processing tasks
-agent.dequeueAllByCallback("processEmail");
+const removedCount = await agent.dequeueAllByCallback("processEmail");
+console.log(`Removed ${removedCount} email tasks`);
 ```
 
 ### `getQueue()`
@@ -500,5 +516,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/queue-tasks/#page","headline":"Queue tasks","description":"Add background tasks to a built-in FIFO queue for asynchronous processing within Cloudflare Agents.","url":"https://developers.cloudflare.com/agents/agent-class/queue-tasks/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/queue-tasks/og.png?v=63ff62770e95a3dd","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/queue-tasks/#page","headline":"Queue tasks","description":"Add background tasks to a built-in FIFO queue for asynchronous processing within Cloudflare Agents.","url":"https://developers.cloudflare.com/agents/agent-class/queue-tasks/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/queue-tasks/og.png?v=63ff62770e95a3dd","dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

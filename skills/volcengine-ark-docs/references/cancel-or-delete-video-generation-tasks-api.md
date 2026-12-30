@@ -46,6 +46,11 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/cancel-or-delete-video-g
 ## 响应参数
 本接口无特有的返回参数，成功时 HTTP 状态码为 `200`，返回结构中 `Result` 为空对象 `{}`。
 
+<span id="error-codes"></span>
+## 错误码
+
+统一错误码见 [错误码](https://ark.volcengine.com/docs/error-codes)。
+
 
 ## 代码示例
 

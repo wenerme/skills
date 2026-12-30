@@ -48,6 +48,11 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/delete-model-responses-a
 
 固定为 `response`
 
+<span id="error-codes"></span>
+## 错误码
+
+统一错误码见 [错误码](https://ark.volcengine.com/docs/error-codes)。
+
 
 ## 代码示例
 
