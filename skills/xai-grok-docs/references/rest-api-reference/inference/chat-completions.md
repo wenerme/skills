@@ -33,7 +33,7 @@ Create a chat response from text/image chat prompts. This is the endpoint for ma
 
 * `messages` (array\<object | object | object | object | object | object>) — A list of messages that make up the chat conversation. Different models support different message types, such as image and text.
 
-* `min_p` (number | null) — Min-p sampling: tokens whose probability is below \`min\_p\` times the probability of the most likely token are excluded from sampling. Disabled when unset.
+* `min_p` (number | null) — Min-p sampling: tokens whose probability is below \`min\_p\` times the probability of the most likely token are excluded from sampling. When a model has a default min\_p, requests that omit it or send a lower value are sampled at that default. Otherwise it is disabled when unset.
 
 * `model` (string) — Model name for the model to use. Obtainable from \<https://console.x.ai/team/default/models> or \<https://docs.x.ai/docs/models>.
 

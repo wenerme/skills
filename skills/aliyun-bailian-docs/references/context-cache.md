@@ -912,6 +912,8 @@ deepseek-v4.1-flash 仅支持隐式缓存。传入 `cache_control` 不会创建�
 
 <Tabs>
   <Tab title="华北2（北京）">
+    > 月之暗面直供的部分 Kimi 模型和稀宇科技直供的部分 MiniMax 模型将于 2027 年 1 月 1 日下线。请核对[下线模型 ID 和迁移建议](/zh/model-studio/model-depreciation#cn2027jan01h)。
+
     - <strong>全模态模型</strong>
 
       - 千问 Omni：`qwen3.8-omni-flash`

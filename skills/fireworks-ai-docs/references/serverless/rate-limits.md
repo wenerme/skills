@@ -79,7 +79,7 @@ Base adaptive rate limit ceilings depend on the model's total parameter count. S
   </tbody>
 </table>
 
-Fast, Ultra-fast, Priority, and US-only variants of a model share the same tier and ceilings as the base model. The exception is Ultra-fast models in Preview, such as Kimi K3.1 Pro Ultra-fast (Preview), DeepSeek V4.1 Flash 1214 Ultra-fast (Preview), and GLM 5.3 Flash Ultra-fast (Preview), which use ceilings of 21.6M Total Prompt TPM, 5.4M Uncached Prompt TPM, and 216k Generated TPM. Spot has its own limit, which adjusts with available capacity and can be 0. Models without a known parameter count use ceilings of 21.6M Total Prompt TPM, 5.4M Uncached Prompt TPM, and 216k Generated TPM.
+Fast, Ultra-fast, Priority, and US-only variants of a model share the same tier and ceilings as the base model. The exception is Ultra-fast models in Preview, such as Kimi K3.1 Pro Ultra-fast (Preview), DeepSeek V4.1 Flash 1214 Ultra-fast (Preview), GLM 5.3 Flash Ultra-fast (Preview), and Muse Spark Open Ultra-fast (Preview), which use ceilings of 21.6M Total Prompt TPM, 5.4M Uncached Prompt TPM, and 216k Generated TPM. Spot has its own limit, which adjusts with available capacity and can be 0. Models without a known parameter count use ceilings of 21.6M Total Prompt TPM, 5.4M Uncached Prompt TPM, and 216k Generated TPM.
 
 ### Models by tier
 

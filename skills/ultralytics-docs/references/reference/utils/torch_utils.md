@@ -18,6 +18,10 @@ keywords: Ultralytics, torch utils, model optimization, device selection, infere
 
 <hr>
 
+## ::: ultralytics.utils.torch_utils._torch_file
+
+<hr>
+
 ## ::: ultralytics.utils.torch_utils.get_torch_device_backend
 
 <hr>
@@ -123,6 +127,10 @@ keywords: Ultralytics, torch utils, model optimization, device selection, infere
 <hr>
 
 ## ::: ultralytics.utils.torch_utils.unset_deterministic
+
+<hr>
+
+## ::: ultralytics.utils.torch_utils._linear_weights
 
 <hr>
 

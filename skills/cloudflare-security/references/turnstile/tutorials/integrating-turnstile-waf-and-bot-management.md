@@ -108,7 +108,7 @@ async function validateTurnstileToken(
 		{
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({ ip, secret, response: token }),
+			body: JSON.stringify({ remoteip: ip, secret, response: token }),
 		},
 	);
 
@@ -129,11 +129,10 @@ export async function onRequestPost(context) {
 	const turnstileValid = await validateTurnstileToken(ip, token, secretKey);
 	if (!turnstileValid) {
 		// Return back to the login page with an error message
-		return Response.redirect("/login", 302, {
-			headers: {
-				Location: "/login?error=invalid-turnstile-token",
-			},
-		});
+		return Response.redirect(
+			new URL("/login?error=invalid-turnstile-token", request.url).toString(),
+			302,
+		);
 	}
 
 	// Perform your existing authentication logic here
@@ -194,5 +193,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/turnstile/tutorials/integrating-turnstile-waf-and-bot-management/#page","headline":"Integrate Turnstile, WAF, & Bot Management","description":"This tutorial will guide you on how to integrate Cloudflare Turnstile, Web Application Firewall (WAF), and Bot Management. This combination creates a robust defense against various threats, including automated attacks and malicious login attempts.","url":"https://developers.cloudflare.com/turnstile/tutorials/integrating-turnstile-waf-and-bot-management/","inLanguage":"en","image":"https://developers.cloudflare.com/turnstile/tutorials/integrating-turnstile-waf-and-bot-management/og.png?v=df9cb0f1ef7ac600","dateModified":"2026-05-05","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JavaScript","Authentication"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/turnstile/tutorials/integrating-turnstile-waf-and-bot-management/#page","headline":"Integrate Turnstile, WAF, & Bot Management","description":"This tutorial will guide you on how to integrate Cloudflare Turnstile, Web Application Firewall (WAF), and Bot Management. This combination creates a robust defense against various threats, including automated attacks and malicious login attempts.","url":"https://developers.cloudflare.com/turnstile/tutorials/integrating-turnstile-waf-and-bot-management/","inLanguage":"en","image":"https://developers.cloudflare.com/turnstile/tutorials/integrating-turnstile-waf-and-bot-management/og.png?v=df9cb0f1ef7ac600","dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JavaScript","Authentication"]}
 ```

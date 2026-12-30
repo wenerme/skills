@@ -12,6 +12,16 @@ agent:
 
 All
 
+**2026-12-29**
+
+Inference
+
+# Muse Spark Open Ultra-fast (preview)
+
+Ultra-fast is now available in Preview for **[Muse Spark Open](https://app.fireworks.ai/models/fireworks/muse-spark-open)**. Ultra-fast variants aim for 3-6x generation speed, and up to 8x for agentic coding tasks, with the same model and quality. To use it, set `model` to `accounts/fireworks/routers/muse-spark-open-ultrafast`.
+
+It is priced at \$3.125 input / \$0.375 cached input / \$10.625 output per 1M tokens. While in Preview, it uses ceilings of 21.6M Total Prompt TPM, 5.4M Uncached Prompt TPM, and 216k Generated TPM. Preview modes are under active development and may change quickly. See [Serverless Modes](https://docs.fireworks.ai/serverless/serverless-modes.md), [Serverless pricing](../serverless/pricing.md), and [Serverless rate limits](../serverless/rate-limits.md#models-by-tier).
+
 **2026-12-28**
 
 Inference

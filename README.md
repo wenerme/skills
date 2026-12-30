@@ -1788,7 +1788,7 @@ Use when implementing React state management with Zustand, including context-sco
 
 > 160 skills, 63620 files, 693 MiB total
 >
-> Updated: 2026-12-29 18:13 UTC
+> Updated: 2026-12-30 06:17 UTC
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1886,13 +1886,13 @@ Use when implementing React state management with Zustand, including context-sco
 | [llamafactory-docs](./skills/llamafactory-docs/SKILL.md) | 40 | 193 KiB |
 | [luanti-docs](./skills/luanti-docs/SKILL.md) | 176 | 1.7 MiB |
 | [mastra](./skills/mastra/SKILL.md) | 15 | 122 KiB |
-| [mastra-docs](./skills/mastra-docs/SKILL.md) | 1175 | 12 MiB |
+| [mastra-docs](./skills/mastra-docs/SKILL.md) | 1176 | 12 MiB |
 | [mihomo-docs](./skills/mihomo-docs/SKILL.md) | 215 | 866 KiB |
 | [mikro-orm-v6-to-v7](./skills/mikro-orm-v6-to-v7/SKILL.md) | 5 | 37 KiB |
 | [mikroorm-docs](./skills/mikroorm-docs/SKILL.md) | 87 | 1.4 MiB |
 | [mimo-docs](./skills/mimo-docs/SKILL.md) | 43 | 687 KiB |
 | [minimax-docs](./skills/minimax-docs/SKILL.md) | 48 | 978 KiB |
-| [model-reference](./skills/model-reference/SKILL.md) | 17 | 76 KiB |
+| [model-reference](./skills/model-reference/SKILL.md) | 17 | 77 KiB |
 | [nats-docs](./skills/nats-docs/SKILL.md) | 6 | 42 KiB |
 | [novita-docs](./skills/novita-docs/SKILL.md) | 13 | 71 KiB |
 | [openai-api](./skills/openai-api/SKILL.md) | 740 | 54 MiB |
@@ -1934,7 +1934,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [together-ai-docs](./skills/together-ai-docs/SKILL.md) | 9 | 1.2 MiB |
 | [transformers-docs](./skills/transformers-docs/SKILL.md) | 179 | 1.5 MiB |
 | [ui-ux-pro-max](./skills/ui-ux-pro-max/SKILL.md) | 93 | 3.7 MiB |
-| [ultralytics-docs](./skills/ultralytics-docs/SKILL.md) | 549 | 5.8 MiB |
+| [ultralytics-docs](./skills/ultralytics-docs/SKILL.md) | 548 | 5.8 MiB |
 | [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 395 KiB |
 | [vidu-docs](./skills/vidu-docs/SKILL.md) | 14 | 148 KiB |
 | [vite-docs](./skills/vite-docs/SKILL.md) | 59 | 568 KiB |
@@ -1942,7 +1942,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [vllm-docs](./skills/vllm-docs/SKILL.md) | 200 | 2.4 MiB |
 | [volcengine-ark-docs](./skills/volcengine-ark-docs/SKILL.md) | 37 | 1.7 MiB |
 | [wails-docs](./skills/wails-docs/SKILL.md) | 57 | 319 KiB |
-| [waku-docs](./skills/waku-docs/SKILL.md) | 45 | 363 KiB |
+| [waku-docs](./skills/waku-docs/SKILL.md) | 45 | 362 KiB |
 | [wavespeed-docs](./skills/wavespeed-docs/SKILL.md) | 14 | 83 KiB |
 | [wode-db-schema-pattern](./skills/wode-db-schema-pattern/SKILL.md) | 2 | 8.8 KiB |
 | [wode-emittery-pattern](./skills/wode-emittery-pattern/SKILL.md) | 2 | 9.8 KiB |

@@ -650,7 +650,7 @@ For the fastest possible troubleshooting, ensure your support ticket includes co
 To ensure efficient resolution when [contacting support](https://developers.cloudflare.com/support/contacting-cloudflare-support/), include as much relevant detail as possible in your ticket:
 
 - Context: Briefly describe the scenario or use case (for example, where the user was, what they were trying to do).
-- Reproduction steps: Describe the steps you took to reproduce the issue during troubleshhooting.
+- Reproduction steps: Describe the steps you took to reproduce the issue during troubleshooting.
 - Timestamps: Be specific and include the exact time and time zone when the issue occurred.
 - Troubleshooting attempts: Outline any troubleshooting steps or changes already attempted to resolve the issue.
 - Client diagnostics logs: Include the client diagnostics you downloaded from the dashboard or through the CLI.

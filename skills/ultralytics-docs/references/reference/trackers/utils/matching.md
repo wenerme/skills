@@ -23,3 +23,7 @@ keywords: Ultralytics, matching utils, linear assignment, IoU distance, embeddin
 <hr>
 
 ## ::: ultralytics.trackers.utils.matching.fuse_score
+
+<hr>
+
+## ::: ultralytics.trackers.utils.matching.smooth_feature

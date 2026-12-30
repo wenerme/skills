@@ -325,6 +325,8 @@
 
         支持的模型：Qwen 大语言模型（商业版、开源版）、Qwen-VL、Qwen-Coder、千问Audio、DeepSeek（阿里云直供、硅基流动直供）、Kimi（阿里云直供）、GLM（阿里云直供）、MiniMax（阿里云直供、稀宇科技直供）。
 
+        稀宇科技直供的 MiniMax/MiniMax-M2.7、MiniMax/MiniMax-M2.5 和 MiniMax/MiniMax-M2.1 将于 2027 年 1 月 1 日下线。请参见[迁移建议](/zh/model-studio/model-depreciation#cn2027jan01h)。
+
         <strong>具体模型名称和计费，请参见</strong>[选择模型](/zh/model-studio/models)。
 
         <strong>messages</strong>`array`<strong>（必选）</strong>

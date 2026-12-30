@@ -2,7 +2,7 @@
 
 > List of all 539 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
 > The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 574 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.4`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`, `amazon/ergo-1.0`.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.4`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`, `amazon/ergo-1.0`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -144,7 +144,7 @@
 | deepseek/deepseek-v4-pro | chat | 1.0M | $0.66/1M | $1.98/1M | deepseek, novita, deepinfra, baseten, azure, alibaba | reasoning, tool-use, implicit-caching, open-weights |
 | deepseek/deepseek-v4-pro-0813 | chat | 1.0M | $0.66/1M | $1.98/1M | deepseek, baseten, alibaba, parasail, digitalocean, streamlake, deepinfra, novita, tencent | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | deepseek/deepseek-v4.1-flash | chat | 1.0M | $0.04/1M | $0.20/1M | deepseek, novita, deepinfra, morph, fireworks, parasail, baseten, wafer, modal, particle, togetherai, alibaba, relace, inference-net, vertex, pareto, digitalocean, tencent | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
-| deepseek/deepseek-v4.1-flash-1017 | chat | 1.0M | $0.05/1M | $0.23/1M | deepinfra, inference-net, morph, parasail, baseten, relace, pareto, fireworks, alibaba, wafer, novita, togetherai, particle, runware, boundless, digitalocean, streamlake, sail-research, nebius, telnyx, mistral, vertex, subconscious | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| deepseek/deepseek-v4.1-flash-1017 | chat | 1.0M | $0.05/1M | $0.11/1M | deepinfra, inference-net, morph, parasail, baseten, relace, pareto, fireworks, alibaba, wafer, novita, togetherai, particle, runware, boundless, digitalocean, streamlake, sail-research, nebius, telnyx, mistral, vertex, subconscious | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-ultrafast | chat | 1.0M | $1.20/1M | $4.80/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1214 | chat | 1.0M | $0.05/1M | $0.22/1M | deepseek, relace, inference-net, parasail, boundless, fireworks, pareto, deepinfra, particle, baseten, modal, wafer, runware, togetherai, subconscious, digitalocean, sail-research | reasoning, tool-use, implicit-caching, file-input, vision, open-weights |
@@ -331,7 +331,7 @@
 | moonshotai/kimi-k3-fast | chat | 1M | $4.50/1M | $22.50/1M | fireworks, morph | reasoning, tool-use, implicit-caching, file-input, vision, structured-output, open-weights |
 | moonshotai/kimi-k3.1-pro | chat | 1.0M | $0.70/1M | $3.94/1M | moonshotai, togetherai, inference-net, nebius, morph, alibaba, baseten, modal, fireworks, parasail, runware, wafer, deepinfra, boundless, relace, digitalocean, pareto, particle | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | moonshotai/kimi-k3.1-pro-highspeed | chat | 1.0M | $4.00/1M | $20.00/1M | moonshotai, bedrock, alibaba, fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
-| moonshotai/kimi-k3.2-flash | chat | 1.0M | $0.30/1M | $1.20/1M | moonshotai | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| moonshotai/kimi-k3.2-flash | chat | 1.0M | $0.30/1M | $1.20/1M | moonshotai, modal | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | morph/morph-v3-fast | chat | 81.9K | $0.80/1M | $1.20/1M | morph | structured-output |
 | morph/morph-v3-large | chat | 81.9K | $0.90/1M | $1.90/1M | morph | structured-output |
 | nace-ai/drex-max-v2 | decision | 262.1K | $0.04/1M | $0.00/1M | nace-ai | decision, vision |
@@ -741,6 +741,7 @@ Alibaba's 27B dense multimodal model for agentic coding, tool use, research, and
 - **Max output tokens:** 262.1K
 - **Cached input cost:** $0.04/1M
 - **Zero data retention:** available
+- **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/alibaba/qwen3.8-27b>
 
 ### alibaba/qwen3.8-flash
@@ -3201,6 +3202,8 @@ Kimi K3.2 Flash is a fast, low-cost Moonshot AI model in the Kimi K3 series that
 
 - **Max output tokens:** 1.0M
 - **Cached input cost:** $0.006/1M
+- **Zero data retention:** available
+- **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/moonshotai/kimi-k3.2-flash>
 
 ### morph/morph-v3-fast
