@@ -13359,6 +13359,8 @@
 
 ### Kimi-月之暗面 <span id="a580a9aea67xs" />
 
+> kimi/kimi-k2.6、kimi/kimi-k2.7-code、kimi/kimi-k2.7-code-highspeed 将于 2027 年 1 月 1 日下线。建议提前切换至 Kimi-K3.2 或其他模型。
+
 计费规则：按输入Token和输出Token计费。
 
 <Tabs>
@@ -14828,6 +14830,8 @@
 </Tabs>
 
 ### MiniMax-稀宇科技 <span id="2a394289d6erj" />
+
+> MiniMax/MiniMax-M2.7、MiniMax/MiniMax-M2.5、MiniMax/MiniMax-M2.1 将于 2027 年 1 月 1 日下线。建议提前切换至 MiniMax-M4 或其他模型。
 
 计费规则：按输入Token和输出Token计费。
 

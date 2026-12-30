@@ -73,7 +73,9 @@
 
         支持的模型：Qwen 大语言模型（商业版、开源版）、Qwen-VL、Qwen-Coder、Qwen-Omni、DeepSeek（阿里云直供、硅基流动直供、快手万擎直供）、Kimi（阿里云直供、月之暗面直供）、GLM（阿里云直供）、MiniMax（阿里云直供、稀宇科技直供）。
 
-        > 三方直供模型仅在中国站的华北2（北京）地域可用，调用前需先在百炼控制台开通对应服务（以 SiliconFlow DeepSeek 为例：搜索 deepseek → 找到 SiliconFlow DeepSeek 模型卡片 → 单击立即开通 → 确认授权）。
+        > 三方直供模型仅在华北2（北京）地域可用，调用前需先在百炼控制台开通对应服务（以 SiliconFlow DeepSeek 为例：搜索 deepseek → 找到 SiliconFlow DeepSeek 模型卡片 → 单击立即开通 → 确认授权）。
+
+        月之暗面直供的部分 Kimi 模型和稀宇科技直供的部分 MiniMax 模型将于 2027 年 1 月 1 日下线。请核对[下线模型 ID 和迁移建议](/zh/model-studio/model-depreciation#cn2027jan01h)。
 
         <strong>具体模型名称和计费，请参见</strong>[百炼控制台](https://bailian.console.aliyun.com/model/market)。
 

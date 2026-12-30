@@ -34,6 +34,7 @@ Per-model pricing for headline models. Fast, Ultra-fast, and Flex variants appea
 | - | - | - | - |
 | [Ember-1](https://app.fireworks.ai/models/fireworks/ember-1) | \$3.00 / \$0.30 / \$15.00 | \$3.75 / \$0.375 / \$18.75 | \$1.50 / \$0.15 / \$7.50 |
 | [Muse Spark Open](https://app.fireworks.ai/models/fireworks/muse-spark-open) | \$1.25 / \$0.15 / \$4.25 | \$1.875 / \$0.225 / \$6.375 | \$0.625 / \$0.075 / \$2.125 |
+| [Muse Spark Open Ultra-fast (Preview)](https://app.fireworks.ai/models/fireworks/muse-spark-open) | \$3.125 / \$0.375 / \$10.625 | — | — |
 | [Inkling 2 Small](https://app.fireworks.ai/models/fireworks/inkling-2-small) | \$0.30 / \$0.03 / \$1.00 | \$0.375 / \$0.0375 / \$1.25 | — |
 | [Ultramarine 1.5 Flash](https://app.fireworks.ai/models/fireworks/ultramarine-1p5-flash) | \$0.30 / \$0.03 / \$1.00 | \$0.375 / \$0.0375 / \$1.25 | — |
 | [Inkling 2 Mini](https://app.fireworks.ai/models/fireworks/inkling-2-mini) | \$0.15 / \$0.015 / \$0.50 | \$0.1875 / \$0.01875 / \$0.625 | \$0.075 / \$0.0075 / \$0.25 |

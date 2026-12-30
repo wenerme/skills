@@ -43,7 +43,7 @@ Generates a response based on text or image prompts. The response ID can be used
 
 * `metadata` (object) — Not supported. Only maintained for compatibility reasons.
 
-* `min_p` (number | null) — Min-p sampling: tokens whose probability is below \`min\_p\` times the probability of the most likely token are excluded from sampling. Disabled when unset.
+* `min_p` (number | null) — Min-p sampling: tokens whose probability is below \`min\_p\` times the probability of the most likely token are excluded from sampling. When a model has a default min\_p, requests that omit it or send a lower value are sampled at that default. Otherwise it is disabled when unset.
 
 * `model` (string) — Model name for the model to use. Obtainable from \<https://console.x.ai/team/default/models> or \<https://docs.x.ai/docs/models>.
 

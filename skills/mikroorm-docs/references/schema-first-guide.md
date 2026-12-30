@@ -2720,7 +2720,6 @@ const settings: GenerateOptions = {
             prefix: false,
             object: false,
           },
-          false,
         );
         meta.sync();
       }
@@ -2741,7 +2740,6 @@ const settings: GenerateOptions = {
         runtimeType: 'Date',
         defaultRaw: 'CURRENT_TIMESTAMP',
       },
-      false,
     );
     trackClass.addProperty(
       {
@@ -2752,7 +2750,6 @@ const settings: GenerateOptions = {
         runtimeType: 'Date',
         defaultRaw: 'CURRENT_TIMESTAMP',
       },
-      false,
     );
     trackClass.sync();
 

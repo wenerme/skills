@@ -45,7 +45,7 @@ Durable Objects stored data can be viewed and written using [Data Studio](https:
 
 **Durable Objects stubs can now be directly constructed by name**
 
-A [`DurableObjectStub`](https://developers.cloudflare.com/durable-objects/api/stub) can now be directly constructed by created directly with [`DurableObjectNamespace::getByName`](https://developers.cloudflare.com/durable-objects/api/namespace/#getbyname).
+A [`DurableObjectStub`](https://developers.cloudflare.com/durable-objects/api/stub) can now be created directly by name with [`DurableObjectNamespace::getByName`](https://developers.cloudflare.com/durable-objects/api/namespace/#getbyname).
 
 ## 2025-04-07
 

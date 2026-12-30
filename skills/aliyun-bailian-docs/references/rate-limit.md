@@ -8167,6 +8167,8 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 
 #### Kimi-月之暗面直供 <span id="4c5e80ec70q4z" />
 
+> kimi/kimi-k2.6、kimi/kimi-k2.7-code、kimi/kimi-k2.7-code-highspeed 将于 2027 年 1 月 1 日下线。建议提前切换至 Kimi-K3.2 或其他模型。
+
 <Tabs>
   <Tab title="华北2（北京）">
     <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
@@ -9182,6 +9184,8 @@ TPM 限流值按<strong>百炼平台月消费金额</strong>分档，支持的�
 </Tabs>
 
 #### MiniMax-稀宇科技直供 <span id="d92c3ff8f4tw1" />
+
+> MiniMax/MiniMax-M2.7、MiniMax/MiniMax-M2.5、MiniMax/MiniMax-M2.1 将于 2027 年 1 月 1 日下线。建议提前切换至 MiniMax-M4 或其他模型。
 
 <Tabs>
   <Tab title="华北2（北京）">

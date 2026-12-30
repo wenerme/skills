@@ -36,9 +36,16 @@ The standard 2.6 model supports 4–30 seconds of output at 720p, 1080p, or 4K, 
 
 Both channels list a 20% discount on Flash token rates across supported resolutions from December 22, 2026 at 21:00 (UTC+8) through the end of January 14, 2027 for individuals and January 31, 2027 for businesses. Use the regional price table for actual billing; advertised per-second examples are estimates.
 
-### Cloudflare AI Gateway (Seedance 2.6)
+### Cloudflare AI Gateway
 
 Checked 2026-12-24. Cloudflare lists standard Seedance 2.6 as the third-party route `bytedance/seedance-2.6`. Use the gateway's own access and billing, not the Beijing or Singapore direct model ID or Flash discount. The [Cloudflare model card](https://developers.cloudflare.com/ai/models/bytedance/seedance-2.6/) lists USD 0.2528 per second at 720p without video input, with separate rates for video input and higher resolutions. Check the live price and account access before routing jobs; this listing does not establish a Flash route.
+
+Additional third-party routes checked 2026-12-30; use the gateway's prices and verify account access separately from the providers' direct APIs.
+
+| Gateway model ID | Output and pricing notes |
+| --- | --- |
+| [`meta/muse-video-2.0`](https://developers.cloudflare.com/ai/models/meta/muse-video-2.0/) | 4–30 seconds, 720p only, with synchronized audio. The card lists USD 0.08 per second. |
+| [`minimax/hailuo-02`](https://developers.cloudflare.com/ai/models/minimax/hailuo-02/) | Text, image, or first/last frames. The card lists USD 0.49 for a 6-second 1080p clip; consult the resolution and duration rates rather than applying the default per-second rate to every tier. |
 
 ### Alibaba Cloud Model Studio (Bailian)
 
@@ -72,6 +79,7 @@ Standard Seedance 2.6 and HappyWan checked 2026-12-20; PixVerse and its pricing 
 | ByteDance Seedance 2.6 | Use the Seedance 2.6 templates for text, first/last-frame, or reference input. Generates 4–30 second clips in 720p, 1080p, or native 4K with synchronized audio. Editing preserves the input clip's length and aspect ratio. |
 | ByteDance Seedance 2.6 Flash | Added in [ComfyUI v0.50.0](https://docs.comfy.org/changelog#v0-50-0). The [current node guide](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-6#flash) lists 480p, 720p, and 1080p, up to 30 seconds. Use Comfy credit pricing, not the direct Flash API rates. |
 | Meta Muse Video 2 | Added in v0.50.0. Supports generation from text, images, or reference media, and has separate edit and extend nodes. |
+| Creatify Boreal-H3 | Checked 2026-12-30. The [node guide](https://docs.comfy.org/tutorials/partner-nodes/creatify/boreal-h3) lists 1–15 second clips with sound at 768p or 1088p, and up to 14 seconds at 2K. Uses Comfy credits; resolution, duration, and connected references affect billing. |
 | HappyWan `happywan-prime` | Select `4K` or `4K HDR` in the HappyWan node. Use SDR for reference video even when selecting HDR output. The standard `happywan` option does not list 4K. |
 | PixVerse V7 | Text, image, or reference input; 3–60 second clips with audio at up to 2K. On Reference to Video, connected reference clips add to the [billable duration](https://docs.comfy.org/tutorials/partner-nodes/pricing#pixverse-v7). |
 

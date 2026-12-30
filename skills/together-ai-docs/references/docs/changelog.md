@@ -56,6 +56,10 @@ If you call this endpoint with a project key for organization-wide reporting, sw
 
 **December 18, 2026**
 
+## More HIPAA-eligible serverless models
+
+`zai-org/GLM-5.3-Flash` now supports [HIPAA-eligible inference](https://docs.together.ai/docs/serverless/overview.md#hipaa-eligible-inference) on serverless.
+
 ## Model deprecations
 
 The following models have been deprecated and are no longer available on serverless:
@@ -92,10 +96,19 @@ DeepSeek V4.1 Flash 1214 makes more parallel tool calls than DeepSeek V4.1 Flash
 The following models are now available on [serverless](serverless/models.md):
 
 * `deepseek-ai/DeepSeek-V4.1-Flash-1214-fast`: a faster serving tier of `deepseek-ai/DeepSeek-V4.1-Flash-1214`. 1,000,000 context length, NVFP4 quantization, function calling, and structured outputs. Pricing: \$0.48 input / \$1.92 output / \$0.0096 cached input (per 1M tokens).
+* `deepseek-ai/DeepSeek-V4.1-Flash-1214-spot`: 1,048,576 context length. Pricing: \$0.06 input / \$0.24 output (per 1M tokens).
 
 ## Delete several models at once in the console
 
 You can now delete several models at once on the **My models** tab of the [Models](https://api.together.ai/models?category=my-models) page. Select the checkboxes of the models you want to delete, then select **Delete**. To find old models, use the new **Created** filter with an option such as **Older than 60 days**. See [Delete models](https://docs.together.ai/docs/dedicated-endpoints/custom-models.md#delete-models) for details.
+
+## More geo-specific inference models
+
+`deepseek-ai/DeepSeek-V4.1-Flash-1214` is now available through [geo-specific inference](https://docs.together.ai/docs/serverless/geo-specific-inference.md) in the United States. Pricing: \$0.30 input / \$1.20 output / \$0.006 cached input (per 1M tokens).
+
+## More HIPAA-eligible serverless models
+
+`MiniMaxAI/MiniMax-M3.1-Flash` now supports [HIPAA-eligible inference](https://docs.together.ai/docs/serverless/overview.md#hipaa-eligible-inference) on serverless.
 
 **December 16, 2026**
 
@@ -119,11 +132,50 @@ The following models are now available on [serverless](serverless/models.md):
 
 * `deepseek-ai/DeepSeek-V4.1-Flash-1214`: 1,000,000 context length, FP4 quantization, function calling, and structured outputs. Pricing: \$0.24 input / \$0.96 output / \$0.0048 cached input (per 1M tokens).
 
+## More HIPAA-eligible serverless models
+
+`deepseek-ai/DeepSeek-V4.1-Flash-1214` now supports [HIPAA-eligible inference](https://docs.together.ai/docs/serverless/overview.md#hipaa-eligible-inference) on serverless.
+
+## Post-training: FP4 preparation for Nemotron 3.5 Super VL
+
+Low-rank adapters (LoRAs) trained on `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B` can now go through [FP4 preparation](https://docs.together.ai/docs/post-training/prepare-for-fp4-inference.md), which takes about 5 hours. Prepared models register against `nvidia/NVIDIA-Nemotron-3.5-Super-VL-NVFP4`.
+
+## Traffic splits in cross-project endpoint reads
+
+Cross-project and organization endpoint lists now return another project's `trafficSplit` only when your credentials can read every deployment in the split. Otherwise, they omit the field instead of returning a partial split. Getting a single endpoint in another project doesn't return `trafficSplit`.
+
+See [List resources](https://docs.together.ai/docs/dedicated-endpoints/manage.md#list-resources) for details.
+
+## Pricing update
+
+Post-training on `B200-SXM` GPUs now costs \$11 per GPU-hour, up from \$9.
+
+See [Post-training pricing](https://docs.together.ai/docs/post-training/pricing.md) for details.
+
 **December 14, 2026**
 
 ## Post-training: prefixed model resource and session IDs
 
 New [post-training](https://docs.together.ai/docs/post-training/overview.md) model resource IDs start with `mr_`, and new training session IDs start with `ts_`, so you can tell the two apart. Each prefix is followed by 32 hexadecimal digits, as in `mr_3f2b8c1e7a4d4e599b0a6c1d2e3f4a5b`. Existing model resources and sessions keep their current IDs, which are universally unique identifiers (UUIDs). The API and CLI accept both forms. If your code checks that these IDs are UUIDs, update it to accept the prefixed form too.
+
+## HIPAA-eligible serverless inference
+
+Serverless inference now supports [HIPAA-eligible inference](https://docs.together.ai/docs/administration/security.md#hipaa-eligible-inference) on select models, starting with `deepseek-ai/DeepSeek-V4.1-Flash-1017`. Set `compliance` to `hipaa` on a chat completions request to run it only in HIPAA-eligible data centers. Your organization needs a signed Business Associate Agreement (BAA) first. To request one, [contact sales](https://www.together.ai/contact-sales).
+
+See [HIPAA-eligible inference](https://docs.together.ai/docs/serverless/overview.md#hipaa-eligible-inference) for details.
+
+## New dedicated endpoint models
+
+The following models are now available for deployment on [dedicated endpoints](https://docs.together.ai/docs/dedicated-endpoints/models.md):
+
+* `cohere-voice/cohere-transcribe-2.0` (speech-to-text).
+* `Qwen/Qwen4-35B-A3B`.
+
+## Target preemptible nodes on Slurm clusters
+
+Slurm nodes now carry a `preemptible` or `non-preemptible` feature. Add `--constraint=preemptible` to run an interruptible job only on preemptible nodes, or `--constraint=non-preemptible` to keep a job off them.
+
+See [Schedule workloads on preemptible nodes](https://docs.together.ai/docs/preemptible-compute.md#schedule-workloads-on-preemptible-nodes) for details.
 
 **December 11, 2026**
 
@@ -153,6 +205,18 @@ See [Get organization billing usage](https://docs.together.ai/reference/org-bill
 * **Config release channels:** [`tg models configs`](https://docs.together.ai/reference/cli/models#configs-list) shows each config revision's release channels in a new **Channels** column. The new `--channel` flag takes `stable`, the default, which lists the revisions that published deployment profiles pin.
 * **Billing usage in the SDK:** `client.organization.billing.list_usage()` returns your organization's line items from the [billing usage API](https://docs.together.ai/reference/org-billing-usage.md) (`GET /v1/org/billing/usage`).
 
+## Model deprecations
+
+The following models are no longer available for deployment on [dedicated endpoints](https://docs.together.ai/docs/dedicated-endpoints/models.md):
+
+* `deepseek-ai/DeepSeek-V4-Flash`.
+* `deepseek-ai/DeepSeek-V4-Flash-0731`.
+* `deepseek-ai/DeepSeek-V4-Pro`.
+* `deepseek-ai/DeepSeek-V4-Pro-0813`.
+* `moonshotai/Kimi-K2.7-Code`.
+
+See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration options.
+
 **December 10, 2026**
 
 ## New serverless models
@@ -160,6 +224,18 @@ See [Get organization billing usage](https://docs.together.ai/reference/org-bill
 The following models are now available on [serverless](serverless/models.md):
 
 * `deepseek-ai/DeepSeek-V4.1-Flash-1017-spot`: 1,000,000 context length, NVFP4 quantization, function calling, and structured outputs. Pricing: \$0.20 input / \$0.80 output / \$0.004 cached input (per 1M tokens).
+
+## Organization API keys
+
+[Organization API keys](https://docs.together.ai/docs/administration/api-keys.md#organization-api-keys) authenticate organization-level management actions, such as reading organization-wide billing usage. They can't run inference or access project resources. Organization admins create and revoke them in the console. Organizations on the [Limited tier](https://docs.together.ai/docs/administration/billing.md#account-tiers) can't create them.
+
+## Pricing update
+
+The following models have lower pricing. All usage is now billed at the new rates (per 1M tokens):
+
+* `zai-org/GLM-5.3`: \$1.40 → \$1.26 (input), \$4.40 → \$3.96 (output), \$0.26 → \$0.234 (cached input).
+
+See [Serverless models](serverless/models.md) for the full pricing catalog.
 
 **December 9, 2026**
 
@@ -173,6 +249,14 @@ The following models have been deprecated and are no longer available on serverl
 * `together/Tev1-4B-experimental`. There's no direct replacement.
 
 `deepseek-ai/DeepSeek-V4-Pro-0813`, `thinkingmachines/Inkling`, and `openai/gpt-oss-120b` remain available through on-demand [dedicated endpoints](https://docs.together.ai/docs/dedicated-endpoints.md). See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration options.
+
+**December 8, 2026**
+
+## WebRTC for realtime speech-to-text and text-to-speech
+
+Realtime transcription and text-to-speech now accept WebRTC connections from browsers and mobile apps. Your server creates a short-lived client secret for each session, so your API key never reaches the browser. The browser handles audio encoding, playback, and packet loss.
+
+See [Transcribe over WebRTC](https://docs.together.ai/docs/inference/transcription/webrtc.md) and [Text-to-speech over WebRTC](https://docs.together.ai/docs/inference/text-to-speech/webrtc.md) for details.
 
 **December 7, 2026**
 
@@ -204,6 +288,16 @@ See [Single-node variants](https://docs.together.ai/docs/post-training/supported
 ## Messages API and Responses API support Kimi K3.1 Pro
 
 The [Messages API](https://docs.together.ai/docs/inference/messages-api.md) and [Responses API](https://docs.together.ai/docs/inference/responses-api.md) now support `moonshotai/Kimi-K3.1-Pro` on serverless inference.
+
+## Post-training: more models in the rollout estimator
+
+The [rollout estimator](https://docs.together.ai/docs/post-training/rollout-estimator.md) now supports every model in the post-training catalog, plus `Qwen/Qwen3.5-9B`.
+
+**December 3, 2026**
+
+## Project cost analytics is out of early access
+
+[Project cost analytics](https://docs.together.ai/docs/administration/cost-tracking.md) is no longer in early access. Costs can still be inaccurate for projects that run legacy v1 dedicated endpoints.
 
 **December 2, 2026**
 
@@ -237,6 +331,21 @@ You can now fine-tune `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B` on image a
 
 See [Vision fine-tuning](https://docs.together.ai/docs/fine-tuning/vision.md) for details.
 
+## Post-training: multi-LoRA deployment for DeepSeek V4.1 Flash
+
+You can now [attach adapters to a multi-LoRA deployment](https://docs.together.ai/docs/post-training/multi-lora-deployment.md) for two more [post-training](https://docs.together.ai/docs/post-training/overview.md) models. These adapters can't deploy with `--merge`.
+
+* `deepseek-ai/DeepSeek-V4.1-Flash`: Adapters register against `deepseek-ai/DeepSeek-V4.1-Flash-FP8`.
+* `deepseek-ai/DeepSeek-V4.1-Flash-1017`: Adapters register against `deepseek-ai/DeepSeek-V4.1-Flash-1017-MXFP4`.
+
+See [Checkpoints and deployment](https://docs.together.ai/docs/post-training/supported-models.md#checkpoints-and-deployment) for details.
+
+## Post-training: faster failures when a model resource stops
+
+When a model resource stops or fails, its running operations now fail right away with `SESSION_NOT_ACTIVE`, instead of waiting until their `timeout` runs out.
+
+See [Operation errors](https://docs.together.ai/docs/post-training/limits-and-errors.md#operation-errors) for details.
+
 **December 1, 2026**
 
 ## Together Python SDK and CLI 3.6.0
@@ -249,6 +358,16 @@ See [Vision fine-tuning](https://docs.together.ai/docs/fine-tuning/vision.md) fo
 
 The console's **New shadow test** form takes one or more **Shadow deployments**, so one shadow test can mirror an endpoint's traffic to several deployments. Every target uses the same sample rate and gets the same requests. The create and edit forms now name every target in their summary. See [Run a shadow experiment](https://docs.together.ai/docs/dedicated-endpoints/shadow-experiments.md) for details.
 
+## Post-training: dedicated deployment for Nemotron 3.5 Lightning
+
+Checkpoints trained on `nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B` in [post-training](https://docs.together.ai/docs/post-training/overview.md) now register against `nvidia/Nemotron-3.5-Lightning-30B-A3B-FP8`. Deploy them with `--merge` or [attach adapters to a multi-LoRA deployment](https://docs.together.ai/docs/post-training/multi-lora-deployment.md).
+
+See [Checkpoints and deployment](https://docs.together.ai/docs/post-training/supported-models.md#checkpoints-and-deployment) for details.
+
+## Batch discount for speech recognition
+
+`nvidia/parakeet-tdt-0.6b-v3` now runs at 50% off in [batch jobs](https://docs.together.ai/docs/inference/batch/overview.md#discounted-models).
+
 ## Model deprecations
 
 The following models have been deprecated and are no longer available on serverless:
@@ -257,6 +376,23 @@ The following models have been deprecated and are no longer available on serverl
 
 See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration options.
 
+**November 30, 2026**
+
+## Post-training: DeepSeek V4.1 Flash
+
+`deepseek-ai/DeepSeek-V4.1-Flash` is available for [post-training](https://docs.together.ai/docs/post-training/overview.md): low-rank adapter (LoRA) training on `B200-SXM`, a 163,840-token training context, a 167,936-token generator context, rank up to 32, and up to three adapter sessions per resource.
+
+See [Supported models](https://docs.together.ai/docs/post-training/supported-models.md) for details.
+
+## Post-training cookbook updates
+
+* **DeepSeek codec:** The [cookbook](https://docs.together.ai/docs/post-training/cookbook-overview.md) now renders `deepseek-ai/DeepSeek-V4.1-Flash` and `deepseek-ai/DeepSeek-V4.1-Flash-1017` with `DeepSeekV41Codec`, so cookbook recipes run on both models. For these models, `thinking_effort` also accepts a whole number from 1 to 100 as a string, such as `"60"`.
+* **Distillation recipes:** New recipes distill Kimi K3.1 Pro's translations into a Qwen3.8 27B LoRA adapter for lower-resource languages, such as Lao.
+
+## Post-training: create model resources in the console
+
+The **Create model resource** dialog in the [console](https://docs.together.ai/docs/post-training/model-resources.md#manage-resources-in-the-console) now takes a **Workload**, which sets the resource's trainer and generator layout, and an **Idle timeout**. It also shows the resource's price before you create it.
+
 **November 25, 2026**
 
 ## Together Python SDK and CLI 3.5.0
@@ -264,6 +400,12 @@ See [Deprecations](https://docs.together.ai/docs/deprecations.md) for migration 
 **What's new:**
 
 * **Placement flags for A/B tests and shadows:** [`tg endpoints ab` and `tg endpoints shadow`](https://docs.together.ai/reference/cli/endpoints) accept the same placement flags as `tg endpoints deploy`. Pass `--placement` with a placement profile ID, or set inline placement with `--placement.regions` and `--placement.constraint`. You can't combine `--placement` with the inline `--placement.*` flags.
+
+## Fine-tuning: linear-attention LoRA modules for Qwen models
+
+Fine-tuning jobs on Qwen3.5, Qwen3.6, and Qwen3.8 models now accept the linear-attention modules `in_proj_qkv`, `in_proj_z`, `in_proj_b`, `in_proj_a`, and `out_proj` in `lora_trainable_modules`. The default `all-linear` trains them on dense models. On mixture-of-experts (MoE) models, list them explicitly.
+
+See [Default target modules](https://docs.together.ai/docs/fine-tuning/lora-vs-full.md#default-target-modules) for details.
 
 **November 24, 2026**
 
@@ -300,6 +442,17 @@ See [Supported models](https://docs.together.ai/docs/post-training/supported-mod
 
 Nemotron 3.5 Super VL's [post-training](https://docs.together.ai/docs/post-training/overview.md) ID is now `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B`, without the `-BF16` suffix. The API no longer accepts `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16`, so update the `base_model` you pass when you create a resource. The model still trains on the same BF16 weights.
 
+## Post-training: rollout price estimator
+
+The [rollout estimator](https://docs.together.ai/docs/post-training/rollout-estimator.md) estimates the time, billed GPU-hours, and price of post-training rollouts for a model and workload, without writing code. It uses the public list price. For your organization's price, call `client.post_training.rollouts.estimate` with your API key.
+
+**November 20, 2026**
+
+## Console updates
+
+* **Deploy a fine-tuned model from its job page:** Newly completed jobs on the [fine-tuning jobs dashboard](https://api.together.ai/fine-tuning) show **Deploy on dedicated** on the **Output model** card, which opens the endpoint create form with your model selected. Older jobs don't show the button. See [Deploy a fine-tuned model](https://docs.together.ai/docs/fine-tuning/deployment.md#deploy-on-a-dedicated-endpoint) for details.
+* **Notifications for model resources:** Select **Notify me** on a starting post-training [model resource](https://docs.together.ai/docs/post-training/model-resources.md#manage-resources-in-the-console) to get a browser notification when it becomes `READY` or enters `ERROR`. The console tab must stay open.
+
 **November 19, 2026**
 
 ## New serverless models
@@ -307,6 +460,12 @@ Nemotron 3.5 Super VL's [post-training](https://docs.together.ai/docs/post-train
 The following models are now available on [serverless](serverless/models.md):
 
 * `tencent/Hy4`: 1,048,576 context length, NVFP4 quantization, text and image input, reasoning, function calling, and structured outputs. Pricing: \$0.834 input / \$2.501 output / \$0.042 cached input (per 1M tokens).
+
+## Style instructions for Qwen3 TTS
+
+`Qwen/Qwen3-TTS-12Hz-1.7B` now accepts a style instruction of up to 500 characters in `extra_params.instructions`, which sets the emotion, tone, or pace of a preset voice. It works over HTTP, streaming, and the [WebSocket API](https://docs.together.ai/docs/inference/text-to-speech/websocket.md).
+
+See [Qwen3 TTS style instructions](https://docs.together.ai/docs/inference/text-to-speech/overview.md#qwen3-tts-style-instructions) for details.
 
 **November 18, 2026**
 
@@ -316,6 +475,37 @@ The following models are now available on [serverless](serverless/models.md):
 
 * **Tinker 0.39.0 compatibility:** The [Tinker-compatible client](https://docs.together.ai/docs/post-training/migrate-from-tinker.md) now builds on `tinker` 0.39.0, which the `tinker` extra installs. It follows Tinker 0.39's call styles, so inside a running event loop you can `await` the same calls you make in synchronous code. `ServiceClient` now works as a context manager that closes every training client it created. `forward_backward` now returns per-datum log-probabilities by default, as Tinker does.
 * **Deployment placement in Jig:** The `[tool.jig.deploy]` section of your [Jig config](https://docs.together.ai/reference/cli/jig.md) accepts two placement settings. `placement_group` puts every deployment that shares its value on one cluster, and `regions` limits a deployment to clusters in the regions you list. `tg beta jig status` shows both when they're set.
+
+## Post-training: rollout estimate API
+
+[`POST /v1/rl/rollouts/estimate`](https://docs.together.ai/reference/post-training/rollouts-estimate) estimates a rollout's time, GPU-hours, and price for a supported model and GPU type, so you can size a run before you start it. In the Python SDK 3.2.0 and later, call `client.post_training.rollouts.estimate`.
+
+## Request routing for dedicated containers (alpha)
+
+A new routing layer for [dedicated container inference](https://docs.together.ai/docs/dedicated-containers/overview.md) is in alpha. It authenticates each request and forwards it to a ready replica over HTTP, gRPC, or WebSockets, with support for session affinity and replica pinning. Its endpoint URL isn't published yet, so [contact sales](https://www.together.ai/contact-sales) for access.
+
+See [Request routing](https://docs.together.ai/docs/dedicated-containers/request-routing.md) for details.
+
+## Post-training: DeepSeek V4.1 Flash 1017
+
+`deepseek-ai/DeepSeek-V4.1-Flash-1017` is available for [post-training](https://docs.together.ai/docs/post-training/overview.md): low-rank adapter (LoRA) training on `B200-SXM`, a 163,840-token training context, a 167,936-token generator context, rank up to 32, and up to three adapter sessions per resource.
+
+See [Supported models](https://docs.together.ai/docs/post-training/supported-models.md) for details.
+
+## Post-training updates
+
+* **Pipeline weight sync on LoRA sessions:** The post-training service now accepts `WEIGHT_SYNC_TYPE_PIPELINE` on LoRA sessions, so every weight sync mode works on both LoRA and full-weight sessions. The cookbook still requires full-weight training for it. See [Async training](https://docs.together.ai/docs/post-training/multi-turn-recipes.md#async-training).
+* **Idle stop time in the console:** A model resource's details page shows **Stops if idle at**, the earliest time the resource can stop for inactivity. See [Manage resources in the console](https://docs.together.ai/docs/post-training/model-resources.md#manage-resources-in-the-console).
+* **Qwen3.8-27B checkpoints:** Inference checkpoints from `Qwen/Qwen3.8-27B` sessions are now saved in FP8, the format dedicated model inference serves. To keep training, resume from a [training checkpoint](https://docs.together.ai/docs/post-training/checkpoints.md#resume-or-fork-a-run).
+* **Nemotron 3.5 Super VL in the cookbook:** Cookbook recipes now run on Nemotron 3.5 Super VL, with `thinking_effort` set to `medium` or `high`.
+
+## More geo-specific inference models
+
+`moonshotai/Kimi-K3.1-Pro` is now available through [geo-specific inference](https://docs.together.ai/docs/serverless/geo-specific-inference.md) in the United States. Pricing: \$2.50 input / \$12.50 output / \$0.25 cached input (per 1M tokens).
+
+## GB200 GPU type renamed to `GB200_NVL`
+
+The clusters API now uses `GB200_NVL` for GB200 GPU clusters and rejects `GB200_SXM`. Update any scripts that pass `GB200_SXM` to [`tg clusters create`](https://docs.together.ai/reference/cli/clusters#create-a-cluster) or the API.
 
 **November 17, 2026**
 
@@ -344,6 +534,11 @@ See [Supported models](https://docs.together.ai/docs/fine-tuning/supported-model
 * **`stop` returns sooner:** `ModelResourcesClient.stop` now returns as soon as the API accepts the [stop](https://docs.together.ai/docs/post-training/model-resources.md#stop-a-resource), which is when billing ends. It no longer waits for the resource to finish stopping.
 * **Evaluations removed from the CLI:** Following the Evaluations shutdown, `tg evals` commands fail with `Service discontinued`, and [`tg files upload`](https://docs.together.ai/reference/cli/files#upload) no longer accepts `--purpose eval`. The `client.evals` methods are marked as deprecated.
 
+## Console updates
+
+* **Six months of cost analytics:** A [cost analytics](https://docs.together.ai/docs/administration/cost-tracking.md) time range can now cover up to six months, up from 31 days.
+* **Preemptible capacity progress:** The clusters list and cluster details page show **Preemptible Nodes** as ready nodes over allocated nodes, followed by the target while the cluster is below it (for example, `1/2 (max 3)`). See [Request preemptible capacity](https://docs.together.ai/docs/preemptible-compute.md#request-preemptible-capacity).
+
 **November 16, 2026**
 
 ## HIPAA-eligible deployments for dedicated model inference
@@ -366,6 +561,10 @@ See [Create a HIPAA-eligible deployment](https://docs.together.ai/docs/dedicated
 ## Default expiry for Jig secrets
 
 New [Jig secrets](https://docs.together.ai/docs/deployments-jig.md#secrets) now expire after 14 days unless you set a shorter lifetime with `--ttl`. Before a secret expires, the project's admins and the secret's creator get a daily email reminder. An expired secret is deleted, so new replicas can't read it. Existing replicas keep the value until they terminate. To renew a secret, set a new value or set it again with `--ttl`.
+
+## Adapter serving state on multi-LoRA deployments
+
+Each adapter on a [multi-LoRA deployment](https://docs.together.ai/docs/post-training/multi-lora-deployment.md#list-attached-adapters) now reports one `serving_state`, so you no longer need to check each cluster. The state is `ADAPTER_SERVING_STATE_INACTIVE` while the deployment isn't running. Reading it from the SDK requires Python SDK 3.2.0 or later.
 
 **November 13, 2026**
 
@@ -404,6 +603,17 @@ The following models are now available on [serverless](serverless/models.md):
 ## Evaluations retired
 
 Evaluations have been shut down and are no longer available. This covers the evaluations API, the `client.evals` methods in the Python and TypeScript SDKs, the `tg evals` CLI commands, and the **Evaluations** page in the console. For questions, [contact support](https://portal.usepylon.com/together-ai/forms/support-request).
+
+## Pricing update
+
+The following GPU prices have changed (per GPU-hour):
+
+* **Dedicated endpoints:** `1xnvidia-b200-180gb` is \$9.29, up from \$8.99.
+* **Dedicated containers:** `b200-192gb` is \$9.29, up from \$8.99. `h200-140gb` is \$5.99, down from \$6.65.
+* **GPU clusters on NVIDIA HGX B200:** \$4.65 (preemptible), \$9.29 (on-demand), \$8.69 (3-30 days), and \$7.99 (31-90 days).
+* **GPU clusters on NVIDIA HGX B300:** \$5.75 (preemptible), \$11.49 (on-demand), \$10.59 (3-30 days), and \$9.89 (31-90 days).
+
+See [GPU cluster billing](https://docs.together.ai/docs/gpu-clusters-billing.md), [Dedicated endpoint pricing](dedicated-endpoints/pricing.md), and [Dedicated container pricing](https://docs.together.ai/docs/dedicated-containers/pricing.md) for the full rates.
 
 **November 11, 2026**
 
