@@ -12406,6 +12406,198 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
     </table>
   </Tab>
 
+  <Tab title="美国（弗吉尼亚）">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+      <colgroup>
+        <col style={{ width: "35%" }} />
+
+        <col style={{ width: "15%" }} />
+
+        <col style={{ width: "25%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr>
+          <th rowSpan={2} style={{ verticalAlign: "top" }}>
+            <strong>模型名称</strong>
+          </th>
+
+          <th rowSpan={2} style={{ verticalAlign: "top" }}>
+            <strong>服务部署范围</strong>
+          </th>
+
+          <th colSpan={2} style={{ verticalAlign: "top" }}>
+            <strong>限流条件（超出任一数值时触发限流）</strong>
+
+            > <strong>以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制</strong>
+          </th>
+        </tr>
+
+        <tr>
+          <th style={{ verticalAlign: "top" }}>
+            <strong>每分钟调用次数（RPM）</strong>
+          </th>
+
+          <th style={{ verticalAlign: "top" }}>
+            <strong>每分钟消耗Token数（TPM）</strong>
+
+            > <strong>含输入与输出Token</strong>
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            qwen3.7-text-embedding
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            24,000
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            1,000,000
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </Tab>
+
+  <Tab title="德国（法兰克福）">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+      <colgroup>
+        <col style={{ width: "35%" }} />
+
+        <col style={{ width: "15%" }} />
+
+        <col style={{ width: "25%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr>
+          <th rowSpan={2} style={{ verticalAlign: "top" }}>
+            <strong>模型名称</strong>
+          </th>
+
+          <th rowSpan={2} style={{ verticalAlign: "top" }}>
+            <strong>服务部署范围</strong>
+          </th>
+
+          <th colSpan={2} style={{ verticalAlign: "top" }}>
+            <strong>限流条件（超出任一数值时触发限流）</strong>
+
+            > <strong>以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制</strong>
+          </th>
+        </tr>
+
+        <tr>
+          <th style={{ verticalAlign: "top" }}>
+            <strong>每分钟调用次数（RPM）</strong>
+          </th>
+
+          <th style={{ verticalAlign: "top" }}>
+            <strong>每分钟消耗Token数（TPM）</strong>
+
+            > <strong>含输入与输出Token</strong>
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            qwen3.7-text-embedding
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            24,000
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            1,000,000
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </Tab>
+
+  <Tab title="日本（东京）">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+      <colgroup>
+        <col style={{ width: "35%" }} />
+
+        <col style={{ width: "15%" }} />
+
+        <col style={{ width: "25%" }} />
+
+        <col style={{ width: "25%" }} />
+      </colgroup>
+
+      <thead>
+        <tr>
+          <th rowSpan={2} style={{ verticalAlign: "top" }}>
+            <strong>模型名称</strong>
+          </th>
+
+          <th rowSpan={2} style={{ verticalAlign: "top" }}>
+            <strong>服务部署范围</strong>
+          </th>
+
+          <th colSpan={2} style={{ verticalAlign: "top" }}>
+            <strong>限流条件（超出任一数值时触发限流）</strong>
+
+            > <strong>以下为每分钟限流条件，服务可能按 RPS（RPM/60）与 TPS（TPM/60）限制</strong>
+          </th>
+        </tr>
+
+        <tr>
+          <th style={{ verticalAlign: "top" }}>
+            <strong>每分钟调用次数（RPM）</strong>
+          </th>
+
+          <th style={{ verticalAlign: "top" }}>
+            <strong>每分钟消耗Token数（TPM）</strong>
+
+            > <strong>含输入与输出Token</strong>
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            qwen3.7-text-embedding
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            24,000
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            1,000,000
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </Tab>
+
   <Tab title="中国香港">
     <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
       <colgroup>
@@ -12449,6 +12641,24 @@ Qwen-Audio-TTS/CosyVoice声音复刻/设计共用一个模型，共用限流额�
       </thead>
 
       <tbody>
+        <tr>
+          <td style={{ verticalAlign: "top" }}>
+            qwen3.7-text-embedding
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            全球
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            24,000
+          </td>
+
+          <td style={{ verticalAlign: "top" }}>
+            1,000,000
+          </td>
+        </tr>
+
         <tr>
           <td style={{ verticalAlign: "top" }}>
             text-embedding-v4

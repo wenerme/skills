@@ -11133,6 +11133,27 @@
     ## 2026 年 <span id="region-2-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="region-2-2026-12-31-qwen3-7-text-embedding">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-31
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen3.7-text-embedding
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">部署范围：全球</span>
+            <span className="rkb-update-tag">文本向量</span>
+          </div>
+
+          <p>是通义实验室基于Qwen3.7训练的多语言文本统一向量模型，相较text-embedding-v4版本在文本检索、聚类、分类性能大幅提升；在MTEB多语言、中英、Code检索等评测任务上效果提升20%；支持256\~2560维用户自定义向量维度。</p>
+
+          [模型详情](https://bailian.console.aliyun.com/us-east-1/model/market/detail/qwen3.7-text-embedding?serviceSite=global)
+        </div>
+      </div>
+
       <div className="rkb-update" id="region-2-2026-12-30-qwen-image-3-5">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">
@@ -13267,6 +13288,27 @@
     ## 2026 年 <span id="region-3-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="region-3-2026-12-31-qwen3-7-text-embedding">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-31
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen3.7-text-embedding
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">部署范围：全球</span>
+            <span className="rkb-update-tag">文本向量</span>
+          </div>
+
+          <p>是通义实验室基于Qwen3.7训练的多语言文本统一向量模型，相较text-embedding-v4版本在文本检索、聚类、分类性能大幅提升；在MTEB多语言、中英、Code检索等评测任务上效果提升20%；支持256\~2560维用户自定义向量维度。</p>
+
+          [模型详情](https://bailian.console.aliyun.com/eu-central-1/model/market/detail/qwen3.7-text-embedding?serviceSite=global)
+        </div>
+      </div>
+
       <div className="rkb-update" id="asr4-de-2026-12-30">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">
@@ -15025,6 +15067,27 @@
     ## 2026 年 <span id="region-4-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="region-4-2026-12-31-qwen3-7-text-embedding">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-31
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen3.7-text-embedding
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">部署范围：全球</span>
+            <span className="rkb-update-tag">文本向量</span>
+          </div>
+
+          <p>是通义实验室基于Qwen3.7训练的多语言文本统一向量模型，相较text-embedding-v4版本在文本检索、聚类、分类性能大幅提升；在MTEB多语言、中英、Code检索等评测任务上效果提升20%；支持256\~2560维用户自定义向量维度。</p>
+
+          [模型详情](https://bailian.console.aliyun.com/ap-northeast-1/model/market/detail/qwen3.7-text-embedding?serviceSite=global)
+        </div>
+      </div>
+
       <div className="rkb-update" id="region-4-2026-12-30-qwen-image-3-5">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">
@@ -15909,6 +15972,27 @@
     ## 2026 年 <span id="region-5-2026" />
 
     <div className="rkb-updates rkb-updates-static" style={{ "--rkb-update-meta-width": "120px", "--rkb-update-column-gap": "24px" }}>
+      <div className="rkb-update" id="region-5-2026-12-31-qwen3-7-text-embedding">
+        <div className="rkb-update-meta">
+          <div className="rkb-update-label rkb-update-heading">
+            ### 2026-12-31
+          </div>
+        </div>
+
+        <div className="rkb-update-body">
+          #### qwen3.7-text-embedding
+
+          <div className="rkb-update-tags">
+            <span className="rkb-update-tag">部署范围：全球</span>
+            <span className="rkb-update-tag">文本向量</span>
+          </div>
+
+          <p>是通义实验室基于Qwen3.7训练的多语言文本统一向量模型，相较text-embedding-v4版本在文本检索、聚类、分类性能大幅提升；在MTEB多语言、中英、Code检索等评测任务上效果提升20%；支持256\~2560维用户自定义向量维度。</p>
+
+          [模型详情](https://bailian.console.aliyun.com/cn-hongkong/model/market/detail/qwen3.7-text-embedding?serviceSite=global)
+        </div>
+      </div>
+
       <div className="rkb-update" id="region-5-2026-12-30-qwen-image-3-5">
         <div className="rkb-update-meta">
           <div className="rkb-update-label rkb-update-heading">

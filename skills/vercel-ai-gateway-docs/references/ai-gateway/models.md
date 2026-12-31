@@ -1,8 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 539 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 574 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `zai/glm-5.4`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`, `amazon/ergo-1.0`.
+> List of all 537 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 572 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.4`, `zai/glm-5.3`, `amazon/ergo-1.0`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -173,12 +173,10 @@
 | exa/search | tool | 0 | $0.00/1M | $0.00/1M | exa | tool, web-search |
 | fireworks/ember-1 | chat | 1.0M | $3.00/1M | $15.00/1M | fireworks | implicit-caching, reasoning, tool-use, vision |
 | fish-audio/drama-3 | speech | 0 | $50.00/1M | $0.00/1M | fish-audio | speech |
-| fish-audio/s1 | speech | 0 | $15.00/1M | $0.00/1M | fish-audio | speech |
 | fish-audio/s2-pro | speech | 0 | $15.00/1M | $0.00/1M | fish-audio | speech |
 | fish-audio/s2.1-pro | speech | 0 | $15.00/1M | $0.00/1M | fish-audio | speech |
 | fish-audio/s3-pro | speech | 0 | Free | Free | fish-audio | free |
 | fish-audio/s3-pro-free | speech | 0 | Free | Free | fish-audio | free |
-| fish-audio/transcribe-1 | transcription | 0 | $0.36/hr | — | fish-audio | transcription |
 | fish-audio/transcribe-2-pro | transcription | 0 | Free | Free | fish-audio | free |
 | google/gemini-2.5-flash | chat | 1M | $0.30/1M | $2.50/1M | vertex | file-input, reasoning, tool-use, vision, implicit-caching, structured-output, web-search |
 | google/gemini-2.5-flash-image | chat | 32.8K | $0.30/1M | $2.50/1M | google, vertex | image-generation, vision |
@@ -462,7 +460,7 @@
 | scaledown/extract-1 | extraction | 1M | $0.05/1M | $0.00/1M | scaledown | file-input, vision |
 | scaledown/scaledown-classify-1 | decision | 0 | $0.05/1M | $0.00/1M | scaledown | decision, file-input, vision |
 | scaledown/scaledown-summarize-1 | chat | 1M | $0.05/1M | $0.00/1M | scaledown |  |
-| scaledown/toolcall | chat | 1M | Free | Free | scaledown | tool-use, free |
+| scaledown/toolcall | chat | 1M | $0.05/1M | $0.00/1M | scaledown | tool-use |
 | spacexai/grok-4.20-multi-agent | chat | 2M | $1.25/1M | $2.50/1M | xai | reasoning, tool-use, implicit-caching, vision, file-input, structured-output, web-search |
 | spacexai/grok-4.20-multi-agent-beta | chat | 2M | $1.25/1M | $2.50/1M | xai | reasoning, tool-use, implicit-caching, vision, file-input, structured-output, web-search |
 | spacexai/grok-4.20-non-reasoning | chat | 2M | $1.25/1M | $2.50/1M | xai, vertex | tool-use, implicit-caching, vision, file-input, structured-output, web-search |
@@ -493,7 +491,7 @@
 | tencent/hy-mt2-plus | chat | 8K | $0.07/1M | $0.29/1M | tencent | structured-output, open-weights |
 | tencent/hy-mt2-pro | chat | 8K | $0.07/1M | $0.29/1M | tencent | structured-output, open-weights |
 | tencent/hy3 | chat | 262.1K | $0.13/1M | $0.53/1M | novita, tencent | reasoning, tool-use, implicit-caching, open-weights |
-| tencent/hy4 | chat | 1.0M | $0.42/1M | $1.25/1M | tencent, togetherai, deepinfra | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| tencent/hy4 | chat | 1.0M | $0.83/1M | $2.50/1M | tencent, togetherai, deepinfra | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | tencent/hy4-flash | chat | 262.1K | $0.07/1M | $0.28/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | tencent/hy4-preview | chat | 1.0M | $0.83/1M | $2.50/1M | tencent | reasoning, tool-use, implicit-caching, open-weights |
 | tencent/hy4.1-flash | chat | 1.0M | $0.06/1M | $0.22/1M | fireworks, tencent, deepinfra | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
@@ -1285,7 +1283,7 @@ FLUX 3 is a new multimodal foundation model that learns from images, videos, and
 
 FLUX 3.1 Image is Black Forest Labs’ image generation and editing model, served in its quality mode for typography, fine detail and multi-reference consistency. It supports text-to-image generation and editing with up to 10 reference images, at output sizes from about 1 megapixel up to 4K (about 16 megapixels).
 
-- **Image cost:** $0.01/1M
+- **Image cost:** $0.03/1M
 - **Details:** <https://vercel.com/ai-gateway/models/bfl/flux-3.1-image>
 
 ### bfl/flux-3.1-video
@@ -1888,12 +1886,6 @@ Drama 3 is Fish Audio’s text-to-speech model, currently in preview, that lets 
 
 - **Details:** <https://vercel.com/ai-gateway/models/fish-audio/drama-3>
 
-### fish-audio/s1
-
-Fish Audio S1 is trained on over 2 million hours of audio with online RLHF (GRPO). It achieves 0.8% WER and 0.4% CER on Seed TTS Eval. S1 supports open-domain emotion, tone, and special effect markers.
-
-- **Details:** <https://vercel.com/ai-gateway/models/fish-audio/s1>
-
 ### fish-audio/s2-pro
 
 Fish Audio S2 is the second-generation TTS model from Fish Audio. It's trained on over 10 million hours of audio across approximately 80 languages, and it introduces inline tag control: natural-language instructions embedded directly in your script at any position, giving you fine-grained direction over how speech is delivered at the word or phrase level.
@@ -1917,13 +1909,6 @@ S3 Pro is Fish Audio's text-to-speech model for voice agents. It is faster, more
 S3 Pro Free is the same S3 Pro text-to-speech model on Fish Audio's free endpoint. It is slower and less reliable, with no latency or uptime guarantees, so it is not suited to realtime use.
 
 - **Details:** <https://vercel.com/ai-gateway/models/fish-audio/s3-pro-free>
-
-### fish-audio/transcribe-1
-
-Turn spoken audio into accurate text — with timed segments — using Fish Audio’s ASR model. Send an audio file, get back the transcript, its duration, and timestamped segments.
-
-- **Transcription duration cost:** $0.36/hr
-- **Details:** <https://vercel.com/ai-gateway/models/fish-audio/transcribe-1>
 
 ### fish-audio/transcribe-2-pro
 
@@ -4582,7 +4567,7 @@ Built for real-world business scenarios, Hy3 features a 295B/21B active MoE arch
 Tencent Hy4 is a text model for coding, reasoning, and agentic workflows. It supports tool calling, structured outputs, and prompt caching, with a 1M-token context window for tasks such as software engineering, document analysis, and office automation.
 
 - **Max output tokens:** 1.0M
-- **Cached input cost:** $0.02/1M
+- **Cached input cost:** $0.04/1M
 - **Zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/tencent/hy4>
 

@@ -40,7 +40,7 @@ Some models are [passthrough models](#passthrough-models), which don't work whil
 | DeepSeek | DeepSeek V4.1 Flash 1017 Spot | deepseek-ai/DeepSeek-V4.1-Flash-1017-spot | 1000000 | \$0.20 | \$0.004 | \$0.80 | NVFP4 | Yes | Yes |
 | DeepSeek | DeepSeek V4.1 Flash 1214 | deepseek-ai/DeepSeek-V4.1-Flash-1214 | 1000000 | \$0.24 | \$0.0048 | \$0.96 | FP4 | Yes | Yes |
 | DeepSeek | DeepSeek V4.1 Flash 1214 Fast | deepseek-ai/DeepSeek-V4.1-Flash-1214-fast | 1000000 | \$0.48 | \$0.0096 | \$1.92 | NVFP4 | Yes | Yes |
-| DeepSeek | DeepSeek V4.1 Flash 1214 Spot | deepseek-ai/DeepSeek-V4.1-Flash-1214-spot | 1048576 | \$0.06 | - | \$0.24 | - | - | - |
+| DeepSeek | DeepSeek V4.1 Flash 1214 Spot | deepseek-ai/DeepSeek-V4.1-Flash-1214-spot | 1048576 | \$0.075 | \$0.0015 | \$0.30 | - | - | - |
 | Elorian Labs | Glimpse 1.0 | elorian-labs/glimpse-1.0 | 262144 | \$0.60 | \$0.06 | \$3.00 | FP8 | Yes | Yes |
 | Meta | Muse Glimmer 30B | meta-models/Muse-Glimmer-30B | 131072 | \$0.35 | \$0.04 | \$1.50 | FP8 | Yes | Yes |
 | Meta | Muse Spark Open 816B A42B | meta-models/Muse-Spark-Open-816B-A42B | 1048576 | \$1.25 | \$0.15 | \$4.25 | NVFP4 | Yes | Yes |

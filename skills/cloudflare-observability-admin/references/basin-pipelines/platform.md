@@ -19,6 +19,7 @@ image: https://developers.cloudflare.com/basin-pipelines/platform/og.png?v=5f368
 
 - [Pricing](https://developers.cloudflare.com/basin-pipelines/platform/pricing/)
 - [Limits](https://developers.cloudflare.com/basin-pipelines/platform/limits/)
+- [Data location](https://developers.cloudflare.com/basin-pipelines/platform/data-location/)
 
 Was this helpful?
 

@@ -1,11 +1,11 @@
 ---
 title: "Comfy Router 模型"
 description: "Comfy Router 提供的全部模型，按提供方分组，并列出每个模型的输入和输出模态。"
-translationSourceHash: b0814b32
+translationSourceHash: 5fe91eee
 translationFrom: development/comfy-router/models.mdx
 translationBlockHashes:
-  "_intro": 566a6c50
-  "Find by output": 92a76578
+  "_intro": 20940384
+  "Find by output": b5b928b2
   "Anthropic": 97f121f3
   "Beeble": b52ea340
   "Black Forest Labs": 3245800b
@@ -39,13 +39,13 @@ translationBlockHashes:
   "Pixverse": cf486308
   "Pruna": b6b54167
   "Quiver": 628c27f9
-  "Qwen": b3ef78a1
+  "Qwen": ba7d39e0
   "Recraft": f3c07e5f
   "Runway": be098f8c
-  "Sandbase": f12470ef
+  "Sandbase": fc882dcd
   "Stability": a3bcfddd
   "Synclabs": 12e79a66
-  "Tencent": a1f67219
+  "Tencent": c64c93f8
   "Tripo": 5f5b4325
   "Typesafe": e911fe38
   "Veed": e68734f0
@@ -57,7 +57,7 @@ translationBlockHashes:
   "xAI": 38a131b8
 ---
 
-本页共列出 390 个模型。 按输出类型统计，视频 (120), 图像 (150), 音频 (79), 3D (59), 文本 (58)。 有多种输出的模型在总数中只计一次，在每种输出类型下各计一次。
+本页共列出 395 个模型。 按输出类型统计，视频 (123), 图像 (151), 音频 (82), 3D (60), 文本 (58)。 有多种输出的模型在总数中只计一次，在每种输出类型下各计一次。
 
 下方每个模型都通过同一路由 `POST /v2/models/{provider}/{model}` 提供，并使用该模型自己的 JSON 请求体。每个页面都提供可用的 Python、TypeScript 和 cURL 请求示例。有关发现、Schema、错误、重试和计费，请参阅 [使用 Comfy Router API](/zh/development/comfy-router/api)。
 
@@ -140,6 +140,9 @@ translationBlockHashes:
 - [P Video Upscale](/zh/development/comfy-router/models/pruna/p-video-upscale/code): `pruna/p-video-upscale`
 - [Aleph 2](/zh/development/comfy-router/models/runway/aleph2/code): `runway/aleph2`
 - [Gen 4 Turbo](/zh/development/comfy-router/models/runway/gen4-turbo/code): `runway/gen4_turbo`
+- [Magi 2.5 Image To Video](/zh/development/comfy-router/models/sandbase/magi-2-5-image-to-video/code): `sandbase/magi-2.5-image-to-video`
+- [Magi 2.5 Reference To Video](/zh/development/comfy-router/models/sandbase/magi-2-5-reference-to-video/code): `sandbase/magi-2.5-reference-to-video`
+- [Magi 2.5 Text To Video](/zh/development/comfy-router/models/sandbase/magi-2-5-text-to-video/code): `sandbase/magi-2.5-text-to-video`
 - [Magi 2 Image To Video](/zh/development/comfy-router/models/sandbase/magi-2-image-to-video/code): `sandbase/magi-2-image-to-video`
 - [Magi 2 Reference To Video](/zh/development/comfy-router/models/sandbase/magi-2-reference-to-video/code): `sandbase/magi-2-reference-to-video`
 - [Magi 2 Text To Video](/zh/development/comfy-router/models/sandbase/magi-2-text-to-video/code): `sandbase/magi-2-text-to-video`
@@ -283,6 +286,7 @@ translationBlockHashes:
 - [Arrow 2](/zh/development/comfy-router/models/quiver/arrow-2/code): `quiver/arrow-2`
 - [Qwen Image 3.0 Pro](/zh/development/comfy-router/models/qwen/qwen-image-3-0-pro/code): `qwen/qwen-image-3.0-pro`
 - [Qwen Image 3.0](/zh/development/comfy-router/models/qwen/qwen-image-3-0/code): `qwen/qwen-image-3.0`
+- [Qwen Image 3.5](/zh/development/comfy-router/models/qwen/qwen-image-3-5/code): `qwen/qwen-image-3.5`
 - [Images Vectorize](/zh/development/comfy-router/models/recraft/images-vectorize/code): `recraft/images-vectorize`
 - [Recraft V2](/zh/development/comfy-router/models/recraft/recraftv2/code): `recraft/recraftv2`
 - [Recraft V3](/zh/development/comfy-router/models/recraft/recraftv3/code): `recraft/recraftv3`
@@ -390,6 +394,9 @@ translationBlockHashes:
 - [P Video 2 Pro Replace](/zh/development/comfy-router/models/pruna/p-video-2-pro-replace/code): `pruna/p-video-2-pro-replace`
 - [P Video 2](/zh/development/comfy-router/models/pruna/p-video-2/code): `pruna/p-video-2`
 - [P Video Upscale](/zh/development/comfy-router/models/pruna/p-video-upscale/code): `pruna/p-video-upscale`
+- [Magi 2.5 Image To Video](/zh/development/comfy-router/models/sandbase/magi-2-5-image-to-video/code): `sandbase/magi-2.5-image-to-video`
+- [Magi 2.5 Reference To Video](/zh/development/comfy-router/models/sandbase/magi-2-5-reference-to-video/code): `sandbase/magi-2.5-reference-to-video`
+- [Magi 2.5 Text To Video](/zh/development/comfy-router/models/sandbase/magi-2-5-text-to-video/code): `sandbase/magi-2.5-text-to-video`
 - [Magi 2 Image To Video](/zh/development/comfy-router/models/sandbase/magi-2-image-to-video/code): `sandbase/magi-2-image-to-video`
 - [Magi 2 Reference To Video](/zh/development/comfy-router/models/sandbase/magi-2-reference-to-video/code): `sandbase/magi-2-reference-to-video`
 - [Magi 2 Text To Video](/zh/development/comfy-router/models/sandbase/magi-2-text-to-video/code): `sandbase/magi-2-text-to-video`
@@ -458,6 +465,7 @@ translationBlockHashes:
 - [Hunyuan 3D Uv](/zh/development/comfy-router/models/tencent/hunyuan-3d-uv/code): `tencent/hunyuan-3d-uv`
 - [Hy 3D 3.6](/zh/development/comfy-router/models/tencent/hy-3d-3-6/code): `tencent/hy-3d-3.6`
 - [Hy 3D Polygen Mesh 3.0](/zh/development/comfy-router/models/tencent/hy-3d-polygen-mesh-3-0/code): `tencent/hy-3d-polygen-mesh-3.0`
+- [Hy 3D Uv 4.0](/zh/development/comfy-router/models/tencent/hy-3d-uv-4-0/code): `tencent/hy-3d-uv-4.0`
 - [P1 20260311 Image To Model](/zh/development/comfy-router/models/tripo/p1-20260311-image-to-model/code): `tripo/p1-20260311-image-to-model`
 - [P1 20260311 Multiview To Model](/zh/development/comfy-router/models/tripo/p1-20260311-multiview-to-model/code): `tripo/p1-20260311-multiview-to-model`
 - [P1 20260311 Text To Model](/zh/development/comfy-router/models/tripo/p1-20260311-text-to-model/code): `tripo/p1-20260311-text-to-model`
@@ -967,6 +975,7 @@ translationBlockHashes:
 | --- | --- | --- | --- |
 | [Qwen Image 3.0 Pro](/zh/development/comfy-router/models/qwen/qwen-image-3-0-pro/code) | `qwen/qwen-image-3.0-pro` | 文本, 图像 | 图像 |
 | [Qwen Image 3.0](/zh/development/comfy-router/models/qwen/qwen-image-3-0/code) | `qwen/qwen-image-3.0` | 文本, 图像 | 图像 |
+| [Qwen Image 3.5](/zh/development/comfy-router/models/qwen/qwen-image-3-5/code) | `qwen/qwen-image-3.5` | 文本, 图像 | 图像 |
 
 ## Recraft
 
@@ -1003,6 +1012,9 @@ translationBlockHashes:
 
 | 模型 | ID | 输入 | 输出 |
 | --- | --- | --- | --- |
+| [Magi 2.5 Image To Video](/zh/development/comfy-router/models/sandbase/magi-2-5-image-to-video/code) | `sandbase/magi-2.5-image-to-video` | 图像, 文本 | 视频 + 音频 |
+| [Magi 2.5 Reference To Video](/zh/development/comfy-router/models/sandbase/magi-2-5-reference-to-video/code) | `sandbase/magi-2.5-reference-to-video` | 图像, 视频, 音频, 文本 | 视频 + 音频 |
+| [Magi 2.5 Text To Video](/zh/development/comfy-router/models/sandbase/magi-2-5-text-to-video/code) | `sandbase/magi-2.5-text-to-video` | 文本 | 视频 + 音频 |
 | [Magi 2 Image To Video](/zh/development/comfy-router/models/sandbase/magi-2-image-to-video/code) | `sandbase/magi-2-image-to-video` | 图像, 文本 | 视频 + 音频 |
 | [Magi 2 Reference To Video](/zh/development/comfy-router/models/sandbase/magi-2-reference-to-video/code) | `sandbase/magi-2-reference-to-video` | 图像, 视频, 音频, 文本 | 视频 + 音频 |
 | [Magi 2 Text To Video](/zh/development/comfy-router/models/sandbase/magi-2-text-to-video/code) | `sandbase/magi-2-text-to-video` | 文本 | 视频 + 音频 |
@@ -1054,6 +1066,7 @@ translationBlockHashes:
 | [Hunyuan Image 3.5](/zh/development/comfy-router/models/tencent/hunyuan-image-3-5/code) | `tencent/hunyuan-image-3.5` | 文本 | 图像 |
 | [Hy 3D 3.6](/zh/development/comfy-router/models/tencent/hy-3d-3-6/code) | `tencent/hy-3d-3.6` | 文本, 图像 | 3D |
 | [Hy 3D Polygen Mesh 3.0](/zh/development/comfy-router/models/tencent/hy-3d-polygen-mesh-3-0/code) | `tencent/hy-3d-polygen-mesh-3.0` | 3D | 3D |
+| [Hy 3D Uv 4.0](/zh/development/comfy-router/models/tencent/hy-3d-uv-4-0/code) | `tencent/hy-3d-uv-4.0` | 3D | 3D |
 
 ## Tripo
 

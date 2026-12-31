@@ -19,6 +19,15 @@ image: https://developers.cloudflare.com/cloudflare-one/changelog/access/og.png?
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/access.xml)
 
+## 2026-12-30
+
+
+**Post-quantum JWT signing in Cloudflare Access (beta)**
+
+Cloudflare Access now supports post-quantum JWT signing in beta. You can opt in to `ML-DSA-44` for individual Access applications, bringing post-quantum protection to the tokens Access sends to your origin.
+
+For setup, refer to [Post-quantum JWT signing](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/#post-quantum-jwt-signing).
+
 ## 2026-12-18
 
 

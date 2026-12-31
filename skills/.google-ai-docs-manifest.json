@@ -134,8 +134,8 @@
   "google-ai-docs/caching.md": {
     "url": "https://aistudio.google.com/docs/caching",
     "skill": "google-ai-docs",
-    "size": 47997,
-    "updatedAt": "2026-12-19T05:04:45.978Z"
+    "size": 48306,
+    "updatedAt": "2026-12-31T06:08:44.149Z"
   },
   "google-ai-docs/long-context.md": {
     "url": "https://aistudio.google.com/docs/long-context",
@@ -194,8 +194,8 @@
   "google-ai-docs/batch-mode.md": {
     "url": "https://aistudio.google.com/docs/batch-api",
     "skill": "google-ai-docs",
-    "size": 96367,
-    "updatedAt": "2026-12-29T07:06:11.832Z"
+    "size": 96526,
+    "updatedAt": "2026-12-31T06:08:51.739Z"
   },
   "google-ai-docs/changelog.md": {
     "url": "https://aistudio.google.com/docs/changelog",
@@ -561,7 +561,7 @@
     "url": "https://aistudio.google.com/docs/antigravity-agent",
     "skill": "google-ai-docs",
     "size": 115189,
-    "updatedAt": "2026-12-28T21:00:00.737Z"
+    "updatedAt": "2026-12-31T06:09:15.369Z"
   },
   "google-ai-docs/whats-new-gemini-4-hydrogen.md": {
     "url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen",
@@ -866,8 +866,8 @@
   "google-ai-docs/batch-api.md": {
     "url": "https://aistudio.google.com/docs/batch-api",
     "skill": "google-ai-docs",
-    "size": 96367,
-    "updatedAt": "2026-12-29T07:06:52.975Z"
+    "size": 96526,
+    "updatedAt": "2026-12-31T06:09:36.058Z"
   },
   "google-ai-docs/url-context.md": {
     "url": "https://aistudio.google.com/docs/url-context",

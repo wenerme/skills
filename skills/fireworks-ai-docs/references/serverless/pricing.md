@@ -79,7 +79,7 @@ Per-model pricing for headline models. Fast, Ultra-fast, and Flex variants appea
 
 Spot is 50% off each model's price. It's available for [select serverless models](https://docs.fireworks.ai/guides/spot-serverless.md#use-spot), with more serverless models to follow. Spot is best-effort, with no availability guarantee. See [Spot Serverless](https://docs.fireworks.ai/guides/spot-serverless.md).
 
-Muse Spark Open runs on US-only capacity. The 50% US-only premium is waived, so the rates in that row are what you pay.
+Muse Spark Open runs on US-only capacity. The 50% US-only premium is waived, so the rates in that row are what you pay. This applies only to the standard Muse Spark Open model. Muse Spark Open Ultra-fast (Preview) does not run only on US capacity.
 
 ## Specialized Model Inference on Serverless
 

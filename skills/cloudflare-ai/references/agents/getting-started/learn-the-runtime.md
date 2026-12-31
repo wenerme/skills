@@ -24,22 +24,15 @@ This guide leaves the harness out so you can see the runtime on its own. You bui
 ## Prerequisites
 
 - A [Cloudflare account ↗︎](https://dash.cloudflare.com/sign-up)
-- Node.js 22 or later
+- The [Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/cf/get-started/), signed in with `cf auth login`
+- Node.js 22.19 or later
 
 ## Create a project
 
-1. Create a Worker project:npmyarnpnpm
+1. Create a Worker project:
 
-   ```
-   npm create cloudflare@latest -- my-agent --type=hello-world --lang=ts
-   ```
-
-   ```
-   yarn create cloudflare my-agent --type=hello-world --lang=ts
-   ```
-
-   ```
-   pnpm create cloudflare@latest my-agent --type=hello-world --lang=ts
+   ```sh
+   cf init my-agent
    ```
 
 2. Go to the project directory and install the Agents SDK:
@@ -66,49 +59,39 @@ This guide leaves the harness out so you can see the runtime on its own. You bui
    bun add agents
    ```
 
-## Configure Wrangler
+## Configure the project
 
-Add a SQLite-backed Durable Object to your Wrangler configuration file:
+Replace `cloudflare.config.ts` to add a SQLite-backed Durable Object:
 
-```jsonc
-{
-	"name": "my-agent",
-	"main": "src/index.ts",
-	"upload_source_maps": true,
-	// Set this to today's date
-	"compatibility_date": "2026-11-25",
-	"compatibility_flags": ["nodejs_compat"],
-	"durable_objects": {
-		"bindings": [{ "name": "Counter", "class_name": "Counter" }],
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "my-agent",
+		entrypoint,
+		compatibilityDate: "2026-12-17",
+		compatibilityFlags: ["nodejs_compat"],
+		exports: {
+			Counter: exports.durableObject({ storage: "sqlite" }),
+		},
+		env: {
+			Counter: bindings.durableObject({
+				worker: "my-agent",
+				exportName: "Counter",
+			}),
+		},
 	},
-	"exports": {
-		"Counter": { "type": "durable-object", "storage": "sqlite" },
-	},
-}
+});
 ```
 
-```toml
-name = "my-agent"
-main = "src/index.ts"
-upload_source_maps = true
-# Set this to today's date
-compatibility_date = "2026-11-25"
-compatibility_flags = [ "nodejs_compat" ]
-
-[[durable_objects.bindings]]
-name = "Counter"
-class_name = "Counter"
-
-[exports.Counter]
-type = "durable-object"
-storage = "sqlite"
-```
-
-- `name` in the binding becomes the property on `env`, for example `env.Counter`.
-- `class_name` must match the exported class name.
-
-* `exports` declares the class with `"storage": "sqlite"`. The [Lifecycle](https://developers.cloudflare.com/agents/runtime/lifecycle/) and its capabilities store their data in each object's SQLite database. Refer to [Durable Object class exports](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/).
-* The `agents` package requires the `nodejs_compat` flag.
+- The key under `env` becomes the property on `env`, for example `env.Counter`.
+- `exportName` must match the exported class name.
+- `exports` declares the class with SQLite storage. The [Lifecycle](https://developers.cloudflare.com/agents/runtime/lifecycle/) and its capabilities store their data in each object's SQLite database.
+- The `agents` package requires the `nodejs_compat` flag.
 
 ## Write the agent
 
@@ -266,7 +249,7 @@ Here is what each part does:
 Generate types for the `Env` interface:
 
 ```sh
-npx wrangler types
+cf workers types
 ```
 
 ## Run the agent locally
@@ -274,13 +257,13 @@ npx wrangler types
 1. Start the development server:
 
    ```sh
-   npx wrangler dev
+   cf dev
    ```
 
 2. In another terminal, increment the counter called `demo`:
 
    ```sh
-   curl -X POST http://localhost:8787/agents/counter/demo
+   curl -X POST http://localhost:5173/agents/counter/demo
    ```
 
    ```json
@@ -290,7 +273,7 @@ npx wrangler types
 3. Read the state of a different counter. Each name is a separate agent:
 
    ```sh
-   curl http://localhost:8787/agents/counter/other
+   curl http://localhost:5173/agents/counter/other
    ```
 
    ```json
@@ -309,7 +292,7 @@ import { AgentClient } from "agents/client";
 const counter = new AgentClient({
 	agent: "Counter",
 	name: "demo",
-	host: "localhost:8787",
+	host: "localhost:5173",
 	onStateUpdate: (state) => console.log("count is now", state.count),
 });
 
@@ -372,17 +355,17 @@ flowchart LR
 ## Deploy to Cloudflare
 
 ```sh
-npx wrangler deploy
+cf deploy
 ```
 
-Your agent is now running on Cloudflare's global network. To call it, replace `localhost:8787` with your `workers.dev` URL. A deployed Worker uses HTTPS and WSS.
+Your agent is now running on Cloudflare's global network. To call it, replace `localhost:5173` with your `workers.dev` URL. A deployed Worker uses HTTPS and WSS.
 
 ## Troubleshooting
 
 ### Requests to `/agents/...` return 404
 
 - Export the Durable Object class from your Worker's main module.
-- Check that `class_name` in the binding and the key in `exports` match the exported class name.
+- Check that `exportName` in the binding and the key in `exports` match the exported class name.
 - The default route is `/agents/{binding}/{name}`, with the binding name in kebab case. A binding called `Counter` is reached at `/agents/counter/...`, and `MyAgent` at `/agents/my-agent/...`.
 
 ### The object cannot determine its name
@@ -411,5 +394,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/getting-started/learn-the-runtime/#page","headline":"Learn the runtime","description":"Learn the runtime under every agent. Build a counter on a Durable Object with the Agents SDK Lifecycle, add durable state and WebSockets, then connect a client that stays in sync.","url":"https://developers.cloudflare.com/agents/getting-started/learn-the-runtime/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/getting-started/learn-the-runtime/og.png?v=f3a922910ac4962f","dateModified":"2026-10-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/getting-started/learn-the-runtime/#page","headline":"Learn the runtime","description":"Learn the runtime under every agent. Build a counter on a Durable Object with the Agents SDK Lifecycle, add durable state and WebSockets, then connect a client that stays in sync.","url":"https://developers.cloudflare.com/agents/getting-started/learn-the-runtime/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/getting-started/learn-the-runtime/og.png?v=f3a922910ac4962f","dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```
