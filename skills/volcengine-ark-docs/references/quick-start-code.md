@@ -19,7 +19,7 @@ html: https://ark.volcengine.com/region:cn-beijing/docs/quick-start-code —— 
 <span id="get_api_key"></span>
 ### 1. 获取并配置 API Key
 
-1. **获取 API Key**：访问 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey)，创建你的 API Key。仅有 `ArkAgentDevAccess` 权限的子账号无法创建 API Key，也无法查看 API Key 明文；使用这类账号时，请联系账号管理员获取可用的 API Key。
+1. **获取 API Key**：访问 [API Key 管理](https://ark.volcengine.com/region:cn-beijing/apiKey)，创建你的 API Key。方舟控制台创建的 API Key 必须与 Agent、Environment 位于同一项目，详情请参见 [创建并交付 API Key](https://ark.volcengine.com/docs/account-permission-configuration#create-api-key)。仅有 `ArkAgentDevAccess` 权限的子账号无法创建 API Key，也无法查看 API Key 明文；使用这类账号时，请联系账号管理员获取可用的 API Key。
 2. **配置环境变量**：在终端中运行下面命令（替换 `your_api_key_here` 为你的方舟 API Key），配置 API Key 到环境变量。
 
 配置持久化环境变量方法参见 [环境变量配置指南](https://ark.volcengine.com/docs/environment-variable-configuration-guide)。
@@ -115,7 +115,7 @@ echo "Environment ID: $ENVIRONMENT_ID"
 
 <span id="create_session"></span>
 ## 3. 开启会话
-创建一个引用您的 Agent 和环境的会话。
+创建一个引用您的 Agent 和环境的会话。示例以字符串传入 Agent ID，默认使用该 Agent 的最新版本；需要固定版本时，以对象形式传入 `agent`（包含 `id` 和 `version`），详情请参见 [启动 Session](https://ark.volcengine.com/docs/start-session)。
 
 ```Bash
 session=$(
@@ -211,15 +211,24 @@ while IFS= read -r line <&3; do
       printf '\n[Using tool: %s]\n' "$(jq -r '.name' <<<"$json")"
       ;;
     session.status_idle)
+      stop_type=$(jq -r '.stop_reason.type // ""' <<<"$json")
+      if [[ "$stop_type" != "end_turn" ]]; then
+        printf '\n\nSession stopped before end_turn: %s\n' "${stop_type:-unknown}" >&2
+        exit 1
+      fi
       printf '\n\nAgent finished.\n'
       stream_finished=true
       break
+      ;;
+    session.status_terminated)
+      printf '\n\nSession terminated before the Agent finished.\n' >&2
+      exit 1
       ;;
   esac
 done
 
 if [[ $stream_finished != true ]]; then
-  printf 'SSE stream closed before the Agent finished.\n' >&2
+  printf 'SSE stream ended before the Agent finished normally.\n' >&2
   exit 1
 fi
 
@@ -385,15 +394,24 @@ while IFS= read -r line <&3; do
       printf '\n[Using tool: %s]\n' "$(jq -r '.name' <<<"$json")"
       ;;
     session.status_idle)
+      stop_type=$(jq -r '.stop_reason.type // ""' <<<"$json")
+      if [[ "$stop_type" != "end_turn" ]]; then
+        printf '\n\nSession stopped before end_turn: %s\n' "${stop_type:-unknown}" >&2
+        exit 1
+      fi
       printf '\n\nAgent finished.\n'
       stream_finished=true
       break
+      ;;
+    session.status_terminated)
+      printf '\n\nSession terminated before the Agent finished.\n' >&2
+      exit 1
       ;;
   esac
 done
 
 if [[ $stream_finished != true ]]; then
-  printf 'SSE stream closed before the Agent finished.\n' >&2
+  printf 'SSE stream ended before the Agent finished normally.\n' >&2
   exit 1
 fi
 
@@ -485,14 +503,16 @@ with httpx.stream(
             continue
         event = json.loads(data)
         print(event)
-        if event["type"] in {
-            "session.status_idle",
-            "session.status_terminated",
-        }:
+        if event["type"] == "session.status_idle":
+            stop_type = (event.get("stop_reason") or {}).get("type")
+            if stop_type != "end_turn":
+                raise RuntimeError(f"Session stopped before end_turn: {stop_type}")
             agent_finished = True
             break
+        if event["type"] == "session.status_terminated":
+            raise RuntimeError("Session terminated before the Agent finished.")
     if not agent_finished:
-        raise RuntimeError("SSE stream closed before the Agent finished.")
+        raise RuntimeError("SSE stream ended before the Agent finished normally.")
 ```
 
 **选项：Go**
@@ -502,6 +522,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"time"
@@ -582,16 +603,30 @@ func main() {
 	for stream.Next() {
 		frame := stream.Event()
 		fmt.Printf("%s: %s\n", frame.Type, frame.RawPayload)
-		if frame.Type == "session.status_idle" || frame.Type == "session.status_terminated" {
+		if frame.Type == "session.status_idle" {
+			var idle struct {
+				StopReason struct {
+					Type string `json:"type"`
+				} `json:"stop_reason"`
+			}
+			if err := json.Unmarshal(frame.RawPayload, &idle); err != nil {
+				panic(err)
+			}
+			if idle.StopReason.Type != "end_turn" {
+				panic("Session stopped before end_turn: " + idle.StopReason.Type)
+			}
 			agentFinished = true
 			break
+		}
+		if frame.Type == "session.status_terminated" {
+			panic("Session terminated before the Agent finished.")
 		}
 	}
 	if err := stream.Err(); err != nil {
 		panic(err)
 	}
 	if !agentFinished {
-		panic("SSE stream closed before the Agent finished.")
+		panic("SSE stream ended before the Agent finished normally.")
 	}
 }
 ```
@@ -702,15 +737,22 @@ public class ManagedAgentsQuickStart {
                     String data = line.substring(5).trim();
                     System.out.println(data);
                     // Match the top-level type field to detect terminal states and avoid matching Agent reply text by substring
-                    if (data.contains("\"type\":\"session.status_idle\"")
-                            || data.contains("\"type\":\"session.status_terminated\"")) {
+                    if (data.contains("\"type\":\"session.status_idle\"")) {
+                        if (!data.contains("\"end_turn\"")) {
+                            throw new IllegalStateException(
+                                    "Session stopped before end_turn: " + data);
+                        }
                         agentFinished = true;
                         break;
+                    }
+                    if (data.contains("\"type\":\"session.status_terminated\"")) {
+                        throw new IllegalStateException(
+                                "Session terminated before the Agent finished.");
                     }
                 }
                 if (!agentFinished) {
                     throw new IllegalStateException(
-                            "SSE stream closed before the Agent finished.");
+                            "SSE stream ended before the Agent finished normally.");
                 }
             }
         } finally {
@@ -729,7 +771,7 @@ public class ManagedAgentsQuickStart {
 2. **运行 Agent 循环**：方舟根据您的消息确定要使用哪些工具。
 3. **执行工具**：启动沙箱，在沙箱内运行文件写入、bash 命令和其他工具调用。
 4. **流式传输事件**：您会在 Agent 工作时收到实时更新。
-5. **进入空闲状态**：当 Agent 没有更多任务要执行时，会发出 `session.status_idle` 事件。
+5. **进入空闲状态**：Session 进入空闲状态时会发出 `session.status_idle` 事件。需要检查 `stop_reason.type`：`end_turn` 表示本轮正常完成；其他取值及处理方式详情请参见 [Session 事件流](https://ark.volcengine.com/docs/session-event-stream)。
 
 ## 设计建议
 

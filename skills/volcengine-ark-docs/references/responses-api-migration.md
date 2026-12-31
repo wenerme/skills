@@ -144,7 +144,7 @@ Chat API (`/chat/completions`) 与 Responses API (`/responses`) 输入和输出�
 ### 更新多轮对话
 
 在多轮对话场景中，使用 Responses API 能够更高效的管理上下文，避免了手动维护上下文的繁琐过程。
-* Chat API 是无状态的，每次请求时需要将历史信息放在 **messages** 中，并通过 **role** 字段设置，以便进行主题相关的延续性对话。具体使用参见 [多轮对话](https://ark.volcengine.com/docs/text-generation#base64-input)。
+* Chat API 是无状态的，每次请求时需要将历史信息放在 **messages** 中，并通过 **role** 字段设置，以便进行主题相关的延续性对话。具体使用参见 {{ link:/model-invocation/text-generation.md#base64-input }}。
 * Responses API 默认开启存储功能，方便进行上下文管理，通过 **previous_response_id** 引入对应请求的输入和回复，实现智能交互体验。具体使用参见 [上下文管理](https://ark.volcengine.com/docs/responses-api-text-generation#context-management)。
 
 |Chat API |Responses API |

@@ -1786,15 +1786,15 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 160 skills, 63681 files, 694 MiB total
+> 160 skills, 63688 files, 694 MiB total
 >
-> Updated: 2026-12-31 06:14 UTC
+> Updated: 2026-12-31 18:10 UTC
 
 | Skill | Files | Size |
 |-------|-------|------|
 | [agent-browser](./skills/agent-browser/SKILL.md) | 1 | 3.5 KiB |
 | [ai-sdk](./skills/ai-sdk/SKILL.md) | 1 | 5.7 KiB |
-| [aliyun-bailian-docs](./skills/aliyun-bailian-docs/SKILL.md) | 32 | 3.7 MiB |
+| [aliyun-bailian-docs](./skills/aliyun-bailian-docs/SKILL.md) | 32 | 3.6 MiB |
 | [aliyun-cli-docs](./skills/aliyun-cli-docs/SKILL.md) | 27 | 183 KiB |
 | [alpine-aports-docs](./skills/alpine-aports-docs/SKILL.md) | 7 | 41 KiB |
 | [ant-design-docs](./skills/ant-design-docs/SKILL.md) | 106 | 606 KiB |
@@ -1891,12 +1891,12 @@ Use when implementing React state management with Zustand, including context-sco
 | [mikro-orm-v6-to-v7](./skills/mikro-orm-v6-to-v7/SKILL.md) | 5 | 37 KiB |
 | [mikroorm-docs](./skills/mikroorm-docs/SKILL.md) | 87 | 1.4 MiB |
 | [mimo-docs](./skills/mimo-docs/SKILL.md) | 43 | 687 KiB |
-| [minimax-docs](./skills/minimax-docs/SKILL.md) | 48 | 978 KiB |
+| [minimax-docs](./skills/minimax-docs/SKILL.md) | 48 | 979 KiB |
 | [model-reference](./skills/model-reference/SKILL.md) | 17 | 78 KiB |
 | [nats-docs](./skills/nats-docs/SKILL.md) | 6 | 42 KiB |
 | [novita-docs](./skills/novita-docs/SKILL.md) | 13 | 71 KiB |
 | [openai-api](./skills/openai-api/SKILL.md) | 740 | 54 MiB |
-| [openai-docs](./skills/openai-docs/SKILL.md) | 282 | 6.9 MiB |
+| [openai-docs](./skills/openai-docs/SKILL.md) | 283 | 6.9 MiB |
 | [openai-sdk-python](./skills/openai-sdk-python/SKILL.md) | 529 | 25 MiB |
 | [openai-sdk-typescript](./skills/openai-sdk-typescript/SKILL.md) | 529 | 24 MiB |
 | [opencode-docs](./skills/opencode-docs/SKILL.md) | 4 | 34 KiB |
@@ -1911,7 +1911,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [portkey-docs](./skills/portkey-docs/SKILL.md) | 9 | 217 KiB |
 | [powerdns-docs](./skills/powerdns-docs/SKILL.md) | 164 | 1.5 MiB |
 | [ppio-docs](./skills/ppio-docs/SKILL.md) | 12 | 70 KiB |
-| [ppt-master](./skills/ppt-master/SKILL.md) | 13274 | 44 MiB |
+| [ppt-master](./skills/ppt-master/SKILL.md) | 13279 | 44 MiB |
 | [pytorch-docs](./skills/pytorch-docs/SKILL.md) | 329 | 2.3 MiB |
 | [react-resizable-panels-v3-to-v4](./skills/react-resizable-panels-v3-to-v4/SKILL.md) | 1 | 9.2 KiB |
 | [requesting-code-review](./skills/requesting-code-review/SKILL.md) | 2 | 8.8 KiB |
@@ -1919,7 +1919,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [siliconflow-docs](./skills/siliconflow-docs/SKILL.md) | 8 | 222 KiB |
 | [skill-writer](./skills/skill-writer/SKILL.md) | 4 | 28 KiB |
 | [sling-cli](./skills/sling-cli/SKILL.md) | 3 | 14 KiB |
-| [slopus-happy-docs](./skills/slopus-happy-docs/SKILL.md) | 79 | 924 KiB |
+| [slopus-happy-docs](./skills/slopus-happy-docs/SKILL.md) | 79 | 927 KiB |
 | [stash-docs](./skills/stash-docs/SKILL.md) | 83 | 400 KiB |
 | [stepfun-docs](./skills/stepfun-docs/SKILL.md) | 88 | 771 KiB |
 | [storybook-docs](./skills/storybook-docs/SKILL.md) | 853 | 4.0 MiB |
@@ -1934,13 +1934,13 @@ Use when implementing React state management with Zustand, including context-sco
 | [together-ai-docs](./skills/together-ai-docs/SKILL.md) | 9 | 1.2 MiB |
 | [transformers-docs](./skills/transformers-docs/SKILL.md) | 179 | 1.5 MiB |
 | [ui-ux-pro-max](./skills/ui-ux-pro-max/SKILL.md) | 93 | 3.7 MiB |
-| [ultralytics-docs](./skills/ultralytics-docs/SKILL.md) | 548 | 5.8 MiB |
+| [ultralytics-docs](./skills/ultralytics-docs/SKILL.md) | 549 | 5.9 MiB |
 | [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 395 KiB |
 | [vidu-docs](./skills/vidu-docs/SKILL.md) | 14 | 148 KiB |
 | [vite-docs](./skills/vite-docs/SKILL.md) | 59 | 568 KiB |
 | [vitest-docs](./skills/vitest-docs/SKILL.md) | 261 | 1.7 MiB |
-| [vllm-docs](./skills/vllm-docs/SKILL.md) | 200 | 2.4 MiB |
-| [volcengine-ark-docs](./skills/volcengine-ark-docs/SKILL.md) | 37 | 1.7 MiB |
+| [vllm-docs](./skills/vllm-docs/SKILL.md) | 200 | 2.5 MiB |
+| [volcengine-ark-docs](./skills/volcengine-ark-docs/SKILL.md) | 37 | 1.8 MiB |
 | [wails-docs](./skills/wails-docs/SKILL.md) | 57 | 319 KiB |
 | [waku-docs](./skills/waku-docs/SKILL.md) | 45 | 363 KiB |
 | [wavespeed-docs](./skills/wavespeed-docs/SKILL.md) | 14 | 83 KiB |

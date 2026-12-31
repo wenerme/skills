@@ -14,6 +14,12 @@ agent:
 
 **2026年12月**
 
+### ⚡ Tier0 速率限制提升
+
+Tier0 账户的并发额度由 1 提升至 3，RPM 由 3 提升至 10，TPD 调整为 Unlimited；TPM（500,000）、联网搜索 QPS（1）和充值门槛保持不变。新用户与存量 Tier0 用户同时生效。
+
+详见 [充值与限速](../pricing/limits.md)。
+
 ### 🚀 Kimi K3.2 Flash 模型上线
 
 Kimi 首个 Flash 模型 `kimi-k3.2-flash` 发布，支持 100 万 tokens 上下文窗口与原生图片、视频输入，主打速度、成本和性能平衡。

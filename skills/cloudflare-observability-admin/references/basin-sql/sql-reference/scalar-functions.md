@@ -447,6 +447,22 @@ LIMIT 1
 
 ---
 
+## Hash functions
+
+### xxh3
+
+Returns the 64-bit XXH3 hash of a string as an unsigned integer. Returns NULL if the input is NULL.
+
+XXH3 is a fast, non-cryptographic hash. For cryptographic hashes, refer to [Crypto functions](#crypto-functions).
+
+```sql
+SELECT customer_id, xxh3(customer_id) AS hash
+FROM my_namespace.sales_data
+LIMIT 5
+```
+
+---
+
 ## JSON functions
 
 Note
@@ -829,6 +845,81 @@ Truncates a number to a specified number of decimal places.
 SELECT trunc(total_amount, 0) AS truncated
 FROM my_namespace.sales_data
 WHERE total_amount IS NOT NULL
+LIMIT 5
+```
+
+---
+
+## Network functions
+
+Network functions operate on IPv4 and IPv6 addresses stored as strings. These functions treat IPv4-mapped IPv6 addresses, such as `::ffff:10.0.0.1`, as IPv6.
+
+### ip\_in\_cidr
+
+Returns true if an IP address is in a CIDR range. Returns false if the address and the range have different IP versions. Returns NULL if the address is NULL or invalid.
+
+The CIDR range must be a string literal with a prefix length, such as `'10.0.0.0/8'`. Column references, NULL, and invalid ranges return an error. `ip_in_cidr` ignores host bits in the range, so `'10.1.2.3/8'` is equivalent to `'10.0.0.0/8'`.
+
+```sql
+SELECT client_ip, ip_in_cidr(client_ip, '10.0.0.0/8') AS in_range
+FROM my_namespace.access_logs
+LIMIT 5
+```
+
+### ip\_is\_private
+
+Returns true if an IP address is a private IPv4 address (`10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/16`) or a unique local IPv6 address (`fc00::/7`). Returns NULL if the input is NULL or not a valid IP address.
+
+Loopback and link-local addresses, such as `127.0.0.1` and `fe80::1`, return false.
+
+```sql
+SELECT client_ip
+FROM my_namespace.access_logs
+WHERE ip_is_private(client_ip)
+LIMIT 5
+```
+
+### ip\_normalize
+
+Returns the canonical text form of an IP address. For example, `2001:0DB8:0:0:0:0:0:1` becomes `2001:db8::1`. Returns NULL if the input is NULL or not a valid IP address.
+
+Use this function to group or compare IPv6 addresses written in different formats.
+
+```sql
+SELECT ip_normalize(client_ip) AS ip, COUNT(*) AS requests
+FROM my_namespace.access_logs
+GROUP BY ip_normalize(client_ip)
+ORDER BY requests DESC
+LIMIT 5
+```
+
+### ip\_version
+
+Returns `4` for an IPv4 address and `6` for an IPv6 address. Returns NULL if the input is NULL or not a valid IP address.
+
+```sql
+SELECT ip_version(client_ip) AS version, COUNT(*) AS requests
+FROM my_namespace.access_logs
+GROUP BY ip_version(client_ip)
+```
+
+### is\_ipv4
+
+Returns true if a string is a valid IPv4 address. Returns false for any other string. Returns NULL if the input is NULL.
+
+```sql
+SELECT client_ip, is_ipv4(client_ip) AS is_v4
+FROM my_namespace.access_logs
+LIMIT 5
+```
+
+### is\_ipv6
+
+Returns true if a string is a valid IPv6 address. Returns false for any other string. Returns NULL if the input is NULL.
+
+```sql
+SELECT client_ip, is_ipv6(client_ip) AS is_v6
+FROM my_namespace.access_logs
 LIMIT 5
 ```
 
@@ -1244,5 +1335,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-sql/sql-reference/scalar-functions/#page","headline":"Scalar functions","description":"Reference for the scalar functions supported in Basin SQL, organized by category.","url":"https://developers.cloudflare.com/basin-sql/sql-reference/scalar-functions/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-sql/sql-reference/scalar-functions/og.png?v=943b375a0e807737","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SQL"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-sql/sql-reference/scalar-functions/#page","headline":"Scalar functions","description":"Reference for the scalar functions supported in Basin SQL, organized by category.","url":"https://developers.cloudflare.com/basin-sql/sql-reference/scalar-functions/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-sql/sql-reference/scalar-functions/og.png?v=943b375a0e807737","dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SQL"]}
 ```

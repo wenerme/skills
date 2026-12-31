@@ -18,7 +18,7 @@ description: Guided Mode (opt-in Generate PPTX authority) — constraint-first t
 
 ### Step 1: Source Content Processing
 
-🚧 **GATE**: user supplied a topic/goal and any initial material.
+🚧 **GATE**: user supplied a topic/goal and any initial material. Set aside visual references per [`routing.md`](./routing.md) §4.
 
 | Input | Action |
 |---|---|
@@ -37,13 +37,14 @@ Backend & orientation-review details live in [`conversion.md`](../scripts/docs/c
 
 ```bash
 python3 ${SKILL_DIR}/scripts/project_manager.py init <project_name>
-# Run import-sources only when files, directories, URLs, or research pairs exist (skip for pure chat text):
+# Import only content sources and research pairs. Skip for pure chat text.
 python3 ${SKILL_DIR}/scripts/project_manager.py import-sources <project_path> [<source_files_or_dirs...>] [<research_slug>.md <research_slug>.facts.json]
 ```
 
 - **Truthful canvas token**: pass `--format <registered_format>` only when an explicit user/source fact fixes an exact registered canvas ([`canvas-formats.md`](../references/canvas-formats.md)); otherwise confirm canvas in Stage 1.
 - **Auto image staging**: `import-sources` automatically copies supplied local images into `images/`, populates baseline `images/image_sources.json`, and generates `analysis/image_analysis.csv` — do **not** hand-write `image_sources.json` for already-imported files. Keep original sources and Step 1 Markdown sidecars (including both locations when `-o` wrote elsewhere) plus any `topic-research` pair; check `skipped` reasons ([`project.md`](../scripts/docs/project.md)).
-- **One-off visual reference PPTX(s)**: keep reference-only style/layout PPTXs out of `sources/` (so old facts never mix with content sources) and inspect them with `python3 ${SKILL_DIR}/scripts/project_manager.py inspect-reference <project_path> <ref1.pptx> [ref2.pptx ...] --json`. Review `analysis/reference_decks/<slug>/summary.json`, representative `authoring-svg/` files, `assets_sheet.png` (when present), and `preview/contact_sheet.png` (from the receipt's `contact_sheet` field; skip when `null`) to inform Stage 2 constraints and copy any reusable generic background/brand asset into `images/` before refreshing `analyze_images.py`.
+- **Visual references** → `python3 "${SKILL_DIR}/scripts/project_manager.py" inspect-reference "<project_path>" <refs...> --json`. Review each `summary_path`, `contact_sheets` and details per [`routing.md`](./routing.md) §4 for Stage 2 `suggestions` only. Never auto-fill `reference_doc`, template choices, assets or constraints from observations.
+  - **PPTX assets** — check `assets_sheet` if present. Copy only reusable generic brand/background assets into `images/` and refresh `analyze_images.py`.
 - **Workflow log**: `init` creates cold audit log `<project_path>/validation/workflow.log` (tools append automatically; use `workflow_log.py` only for material handoffs/manual recovery; never read during generation).
 
 ---
@@ -170,7 +171,7 @@ Read confirmed or selected modes/<id>.md and visual-styles/<id>.md
 - **Context & lock discipline**: honor both `design_spec.md` and `spec_lock.md` per [`executor-base.md`](../references/executor-base.md) §2, including §V in either outline mode. On fresh or compacted context reload both once (`failure-recovery.md`). Re-read `spec_lock.md` once silently after P05, P10, P15, … when more pages follow.
   - **`Outline Mode: unrestricted`**: use `## IX. Content Outline (Reference)` (when present) as a mutable starting blueprint and author contiguous `01..N` slides directly from `sources/`, `Required Coverage`, and `spec_lock.md`, freely adapting slide splits, pacing, carriers, and every `(Reference)` visual/layout dimension (`svg_to_pptx.py` auto-derives PowerPoint theme colors and fonts for unlocked dimensions).
   - **`Outline Mode: planned`**: preserve `§IX` exact ordered roster and `(binding)` directives; trust latest `analysis/image_analysis.csv`.
-- **Live Preview (default before P01)**: start `python3 "${SKILL_DIR}/scripts/svg_editor/server.py" "<project_path>" --live --daemon` before P01 without waiting and report its actual URL per [`live-preview`](./stages/live-preview.md) and [`failure-recovery.md`](./governance/failure-recovery.md) §1.
+- **Live Preview (local interactive runs before P01)**: start `python3 "${SKILL_DIR}/scripts/svg_editor/server.py" "<project_path>" --live --daemon` before P01 without waiting and report its actual URL per [`live-preview`](./stages/live-preview.md) and [`failure-recovery.md`](./governance/failure-recovery.md) §1 (skip on headless/automated/unforwarded-remote runs unless explicitly requested).
 - **Authoring & Early Sanity Gate**:
   - **Flat routes** — Hand-write native SVG serially in `svg_output/` per [`executor-base.md`](../references/executor-base.md) §1.1. Revisit each §IX `Composition` against its evidence and choose native objects per §1.3. Use `svg_slide.py` only under the optional helper guidance.
   - **Early gate (`≥7` slides, after P05 before P06)** — Author P01–P05, expand pending declarations per `executor-base.md` §3 and run
@@ -202,7 +203,7 @@ Read confirmed or selected modes/<id>.md and visual-styles/<id>.md
      ```bash
      python3 "${SKILL_DIR}/scripts/svg_to_pptx.py" "<project_path>" --publish-draft [--also-pdf]
      ```
-     (`--also-pdf` only when PDF was explicitly requested **and** `preview_status: passed`; if LibreOffice is unavailable, report that PDF delivery is blocked without running `--also-pdf`). Disclose material warnings, report the published path(s), and include a one-line summary of used vs omitted default capabilities per [`plan-core.md`](../references/plan-core.md) §5 stating the concrete subject, fidelity, or environment reason for each omitted item (honest subject-fit omissions are expected). If §I Narration Audio is enabled, proceed to [`generate-audio`](stages/generate-audio.md).
+     (`--also-pdf` only when PDF was explicitly requested **and** `preview_status: passed`; if LibreOffice is unavailable, report that PDF delivery is blocked without running `--also-pdf`). Disclose material warnings, report the published path(s), and include a one-line summary of used vs omitted capabilities per [`plan-core.md`](../references/plan-core.md) §5 stating the concrete subject, aesthetic-restraint, fidelity, or environment reason for each omitted item (honest restraint is expected). If §I Narration Audio is enabled, proceed to [`generate-audio`](stages/generate-audio.md).
 
 ### Revision Round (Delivered Project)
 
