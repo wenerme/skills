@@ -4,6 +4,10 @@
 
 
 
+<Note>
+  新项目推荐使用 [Responses API](qwen-api-via-openai-responses.md)。已有应用可继续使用 Chat Completions。如需切换，请参考[迁移指南](https://help.aliyun.com/zh/model-studio/migrate-to-responses)调整请求参数和响应解析方式。
+</Note>
+
 <Tabs>
   <Tab title="华北2（北京）">
     SDK 调用配置的`base_url`：`https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`

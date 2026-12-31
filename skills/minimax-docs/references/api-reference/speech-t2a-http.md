@@ -12,6 +12,10 @@ agent:
 
 华北地区建议接入地址见 [同步语音合成 · 接入地址](https://platform.minimaxi.com/docs/guides/speech-t2a-websocket.md#接入地址)。
 
+> [!TIP]
+>
+> 需要在浏览器或端侧直接调用？可通过业务服务端签发短生命周期的[临时 API Key](https://platform.minimaxi.com/docs/api-reference/temp-api-key.md)，避免在端侧暴露按量付费 API Key。
+
 
 ## OpenAPI
 

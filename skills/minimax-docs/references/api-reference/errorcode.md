@@ -60,6 +60,10 @@ agent:
 | 2067 | 套餐额度已用完，且未开启积分自动消耗 | 请升级套餐，或购买积分并开启积分自动消耗 |
 | 2068 | 当前套餐等级不支持该模型 | 请升级套餐后使用 |
 | 2069 | 模型已下线 | 请更换为在售模型，详见[模型发布](../release-notes/models.md) |
+| 2072 | 临时 API Key 已过期 | 请通过业务服务端重新签发临时 API Key |
+| 2073 | 当前接口不在临时 API Key 允许范围内 | 临时 API Key 仅支持允许范围内的语音接口，详见[临时 API Key](https://platform.minimaxi.com/docs/api-reference/temp-api-key.md) |
+| 2074 | 当前空间未开通临时 API Key 功能 | 请[联系销售团队](https://platform.minimax.cn/contact-sales)申请开通 |
+| 2075 | 所用 API Key 不可用于签发临时 API Key | 请使用启用中的按量付费 API Key 签发；M Plan 订阅 Key、Admin Key 与临时 API Key 均不可用于签发 |
 | 2160 | 语音识别服务暂时不可用 | 请稍后重试 |
 
 如有其他疑问，请联系我们 [api@minimax.io](mailto:api@minimax.io)。

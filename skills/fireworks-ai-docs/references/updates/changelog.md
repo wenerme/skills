@@ -12,6 +12,20 @@ agent:
 
 All
 
+**2026-12-31**
+
+Inference
+
+# Flex for Kimi K3.1 Pro and Kimi K3.2 Flash, plus Kimi K3.2 Flash Spot
+
+Flex is now available for **[Kimi K3.1 Pro](https://app.fireworks.ai/models/fireworks/kimi-k3p1-pro)** and **[Kimi K3.2 Flash](https://app.fireworks.ai/models/fireworks/kimi-k3p2-flash)**, and Spot is now available on **Kimi K3.2 Flash** (joining Kimi K3.1 Pro Spot):
+
+* **Kimi K3.1 Pro Flex** (50% off Standard): `accounts/fireworks/routers/kimi-k3p1-pro-flex` (\$1.00 input / \$0.10 cached input / \$5.00 output per 1M tokens)
+* **Kimi K3.2 Flash Spot** (50% off Standard): `service_tier: "spot"` on `accounts/fireworks/models/kimi-k3p2-flash`, or `accounts/fireworks/routers/kimi-k3p2-flash-spot` (\$0.15 input / \$0.003 cached input / \$0.60 output per 1M tokens)
+* **Kimi K3.2 Flash Flex** (50% off Standard): `accounts/fireworks/routers/kimi-k3p2-flash-flex` (\$0.15 input / \$0.003 cached input / \$0.60 output per 1M tokens)
+
+See [Serverless modes](https://docs.fireworks.ai/serverless/serverless-modes.md#flex), [Spot Serverless](https://docs.fireworks.ai/guides/spot-serverless.md), and [Serverless pricing](../serverless/pricing.md).
+
 **2026-12-29**
 
 Inference

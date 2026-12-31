@@ -138,7 +138,7 @@
     HTTP 请求地址：
 
     - 纯文本模型（如qwen-plus）：`POST https://{WorkspaceId}.eu-central-1.maas.aliyuncs.com/api/v1/services/aigc/text-generation/generation`
-    - 多模态模型（如qwen3.7-plus或qwen3-vl-plus）：`POST https://{WorkspaceId}.eu-central-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation`
+    - 多模态模型（如qwen3.7-plus）：`POST https://{WorkspaceId}.eu-central-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation`
 
     SDK调用的地域配置：
 
@@ -554,10 +554,7 @@
 
                 <strong>ttl</strong> `string`（可选）
 
-                显式缓存的有效期，相关文档：[显式缓存](/zh/model-studio/context-cache#825f201c5fy6o)。可选值：
-
-                - `5m`（默认）：缓存有效期 5 分钟；
-                - `1h`：缓存有效期 1 小时，目前仅 `kimi-k3.1-pro`、`kimi-k3` 支持设置，其余模型固定为 5 分钟。创建该档位缓存的 Token 用量记录在响应的 `usage.prompt_tokens_details.cache_creation.ephemeral_1h_input_tokens` 字段。
+                显式缓存的有效期。默认为 `5m`（5 分钟）。[部分模型](/zh/model-studio/context-cache#explicit-cache-ttl)支持 `1h`（1 小时）。响应中的 `usage.prompt_tokens_details.cache_creation.ephemeral_1h_input_tokens` 表示写入 1 小时缓存的 Token 数。
               </Accordion>
             </Accordion>
 

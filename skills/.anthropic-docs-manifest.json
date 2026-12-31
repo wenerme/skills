@@ -7658,20 +7658,20 @@
   "anthropic-api/api/compliance.md": {
     "url": "https://platform.claude.com/docs/en/api/compliance",
     "skill": "anthropic-api",
-    "size": 4866856,
-    "updatedAt": "2026-12-25T05:45:48.260Z"
+    "size": 4867507,
+    "updatedAt": "2026-12-31T17:58:13.288Z"
   },
   "anthropic-api/api/compliance/activities.md": {
     "url": "https://platform.claude.com/docs/en/api/compliance/activities",
     "skill": "anthropic-api",
-    "size": 9046687,
-    "updatedAt": "2026-12-24T03:12:25.203Z"
+    "size": 9047989,
+    "updatedAt": "2026-12-31T17:58:13.747Z"
   },
   "anthropic-api/api/compliance/activities/list.md": {
     "url": "https://platform.claude.com/docs/en/api/compliance/activities/list",
     "skill": "anthropic-api",
-    "size": 4626783,
-    "updatedAt": "2026-12-24T03:12:25.829Z"
+    "size": 4627434,
+    "updatedAt": "2026-12-31T17:58:14.161Z"
   },
   "anthropic-api/api/compliance/organizations.md": {
     "url": "https://platform.claude.com/docs/en/api/compliance/organizations",

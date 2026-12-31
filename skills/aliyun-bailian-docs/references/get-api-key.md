@@ -10,9 +10,9 @@
 
 1. 前往目标地域的 API Key 页面，例如[华北2（北京）](https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key)。每个地域有独立的接入域名、API Key 和模型列表，<strong>不能跨地域混用</strong>，各地域的 API Key 入口和接入域名请参见[各地域接入信息](regions.md#h2_cc92e61c)。
 
-2. 若需创建 API Key，单击<strong>创建 API Key</strong>，在弹窗中配置以下选项后单击<strong>确定</strong>（若无法创建，请联系超级管理员或业务空间管理员）：
+2. 若需创建 API Key，单击<strong>创建API-KEY</strong>，在弹窗中配置以下选项后单击<strong>确定</strong>（若无法创建，请联系超级管理员或业务空间管理员）：
 
-   - <strong>归属业务空间</strong>：默认选择<strong>默认业务空间</strong>（数量上限与主账号配额见[时效性与限制](#apikey-limits)）。如需权限隔离、精细化模型访问控制或独立成本核算，请选择非默认业务空间，参见[业务空间管理](https://help.aliyun.com/zh/model-studio/permission-management-overview)。
+   - <strong>归属业务空间</strong>：默认选择<strong>默认业务空间</strong>（数量上限与主账号配额见[时效性与限制](#apikey-limits)）。如需权限隔离、精细化模型访问控制或独立成本核算，请选择非默认业务空间，参见[业务空间管理](https://help.aliyun.com/zh/model-studio/permission-management-overview#dac6676deelh2)。
    - <strong>权限</strong>：建议选择<strong>全部</strong>。如需精细控制，可选择<strong>自定义</strong>，配置可访问 IP 和可访问模型范围（数量限制见[时效性与限制](#apikey-limits)）。
 
 3. 创建成功后，立即在弹出的对话框中复制（或下载保存）完整的 API Key。新版 API Key 仅在创建成功时完整显示一次，关闭对话框后列表中只显示脱敏值，无法再次查看或复制完整明文；若未保存，只能重置或重新创建 API Key。
@@ -221,7 +221,7 @@ API Key 没有失效时间限制，若需要有时效性的 API Key，可生成[
 API Key 的状态随账号操作而变化。主账号和具备该业务空间 API Key 权限的 RAM 用户均可删除 API Key。
 
 <Note>
-  - 自 2026年3月25日开始，<strong>华北2（北京）</strong>地域的所有新创建的 API Key 均归属主账号。
+  - 自 2026年3月25日起，<strong>华北2（北京）</strong>地域新创建的 API Key 均归属主账号。
   - 2026年3月25日前由 RAM 用户创建的 API Key 与 RAM 用户绑定。在 RAM 控制台删除该 RAM 用户时，百炼会同步删除这些 API Key，且不可恢复。删除 RAM 用户前，请确认其名下 API Key 的使用情况；如需保留调用能力，请使用主账号或其他账号重新创建 API Key，并更新业务配置。
   - 2026年3月25日及之后创建的 API Key 不与 RAM 用户级联。删除 RAM 用户后，这些 API Key 仍然保留并可继续使用。
 </Note>
@@ -304,7 +304,9 @@ API Key 的状态随账号操作而变化。主账号和具备该业务空间 AP
   </tbody>
 </table>
 
-在 API Key 列表的操作列可以禁用 API Key：从顶部导航<strong>管理</strong>菜单进入的 API Key 页面中，<strong>禁用</strong>直接显示在操作列；从顶部导航 API Key 入口打开的页面中，<strong>禁用</strong>收在<strong>更多</strong>菜单内。API Key 被禁用后，使用它发起的调用会被拒绝（返回 401）。禁用后，您可以在同一位置重新启用，重新启用后立即恢复可用。
+### 禁用 API Key <span id="apikey-disable" />
+
+在 API Key 列表的操作列可以禁用 API Key。从顶部导航<strong>管理</strong>菜单进入的 API Key 页面中，<strong>禁用</strong>直接显示在操作列；从顶部导航 API Key 入口打开的页面中，<strong>禁用</strong>位于<strong>更多</strong>菜单内。API Key 被禁用后，使用它发起的调用会被拒绝（返回 401）。在同一位置重新启用后立即恢复可用。
 
 ### 删除 API Key 后的异步任务
 
@@ -316,9 +318,10 @@ API Key 的状态随账号操作而变化。主账号和具备该业务空间 AP
 
 API Key 相关限制汇总：
 
-- <strong>API Key 数量</strong>：账号+地域维度最多 50 个，不按业务空间限制；单个主账号的业务空间数量上限：新加坡地域最多 10 个，其余地域最多 20 个（均含默认业务空间）。
+- <strong>API Key 数量</strong>：账号+地域维度最多 50 个，不按业务空间限制。
+- <strong>业务空间数量</strong>：单个主账号可创建的业务空间数量上限为新加坡地域 10 个、其余地域 20 个（均含默认业务空间）。
 - <strong>自定义权限可选模型</strong>：最多 30 个，限于该业务空间已授权的模型。
-- <strong>IP 白名单</strong>：最多 50 个地址或网段；IPv6 仅华北2（北京）地域支持；批量输入用英文逗号隔开。
+- <strong>IP 白名单</strong>：最多 50 个地址或网段，批量输入用英文逗号隔开；华北2（北京）地域默认放通全部 IPv4（`0.0.0.0/0`）和 IPv6（`::/0`），仅该地域支持配置 IPv6；其余地域默认放通全部 IPv4，不支持配置 IPv6。
 - <strong>临时 API Key</strong>：最长 1800 秒。
 
 ## API 调用 <span id="4dd13345796cg" /> <span id="68bf80d8faprx" />
@@ -344,12 +347,12 @@ API Key 默认可调用其归属业务空间已授权的模型。使用默认权
 
 如需在业务空间之外做更细粒度的控制，可在创建或编辑 API Key 时将<strong>权限</strong>切换为<strong>自定义</strong>，配置：
 
-- <strong>IP 白名单规则</strong>：华北2（北京）地域默认放通全部 IPv4（`0.0.0.0/0`）和 IPv6（`::/0`）；其余地域默认放通全部 IPv4，不支持配置 IPv6。完整规则参见[时效性与限制](#apikey-limits)。
+- <strong>IP 白名单规则</strong>：默认放通规则与 IPv6 支持地域参见[数量与权限限制](#apikey-quota)。
 - <strong>访问模型范围</strong>：开关开启后，该 API Key 仅能调用已勾选的模型（限于该业务空间已授权的模型，数量限制参见[时效性与限制](#apikey-limits)）。
 
 ### 为什么 API Key 列表中的所归属业务空间列仅显示图标？ <span id="faq-legacy-apikey-workspace" />
 
-在[管理 > API Key 页面](https://bailian.console.aliyun.com/cn-beijing/settings/api-key)的列表中，<strong>所归属业务空间</strong>列会显示每个 API Key 归属的业务空间名称。归属默认业务空间的 API Key，该列显示<strong>默认业务空间</strong>。请从顶部导航的<strong>管理</strong>菜单进入该页面；从顶部导航 API Key 入口打开的页面不显示业务空间信息。
+在[管理 > API Key 页面](https://bailian.console.aliyun.com/cn-beijing/settings/api-key)的列表中，<strong>所归属业务空间</strong>列会显示每个 API Key 归属的业务空间名称。归属默认业务空间的 API Key，该列显示<strong>默认业务空间</strong>。请从顶部导航的<strong>管理</strong>菜单进入该页面；从顶部导航 API Key 入口打开的页面不显示业务空间信息，两个入口的页面差异参见[禁用 API Key](#apikey-disable)。
 
 若该列仅显示图标、无业务空间名称，则该 API Key 为历史遗留 Key：其归属的业务空间信息缺失，该业务空间已无法在控制台查询，并非归属默认业务空间。
 
@@ -367,6 +370,6 @@ API Key 默认可调用其归属业务空间已授权的模型。使用默认权
 - 情况三：<strong>需要在配置文件添加环境变量</strong>。如果您的应用是通过服务管理器（如 systemd、supervisord）启动的，可能需要在服务管理器的配置文件中添加环境变量。
 - 情况四：<strong>用了sudo命令</strong>。如果使用`sudo python xx.py`运行脚本，可能会遗漏当前用户环境变量，因为`sudo`默认不继承所有环境变量。您可采用`sudo -E python xx.py`命令，其中的`-E` 参数确保环境变量被传递。如有权限执行该脚本，可以直接执行 `python xx.py`。
 
-### 单个主账号下最多能创建多少个API Key？ <span id="e2f8ef0826duu" />
+### 单个阿里云主账号下最多能创建多少个 API Key？ <span id="e2f8ef0826duu" />
 
-每个主账号下可创建的业务空间数量上限：新加坡地域 10 个、其余地域 20 个（均含默认业务空间）；API Key 数量为账号+地域维度 50 个，不按业务空间限制。
+每个阿里云主账号下可创建的业务空间数量上限：新加坡地域 10 个、其余地域 20 个（均含默认业务空间）；API Key 数量为账号+地域维度 50 个，不按业务空间限制。
