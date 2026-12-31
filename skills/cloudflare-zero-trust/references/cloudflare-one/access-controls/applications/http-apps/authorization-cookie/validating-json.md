@@ -23,7 +23,7 @@ Cloudflare signs the token with a key pair unique to your account. You should va
 
 ## Access signing keys
 
-The public key for the signing key pair is located at `https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/certs`, where `<your-team-name>` is your Cloudflare One team name.
+For `RS256` (the default), get the public keys from `https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/certs`, where `<your-team-name>` is your Cloudflare One team name. For `ML-DSA-44`, refer to [Post-quantum JWT signing](#post-quantum-jwt-signing).
 
 By default, Access rotates the signing key every 6 weeks. This means you will need to programmatically or manually update your keys as they rotate. Previous keys remain valid for 7 days after rotation to allow time for you to make the update.
 
@@ -77,9 +77,23 @@ Avoid key rotation issues
 - Validate tokens using the external endpoint rather than saving the public key as a hard-coded value.
 - Do not fetch the current key from `public_cert`, since your origin may inadvertently read an expired value from an outdated cache. Instead, match the `kid` value in the JWT to the corresponding certificate in `public_certs`.
 
+## Post-quantum JWT signing
+
+In beta, Access can use `ML-DSA-44` to sign the application JWT it sends to your origin. Signing is configured per application. Applications use `RS256` by default.
+
+Keep `RS256` for applications that use Cloudflare Tunnel's [**Protect with Access**](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/origin-parameters/#access) to validate JWTs. `cloudflared` does not support validating `ML-DSA-44` Access JWTs.
+
+1. Before switching an application, verify that your JWT validation library and runtime support `ML-DSA-44`. Allow `ML-DSA-44` in your validator's list of accepted algorithms for the application. Configure the validator to fetch the JSON Web Key Set (JWKS) from `https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/keys` and match the token's `kid` header to a key in that set. This endpoint returns the account's `RS256` keys and any provisioned `ML-DSA-44` keys. The `/cdn-cgi/access/certs` endpoint only returns `RS256` keys.
+2. In the [Access signing keys API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/keys/methods/update/), set `enable_post_quantum_keys` to `true` to provision `ML-DSA-44` keys for your account. You cannot remove these keys once provisioned. Omit the key rotation interval to leave it unchanged.
+3. [Get the current application configuration](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/applications/methods/get/), then [update the application](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/applications/methods/update/) with `assertion_alg` set to `ML-DSA-44`. The update replaces the configuration, so include all existing writable settings in the `PUT` request, not just `assertion_alg`. To switch back, repeat the update with `assertion_alg` set to `RS256`.
+
+Optional claims may be omitted
+
+`ML-DSA-44` signatures are larger than `RS256` signatures, leaving less room for claims in the JWT. To stay within browser cookie size limits, Access may omit group membership, custom OIDC claims, or custom SAML attributes. If your application needs the full identity, use the [user identity endpoint](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/#user-identity). Do not treat a missing `groups` claim as proof that the user belongs to no groups.
+
 ## Verify the JWT manually
 
-To verify the token manually:
+To verify an `RS256` token manually:
 
 1. Copy the JWT from the `Cf-Access-Jwt-Assertion` request header.
 2. Go to [jwt.io ↗︎](https://jwt.io/).
@@ -93,6 +107,8 @@ Also confirm that `aud` contains your application's [AUD tag](#get-your-aud-tag)
 ## Programmatic verification
 
 You can run an automated script on your origin server to validate incoming requests. The provided sample code gets the application token from a request and checks its signature against your public key. You will need to insert your own team domain and Application Audience (AUD) tag into the sample code.
+
+The examples that fetch keys from `/cdn-cgi/access/certs` use `RS256`. Changing the key URL alone does not make these examples compatible with `ML-DSA-44`. To validate those tokens, follow the [post-quantum JWT signing guidance](#post-quantum-jwt-signing).
 
 ### Get your AUD tag
 
@@ -458,5 +474,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/#page","headline":"Validate JWTs","description":"Validate JWTs in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/og.png?v=bb99deebca504cac","dateModified":"2026-11-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JSON web token (JWT)"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/#page","headline":"Validate JWTs","description":"Validate JWTs in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/og.png?v=bb99deebca504cac","dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JSON web token (JWT)"]}
 ```

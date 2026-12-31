@@ -4,230 +4,7 @@
 
 
 
-
-
-export function rkbCreateAskAIController(doc) {
-  // Adapter for the current RKB native assistant. No messages are submitted.
-  const win = doc.defaultView;
-  const drafts = new WeakMap();
-  const listeners = new Set();
-  const resets = new Set();
-  const iconListeners = new Set();
-  let lastEntry, siteIcon = '';
-  let observer, pending, available = false, opening = false;
-  const visibleEntry = selector => Array.from(doc.querySelectorAll(selector))
-    .find(node => !node.disabled && !node.hidden && node.getAttribute('aria-hidden') !== 'true' && node.getClientRects().length);
-  const entry = () => visibleEntry('#navbar button.ai-assistant-button')
-    || visibleEntry('#navbar button:is([aria-label="打开 AI 智能专员"], [aria-label="Open AI assistant"], [aria-label="Open AI agent"])');
-  const panel = () => doc.querySelector('.ai-assistant-panel[data-open="true"]:not([aria-hidden="true"])');
-  const readIcon = trigger => {
-    const artwork = trigger?.querySelector('.ai-assistant-entry-icon, img, svg');
-    if (artwork?.localName === 'img') return artwork.currentSrc || artwork.src;
-    if (artwork?.localName !== 'svg') return '';
-    // Render the native drawing as an isolated image. Its CSS variables and
-    // currentColor are scoped to the navbar, so resolve paint before copying.
-    const copy = artwork.cloneNode(true);
-    const original = [artwork, ...artwork.querySelectorAll('*')];
-    [copy, ...copy.querySelectorAll('*')].forEach((node, index) => {
-      if (!node.style) return;
-      const style = win.getComputedStyle(original[index]);
-      for (const prop of ['color', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'fill-opacity', 'stroke-opacity', 'stop-color']) {
-        node.style.setProperty(prop, style.getPropertyValue(prop));
-      }
-    });
-    return 'data:image/svg+xml,' + encodeURIComponent(new win.XMLSerializer().serializeToString(copy));
-  };
-  const refresh = records => {
-    const trigger = entry();
-    const next = Boolean(trigger);
-    if (next !== available) {
-      available = next;
-      listeners.forEach(fn => fn(available));
-    }
-    if (iconListeners.size && (trigger !== lastEntry || !Array.isArray(records) ||
-      records.some(({target}) => trigger && (trigger.contains(target) || target.contains(trigger))))) {
-      const source = readIcon(trigger);
-      if (source !== siteIcon) {
-        siteIcon = source;
-        iconListeners.forEach(fn => fn(source));
-      }
-    }
-    lastEntry = trigger;
-  };
-  const onImageLoad = event => {
-    if (iconListeners.size && lastEntry?.contains(event.target)) refresh();
-  };
-  const pause = (ms, signal) => new Promise(resolve => {
-    if (signal.aborted) { resolve(); return; }
-    const finish = () => { win.clearTimeout(timer); signal.removeEventListener('abort', finish); resolve(); };
-    const timer = win.setTimeout(finish, ms);
-    signal.addEventListener('abort', finish, {once: true});
-  });
-  const draftFor = input => {
-    if (!drafts.has(input)) {
-      const draft = {value: null, writing: false, composing: false};
-      input.addEventListener('input', () => { if (!draft.writing) { draft.value = null; resets.forEach(fn => fn()); } });
-      // Native change may arrive on blur after an older edit. Input tracks the
-      // actual edit; treating delayed change as a new edit revokes fresh drafts.
-      input.addEventListener('compositionstart', () => { draft.composing = true; draft.value = null; });
-      input.addEventListener('compositionend', () => { draft.composing = false; });
-      drafts.set(input, draft);
-    }
-    return drafts.get(input);
-  };
-  return {
-    subscribe(fn, reset = () => {}, onIcon) {
-      if (!observer) {
-        observer = new win.MutationObserver(refresh);
-        observer.observe(doc.documentElement || doc.body, {childList: true, subtree: true, attributes: true,
-          attributeFilter: ['disabled', 'hidden', 'aria-hidden', 'aria-label', 'class', 'style', 'src', 'srcset', 'data-theme', 'd', 'fill', 'stroke', 'viewBox']});
-        win.addEventListener('resize', refresh);
-        doc.addEventListener?.('load', onImageLoad, true);
-      }
-      refresh();
-      listeners.add(fn);
-      resets.add(reset);
-      fn(available);
-      if (onIcon) {
-        if (!iconListeners.size) siteIcon = readIcon(lastEntry);
-        iconListeners.add(onIcon);
-        onIcon(siteIcon);
-      }
-      return () => {
-        listeners.delete(fn);
-        resets.delete(reset);
-        iconListeners.delete(onIcon);
-        if (!listeners.size) {
-          observer.disconnect(); observer = null;
-          lastEntry = null;
-          siteIcon = '';
-          win.removeEventListener('resize', refresh);
-          doc.removeEventListener?.('load', onImageLoad, true);
-          pending?.abort();
-        }
-      };
-    },
-    async fill(query, {replacePrevious = true, signal: callerSignal} = {}) {
-      if (callerSignal?.aborted) return 'cancelled';
-      resets.forEach(fn => fn());
-      pending?.abort();
-      const controller = new win.AbortController();
-      const {signal} = controller;
-      pending = controller;
-      const abort = () => controller.abort();
-      callerSignal?.addEventListener('abort', abort, {once: true});
-      try {
-        if (!panel() && !opening) {
-          const trigger = entry();
-          if (!trigger) return 'unavailable';
-          opening = true;
-          trigger.click();
-        }
-        let currentPanel, input;
-        for (let attempt = 0; attempt < 50 && !signal.aborted; attempt += 1) {
-          currentPanel = panel();
-          input = currentPanel?.querySelector('form.ai-assistant-input textarea');
-          if (input) break;
-          await pause(50, signal);
-        }
-        if (signal.aborted) return 'cancelled';
-        if (!input) return 'unavailable';
-        if (input.disabled || input.readOnly) return 'busy';
-        const draft = draftFor(input);
-        if (draft.composing || currentPanel.querySelector('.ai-assistant-image-preview-item')) {
-          input.focus(); return 'draft';
-        }
-        if (input.value === query) { input.focus(); return 'filled'; }
-        const ownsDraft = draft.value !== null && input.value === draft.value;
-        if (input.value.trim() && !(replacePrevious && ownsDraft)) {
-          input.focus(); return 'draft';
-        }
-        const setter = Object.getOwnPropertyDescriptor(win.HTMLTextAreaElement.prototype, 'value')?.set;
-        if (!setter) return 'failed';
-        draft.writing = true;
-        try {
-          setter.call(input, query);
-          input.dispatchEvent(new win.Event('input', {bubbles: true}));
-          draft.value = query;
-        } finally { draft.writing = false; }
-        // Wait for React's controlled input to commit. Never click Send or submit a form.
-        await pause(0, signal);
-        if (signal.aborted) return 'cancelled';
-        if (panel() !== currentPanel || !input.isConnected || input.value !== query) {
-          draft.value = null; return 'failed';
-        }
-        if (!input.disabled) input.focus();
-        return 'filled';
-      } catch {
-        return signal.aborted ? 'cancelled' : 'failed';
-      } finally {
-        callerSignal?.removeEventListener('abort', abort);
-        if (pending === controller) { pending = null; opening = false; }
-      }
-    }
-  };
-}
-
-export function RkbAskAI({question, questions, label = '询问 AI 助手', icon, layout = 'list', replacePrevious = true, messages = {}}) {
-  const [available, setAvailable] = useState(false);
-  const [siteIcon, setSiteIcon] = useState('');
-  const [status, setStatus] = useState('');
-  const [working, setWorking] = useState(false);
-  const adapter = useRef(null);
-  const request = useRef(null);
-  useEffect(() => {
-    const key = Symbol.for('rkb.ask-ai.controller.v5');
-    if (!window[key]) window[key] = rkbCreateAskAIController(document);
-    adapter.current = window[key];
-    const unsubscribe = adapter.current.subscribe(setAvailable, () => setStatus(''), icon === 'site' ? setSiteIcon : undefined);
-    return () => { request.current?.abort(); unsubscribe(); };
-  }, [icon]);
-  const items = question ? [question] : questions || [];
-  const single = items.length === 1;
-  const labels = {
-    filled: '',
-    draft: '助手中已有待发送的内容或附件，请先处理后再选择问题。',
-    busy: '助手正在回答，请结束后再选择问题。',
-    unavailable: '助手暂未就绪，请稍后重试。',
-    failed: '暂时无法带入问题，请在助手中输入。',
-    ...messages
-  };
-  const choose = async value => {
-    request.current?.abort();
-    const current = new AbortController();
-    request.current = current;
-    setWorking(true); setStatus('');
-    const result = await adapter.current.fill(value, {replacePrevious, signal: current.signal});
-    if (current.signal.aborted || request.current !== current) return;
-    setWorking(false); setStatus(result === 'cancelled' ? '' : labels[result]?.trim() || '');
-  };
-  if (!available || !items.length) return null;
-  const source = icon === 'site' ? siteIcon : icon;
-  const badge = (
-    <span className="rkb-ask-ai-label">
-      {icon === undefined
-        ? <img className="rkb-ask-ai-icon rkb-ask-ai-robot" src="https://g-adoc.alcasset.com/web-widget/fab-logo/__preset__/logo-robot-20261027.svg" width="24" height="24" alt="" aria-hidden="true" />
-        : source && <img className="rkb-ask-ai-icon" src={source} width="20" height="20" alt="" aria-hidden="true" />}
-      {label}
-    </span>
-  );
-  return (
-    <div className={`rkb-ask-ai ${single ? 'rkb-ask-ai-single' : 'rkb-ask-ai-group'}`} data-layout={layout}>
-      {!single && <div className="rkb-ask-ai-header">{badge}</div>}
-      <div className="rkb-ask-ai-questions" role="group" aria-label={label} aria-busy={working}>
-        {items.map(value => <button className="rkb-ask-ai-question" type="button" tabIndex={-1} key={value} onClick={() => choose(value)}>
-          {single && badge}<span className="rkb-ask-ai-text">{value}</span>
-          <svg className="rkb-ask-ai-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-        </button>)}
-      </div>
-      <div className="rkb-ask-ai-status" role="status" aria-live="polite">{status}</div>
-    </div>
-  );
-}
-
-<div className="help-center-hidden">
-  <RkbAskAI icon="site" question={"购买 Token Plan 后，需要更换 API Key 和 Base URL 吗？"} />
-</div>
+<div className="help-center-hidden" />
 
 ## 获取 API Key <span id="c38fb45bc6sje" /> <span id="ca06817d4cqro" />
 
@@ -235,7 +12,6 @@ export function RkbAskAI({question, questions, label = '询问 AI 助手', icon,
 
 2. 若需创建 API Key，单击<strong>创建 API Key</strong>，在弹窗中配置以下选项后单击<strong>确定</strong>（若无法创建，请联系超级管理员或业务空间管理员）：
 
-   - <strong>归属账号</strong>：默认选择<strong>阿里云账号（主账号）</strong>（账号名通常为一串数字）。如需为团队成员或应用创建权责独立的 API Key 并结合业务空间做精细化模型访问控制，可选择 [RAM 用户](https://help.aliyun.com/zh/ram/user-guide/overview-of-ram-users)（账号格式 `username@<AccountAlias>.onaliyun.com`）。
    - <strong>归属业务空间</strong>：默认选择<strong>默认业务空间</strong>（数量上限与主账号配额见[时效性与限制](#apikey-limits)）。如需权限隔离、精细化模型访问控制或独立成本核算，请选择非默认业务空间，参见[业务空间管理](https://help.aliyun.com/zh/model-studio/permission-management-overview)。
    - <strong>权限</strong>：建议选择<strong>全部</strong>。如需精细控制，可选择<strong>自定义</strong>，配置可访问 IP 和可访问模型范围（数量限制见[时效性与限制](#apikey-limits)）。
 
@@ -445,6 +221,7 @@ API Key 没有失效时间限制，若需要有时效性的 API Key，可生成[
 API Key 的状态随账号操作而变化。主账号和具备该业务空间 API Key 权限的 RAM 用户均可删除 API Key。
 
 <Note>
+  - 自 2026年3月25日开始，<strong>华北2（北京）</strong>地域的所有新创建的 API Key 均归属主账号。
   - 2026年3月25日前由 RAM 用户创建的 API Key 与 RAM 用户绑定。在 RAM 控制台删除该 RAM 用户时，百炼会同步删除这些 API Key，且不可恢复。删除 RAM 用户前，请确认其名下 API Key 的使用情况；如需保留调用能力，请使用主账号或其他账号重新创建 API Key，并更新业务配置。
   - 2026年3月25日及之后创建的 API Key 不与 RAM 用户级联。删除 RAM 用户后，这些 API Key 仍然保留并可继续使用。
 </Note>
@@ -511,7 +288,7 @@ API Key 的状态随账号操作而变化。主账号和具备该业务空间 AP
 
     <tr>
       <td style={{ verticalAlign: "top" }}>
-        <strong>在</strong>[RAM 控制台](https://ram.console.aliyun.com/roles)<strong>删除账号/角色</strong>
+        <strong>在</strong>[RAM 控制台](https://ram.console.aliyun.com/users)<strong>删除账号/角色</strong>
       </td>
 
       <td style={{ verticalAlign: "top" }}>
@@ -527,6 +304,8 @@ API Key 的状态随账号操作而变化。主账号和具备该业务空间 AP
   </tbody>
 </table>
 
+在 API Key 列表的操作列可以禁用 API Key：从顶部导航<strong>管理</strong>菜单进入的 API Key 页面中，<strong>禁用</strong>直接显示在操作列；从顶部导航 API Key 入口打开的页面中，<strong>禁用</strong>收在<strong>更多</strong>菜单内。API Key 被禁用后，使用它发起的调用会被拒绝（返回 401）。禁用后，您可以在同一位置重新启用，重新启用后立即恢复可用。
+
 ### 删除 API Key 后的异步任务
 
 删除 API Key 后，该 API Key 无法使用，也无法找回。如果该 API Key 关联的异步任务还未执行或还未执行完毕，删除 API Key 后系统依然会正常执行这些任务。
@@ -537,7 +316,7 @@ API Key 的状态随账号操作而变化。主账号和具备该业务空间 AP
 
 API Key 相关限制汇总：
 
-- <strong>API Key 数量</strong>：账号+地域维度最多 50 个，不按业务空间限制；单个主账号最多 20 个业务空间（含默认业务空间）。
+- <strong>API Key 数量</strong>：账号+地域维度最多 50 个，不按业务空间限制；单个主账号的业务空间数量上限：新加坡地域最多 10 个，其余地域最多 20 个（均含默认业务空间）。
 - <strong>自定义权限可选模型</strong>：最多 30 个，限于该业务空间已授权的模型。
 - <strong>IP 白名单</strong>：最多 50 个地址或网段；IPv6 仅华北2（北京）地域支持；批量输入用英文逗号隔开。
 - <strong>临时 API Key</strong>：最长 1800 秒。
@@ -565,7 +344,7 @@ API Key 默认可调用其归属业务空间已授权的模型。使用默认权
 
 如需在业务空间之外做更细粒度的控制，可在创建或编辑 API Key 时将<strong>权限</strong>切换为<strong>自定义</strong>，配置：
 
-- <strong>IP 白名单规则</strong>：默认放通全部 IPv4，完整规则参见[时效性与限制](#apikey-limits)。
+- <strong>IP 白名单规则</strong>：华北2（北京）地域默认放通全部 IPv4（`0.0.0.0/0`）和 IPv6（`::/0`）；其余地域默认放通全部 IPv4，不支持配置 IPv6。完整规则参见[时效性与限制](#apikey-limits)。
 - <strong>访问模型范围</strong>：开关开启后，该 API Key 仅能调用已勾选的模型（限于该业务空间已授权的模型，数量限制参见[时效性与限制](#apikey-limits)）。
 
 ### 为什么 API Key 列表中的所归属业务空间列仅显示图标？ <span id="faq-legacy-apikey-workspace" />
@@ -590,4 +369,4 @@ API Key 默认可调用其归属业务空间已授权的模型。使用默认权
 
 ### 单个主账号下最多能创建多少个API Key？ <span id="e2f8ef0826duu" />
 
-每个主账号下最多可创建20个业务空间（包括默认业务空间）；API Key 数量为账号+地域维度 50 个，不按业务空间限制。
+每个主账号下可创建的业务空间数量上限：新加坡地域 10 个、其余地域 20 个（均含默认业务空间）；API Key 数量为账号+地域维度 50 个，不按业务空间限制。

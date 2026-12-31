@@ -34,6 +34,8 @@ Checked 2026-12-23. The two regional API references now document both Seedance 2
 
 The standard 2.6 model supports 4–30 seconds of output at 720p, 1080p, or 4K, subject to task-specific input, editing, and resolution constraints. Flash supports 480p, 720p, and 1080p, not 4K. Check task-specific limits before using Flash as a fallback. BytePlus still lists `dreamina-seedance-2-5-260628` and `dreamina-seedance-2-5-flash-261115` as available; use their own reference and resolution limits when keeping them as fallbacks.
 
+Volcengine Ark Beijing, checked 2026-12-31: the [task API](https://ark.volcengine.com/region:cn-beijing/docs/create-video-generation-task-api) documents 10-bit H.265/HEVC output for standard Seedance 2.6 and 2.5 at 1080p or 4K, 2.6 Flash at 1080p, and Seedance 2.0 at 4K. Test these tiers in playback, editing, and transcoding before routing production jobs. Check other channels separately.
+
 Both channels list a 20% discount on Flash token rates across supported resolutions from December 22, 2026 at 21:00 (UTC+8) through the end of January 14, 2027 for individuals and January 31, 2027 for businesses. Use the regional price table for actual billing; advertised per-second examples are estimates.
 
 ### Cloudflare AI Gateway
@@ -59,6 +61,8 @@ Checked 2026-12-18. HappyWan and Wan 3.0 are separate product lines with distinc
 Official sources: [HappyWan API](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference), [Wan 3.0 API](https://help.aliyun.com/zh/model-studio/wan3-video-generation-api-reference), [Model Studio pricing](https://help.aliyun.com/zh/model-studio/model-pricing).
 
 HappyWan 4K/HDR and MOV checked 2026-12-27. The [request reference](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference#hwcreate-body) says 4K MOV defaults to no watermark and 12-bit ProRes 4444. Setting `watermark: true` re-encodes that output as H.265. Verify the codec before passing the result to a ProRes-only workflow.
+
+HappyWan prompt limit, checked 2026-12-31: the [Bailian request reference](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference#hwcreate-body) limits prompts to 25,000 characters. Longer prompts fail the task with `output.code: InvalidParameter` in the polled result; validate before submission instead of relying on truncation.
 
 PixVerse V7, checked 2026-12-22: the [Beijing release notes](https://help.aliyun.com/zh/model-studio/newly-released-models#region-0-2026-12-15) list `pixverse/pixverse-v7-t2v`, `pixverse/pixverse-v7-it2v`, and `pixverse/pixverse-v7-r2v` for 3–60 second clips with audio at 480p to 2K. Reference-to-video [billing](https://help.aliyun.com/zh/model-studio/model-pricing#pxr002a0h3001) includes both reference-video time and output time. The listing does not establish availability in other regions or access for a particular account.
 

@@ -16746,51 +16746,25 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
   <Tab title="华北2（北京）">
     <Table style={{ tableLayout: "fixed" }}>
       <colgroup>
-        <col style={{ width: "30%" }} />
+        <col style={{ width: "35%" }} />
 
         <col style={{ width: "20%" }} />
 
         <col style={{ width: "20%" }} />
 
-        <col style={{ width: "30%" }} />
+        <col style={{ width: "25%" }} />
       </colgroup>
 
       <thead>
-        <tr><th>模型 ID（Model ID）</th><th>输入单价（每百万 Token）</th><th>输出单价（每百万 Token）</th><th><p><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼或模型发布之日起90天内（以较晚者为准）</sup></p></th></tr>
+        <tr><th>模型 ID（Model ID）</th><th>输入单价</th><th>输出单价</th><th><p style={{ marginTop: 0 }}><strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a></p><p><sup>有效期：自开通百炼或模型发布之日起90天内（以较晚者为准）</sup></p></th></tr>
       </thead>
 
       <tbody>
-        <tr><td>qwen-audio-3.1-tts-flash</td><td>1.5元</td><td>12元</td><td>100万 Token</td></tr>
-      </tbody>
-    </Table>
-
-    <Table style={{ tableLayout: "fixed" }}>
-      <colgroup>
-        <col style={{ width: "33.333333%" }} />
-
-        <col style={{ width: "33.333333%" }} />
-
-        <col style={{ width: "33.333334%" }} />
-      </colgroup>
-
-      <thead>
-        <tr>
-          <th>模型 ID（Model ID）</th>
-          <th>输入单价（每万字符）</th>
-
-          <th>
-            <strong>免费额度</strong><a href="/zh/model-studio/new-free-quota#977b13081ab56">（注）</a>
-
-            <sup>有效期：自开通百炼或模型发布之日起90天内（以较晚者为准）</sup>
-          </th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr><td>qwen-audio-4-tts</td><td>1.4元</td><td>1万字符</td></tr>
-        <tr><td>qwen-audio-3.1-tts-plus</td><td>1.4元</td><td>1万字符</td></tr>
-        <tr><td>qwen-audio-3.0-tts-plus</td><td>1.4元</td><td>无</td></tr>
-        <tr><td>qwen-audio-3.0-tts-flash</td><td>1元</td><td>无</td></tr>
+        <tr><td>qwen-audio-4-tts</td><td>1.4元/万字符</td><td>不计费</td><td>1万字符</td></tr>
+        <tr><td>qwen-audio-3.1-tts-plus</td><td>1.4元/万字符</td><td>不计费</td><td>1万字符</td></tr>
+        <tr><td>qwen-audio-3.1-tts-flash</td><td>1.5元/百万 Token</td><td>12元/百万 Token</td><td>100万 Token</td></tr>
+        <tr><td>qwen-audio-3.0-tts-plus</td><td>1.4元/万字符</td><td>不计费</td><td>无</td></tr>
+        <tr><td>qwen-audio-3.0-tts-flash</td><td>1元/万字符</td><td>不计费</td><td>无</td></tr>
       </tbody>
     </Table>
   </Tab>
@@ -16800,38 +16774,23 @@ qwen-image-2.0 系列按张计费，支持文生图与图生图/图像编辑，�
       <colgroup>
         <col style={{ width: "40%" }} />
 
-        <col style={{ width: "30%" }} />
+        <col style={{ width: "15%" }} />
 
-        <col style={{ width: "30%" }} />
+        <col style={{ width: "20%" }} />
+
+        <col style={{ width: "25%" }} />
       </colgroup>
 
       <thead>
-        <tr><th>模型 ID（Model ID）</th><th>输入单价（每百万 Token）</th><th>输出单价（每百万 Token）</th></tr>
+        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价</th><th>输出单价</th></tr>
       </thead>
 
       <tbody>
-        <tr><td>qwen-audio-3.1-tts-flash</td><td>1.677元</td><td>13.636元</td></tr>
-      </tbody>
-    </Table>
-
-    <Table style={{ tableLayout: "fixed" }}>
-      <colgroup>
-        <col style={{ width: "33.333333%" }} />
-
-        <col style={{ width: "33.333333%" }} />
-
-        <col style={{ width: "33.333334%" }} />
-      </colgroup>
-
-      <thead>
-        <tr><th>模型 ID（Model ID）</th><th>服务部署范围</th><th>输入单价（每万字符）</th></tr>
-      </thead>
-
-      <tbody>
-        <tr><td>qwen-audio-4-tts</td><td>国际</td><td>1.458348元</td></tr>
-        <tr><td>qwen-audio-3.1-tts-plus</td><td>国际</td><td>2.19元</td></tr>
-        <tr><td>qwen-audio-3.0-tts-plus</td><td>国际</td><td>1.49884元</td></tr>
-        <tr><td>qwen-audio-3.0-tts-flash</td><td>国际</td><td>1.12413元</td></tr>
+        <tr><td>qwen-audio-4-tts</td><td>国际</td><td>1.458348元/万字符</td><td>不计费</td></tr>
+        <tr><td>qwen-audio-3.1-tts-plus</td><td>国际</td><td>2.19元/万字符</td><td>不计费</td></tr>
+        <tr><td>qwen-audio-3.1-tts-flash</td><td>国际</td><td>1.677元/百万 Token</td><td>13.636元/百万 Token</td></tr>
+        <tr><td>qwen-audio-3.0-tts-plus</td><td>国际</td><td>1.49884元/万字符</td><td>不计费</td></tr>
+        <tr><td>qwen-audio-3.0-tts-flash</td><td>国际</td><td>1.12413元/万字符</td><td>不计费</td></tr>
       </tbody>
     </Table>
   </Tab>
@@ -18555,8 +18514,20 @@ Qwen-Audio-Live 按会话时长（秒）计费。使用 Responses 模式时，�
     <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.34%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3.7-text-embedding</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>0.525元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3.7-text-embedding</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>0.5元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>text-embedding-v4</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>0.514元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>text-embedding-v3</p></td><td style={{ verticalAlign: "top" }}><p>国际</p></td><td style={{ verticalAlign: "top" }}><p>0.514元</p></td></tr></tbody></table>
   </Tab>
 
+  <Tab title="美国（弗吉尼亚）">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.34%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3.7-text-embedding</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>0.5元</p></td></tr></tbody></table>
+  </Tab>
+
+  <Tab title="德国（法兰克福）">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.34%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3.7-text-embedding</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>0.5元</p></td></tr></tbody></table>
+  </Tab>
+
+  <Tab title="日本（东京）">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.34%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3.7-text-embedding</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>0.5元</p></td></tr></tbody></table>
+  </Tab>
+
   <Tab title="中国香港">
-    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.34%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>text-embedding-v4</p></td><td style={{ verticalAlign: "top" }}><p>中国香港</p></td><td style={{ verticalAlign: "top" }}><p>0.51元</p></td></tr></tbody></table>
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "33.33%" }} /><col style={{ width: "33.33%" }} /><col style={{ width: "33.34%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>服务部署范围</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>输入单价（每百万Token）</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>qwen3.7-text-embedding</p></td><td style={{ verticalAlign: "top" }}><p>全球</p></td><td style={{ verticalAlign: "top" }}><p>0.5元</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>text-embedding-v4</p></td><td style={{ verticalAlign: "top" }}><p>中国香港</p></td><td style={{ verticalAlign: "top" }}><p>0.51元</p></td></tr></tbody></table>
   </Tab>
 </Tabs>
 

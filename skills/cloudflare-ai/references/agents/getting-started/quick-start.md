@@ -30,22 +30,15 @@ You do not need an API key. The agent uses [Workers AI](https://developers.cloud
 ## Prerequisites
 
 - A [Cloudflare account ↗︎](https://dash.cloudflare.com/sign-up)
+- The [Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/cf/get-started/), signed in with `cf auth login`
 - Node.js 22.19 or later
 
 ## Create a project
 
-1. Create a Worker project:npmyarnpnpm
+1. Create a Worker project:
 
-   ```
-   npm create cloudflare@latest -- my-agent --type=hello-world --lang=ts
-   ```
-
-   ```
-   yarn create cloudflare my-agent --type=hello-world --lang=ts
-   ```
-
-   ```
-   pnpm create cloudflare@latest my-agent --type=hello-world --lang=ts
+   ```sh
+   cf init my-agent
    ```
 
 2. Go to the project directory and install the Agents SDK, the Pi packages, and Cloudflare Computer:
@@ -74,53 +67,39 @@ You do not need an API key. The agent uses [Workers AI](https://developers.cloud
 
    The Pi packages are optional peer dependencies of `agents`, at `~1.11.0`. Install all of them at the same version. Pi Durable is experimental and its API can change in minor releases, so each `agents` release supports at most two Pi minor versions. Install the versions your package manager resolves for `agents`.
 
-## Configure Wrangler
+## Configure the project
 
-Add the `AI` binding and a SQLite-backed Durable Object to your Wrangler configuration file:
+Replace `cloudflare.config.ts` to add the `AI` binding and a SQLite-backed Durable Object:
 
-```jsonc
-{
-	"name": "my-agent",
-	"main": "src/index.ts",
-	"upload_source_maps": true,
-	// Set this to today's date
-	"compatibility_date": "2026-12-22",
-	"compatibility_flags": ["nodejs_compat"],
-	"ai": {
-		"binding": "AI",
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "my-agent",
+		entrypoint,
+		compatibilityDate: "2026-12-17",
+		compatibilityFlags: ["nodejs_compat"],
+		exports: {
+			Assistant: exports.durableObject({ storage: "sqlite" }),
+		},
+		env: {
+			AI: bindings.ai({ dev: { remote: true } }),
+			Assistant: bindings.durableObject({
+				worker: "my-agent",
+				exportName: "Assistant",
+			}),
+		},
 	},
-	"durable_objects": {
-		"bindings": [{ "name": "Assistant", "class_name": "Assistant" }],
-	},
-	"exports": {
-		"Assistant": { "type": "durable-object", "storage": "sqlite" },
-	},
-}
+});
 ```
 
-```toml
-name = "my-agent"
-main = "src/index.ts"
-upload_source_maps = true
-# Set this to today's date
-compatibility_date = "2026-12-22"
-compatibility_flags = [ "nodejs_compat" ]
-
-[ai]
-binding = "AI"
-
-[[durable_objects.bindings]]
-name = "Assistant"
-class_name = "Assistant"
-
-[exports.Assistant]
-type = "durable-object"
-storage = "sqlite"
-```
-
-- `ai` adds the [Workers AI](https://developers.cloudflare.com/workers-ai/) binding as `env.AI`.
-  - `exports` declares the class with `"storage": "sqlite"`. The [Lifecycle](https://developers.cloudflare.com/agents/runtime/lifecycle/) and its capabilities store their data in each object's SQLite database. Refer to [Durable Object class exports](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/).
-  - The `agents` package requires the `nodejs_compat` flag.
+- `AI` adds the [Workers AI](https://developers.cloudflare.com/workers-ai/) binding as `env.AI`. Workers AI has no local version, so `remote: true` sends model calls to your account during local development.
+- `exports` declares the class with SQLite storage. The [Lifecycle](https://developers.cloudflare.com/agents/runtime/lifecycle/) and its capabilities store their data in each object's SQLite database.
+- The `agents` package requires the `nodejs_compat` flag.
 
 ## Run a harness on a Durable Object
 
@@ -154,7 +133,7 @@ export class Assistant extends DurableObject {
 				context,
 			);
 		},
-		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
 	});
 
 	// The Lifecycle starts the harness inside the Durable Object
@@ -207,7 +186,7 @@ export class Assistant extends DurableObject<Env> {
 				context,
 			);
 		},
-		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
 	});
 
 	// The Lifecycle starts the harness inside the Durable Object
@@ -244,7 +223,7 @@ Here is what each part does:
 Generate types for the `Env` interface:
 
 ```sh
-npx wrangler types
+cf workers types
 ```
 
 ## Run the agent locally
@@ -252,14 +231,13 @@ npx wrangler types
 1. Start the development server:
 
    ```sh
-   npx wrangler dev
+   cf dev
    ```
 
-   The `AI` binding always runs remotely, so Wrangler asks you to log in the first time.
 2. In another terminal, send the agent called `demo` a prompt:
 
    ```sh
-   curl -X POST http://localhost:8787/agents/assistant/demo \
+   curl -X POST http://localhost:5173/agents/assistant/demo \
      -d "What is 47 times 19? Reply with the number only."
    ```
 
@@ -271,7 +249,7 @@ npx wrangler types
 3. Read the transcript:
 
    ```sh
-   curl http://localhost:8787/agents/assistant/demo
+   curl http://localhost:5173/agents/assistant/demo
    ```
 
 The transcript lives in the `demo` instance's database. A request to `/agents/assistant/another-name` reaches a different agent, with an empty transcript.
@@ -320,7 +298,7 @@ export class Assistant extends DurableObject {
 				context,
 			);
 		},
-		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
 	});
 
 	// lifecycle and onRequest() are unchanged
@@ -365,7 +343,7 @@ export class Assistant extends DurableObject<Env> {
 				context,
 			);
 		},
-		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
 	});
 
 	// lifecycle and onRequest() are unchanged
@@ -375,7 +353,7 @@ export class Assistant extends DurableObject<Env> {
 Ask the agent to use it:
 
 ```sh
-curl -X POST http://localhost:8787/agents/assistant/demo \
+curl -X POST http://localhost:5173/agents/assistant/demo \
   -d "Write a haiku about Durable Objects to haiku.md, then list the files."
 ```
 
@@ -444,7 +422,7 @@ export class Assistant extends DurableObject<Env> {
 Connect with [`wscat` ↗︎](https://github.com/websockets/wscat) and type a prompt:
 
 ```sh
-npx wscat -c ws://localhost:8787/agents/assistant/demo
+npx wscat -c ws://localhost:5173/agents/assistant/demo
 ```
 
 ```txt
@@ -504,7 +482,7 @@ export class Assistant extends DurableObject {
 				context,
 			);
 		},
-		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
 	});
 
 	// Capability: clients send prompts and get replies over WebSockets
@@ -586,7 +564,7 @@ export class Assistant extends DurableObject<Env> {
 				context,
 			);
 		},
-		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
 	});
 
 	// Capability: clients send prompts and get replies over WebSockets
@@ -627,7 +605,7 @@ export default {
 ## Deploy to Cloudflare
 
 ```sh
-npx wrangler deploy
+cf deploy
 ```
 
 Your agent is now running on Cloudflare's global network at `https://my-agent.<YOUR_SUBDOMAIN>.workers.dev/agents/assistant/demo`.
@@ -650,5 +628,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/getting-started/quick-start/#page","headline":"Build your first Durable Agent","description":"Build your first agent on Cloudflare. Run the Pi harness in a Durable Object with the Lifecycle, give it a Cloudflare Computer workspace, connect to it over WebSockets, and deploy it.","url":"https://developers.cloudflare.com/agents/getting-started/quick-start/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/getting-started/quick-start/og.png?v=1f23ec8012a49fb1","dateModified":"2026-11-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/getting-started/quick-start/#page","headline":"Build your first Durable Agent","description":"Build your first agent on Cloudflare. Run the Pi harness in a Durable Object with the Lifecycle, give it a Cloudflare Computer workspace, connect to it over WebSockets, and deploy it.","url":"https://developers.cloudflare.com/agents/getting-started/quick-start/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/getting-started/quick-start/og.png?v=1f23ec8012a49fb1","dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

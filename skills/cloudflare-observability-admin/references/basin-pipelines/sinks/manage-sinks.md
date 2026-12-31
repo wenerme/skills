@@ -52,7 +52,7 @@ yarn wrangler basin pipelines sinks create <SINK_NAME> --type r2 --bucket my-buc
 pnpm wrangler basin pipelines sinks create <SINK_NAME> --type r2 --bucket my-bucket
 ```
 
-For sink-specific configuration options, refer to [Available sinks](https://developers.cloudflare.com/basin-pipelines/sinks/available-sinks/).
+For sink-specific configuration options, refer to [Available sinks](https://developers.cloudflare.com/basin-pipelines/sinks/available-sinks/). To write to an R2 bucket in the FedRAMP Moderate jurisdiction, refer to [Data location](https://developers.cloudflare.com/basin-pipelines/platform/data-location/).
 
 Alternatively, to use the interactive setup wizard that helps you configure a stream, sink, and pipeline, run the `basin pipelines setup` command:
 
@@ -176,7 +176,7 @@ Deleting a sink stops all data writes to that destination.
 ## Limitations
 
 - Only a sink's credentials and, with the API, its rolling policy can be changed after creation. To change anything else, you must delete and recreate the sink.
-- The Basin Catalog Sink does not currently support writing to R2 buckets into a different jurisdiction.
+- Sinks support R2 buckets in the default jurisdiction and, in beta, the FedRAMP Moderate jurisdiction. For availability and setup, refer to [Jurisdictional restrictions](https://developers.cloudflare.com/basin-pipelines/platform/data-location/#jurisdictional-restrictions).
 
 Was this helpful?
 
@@ -187,5 +187,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-pipelines/sinks/manage-sinks/#page","headline":"Manage sinks","description":"Create, configure, and manage sinks for data storage","url":"https://developers.cloudflare.com/basin-pipelines/sinks/manage-sinks/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-pipelines/sinks/manage-sinks/og.png?v=33d1041d054e2988","dateModified":"2026-11-26","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-pipelines/sinks/manage-sinks/#page","headline":"Manage sinks","description":"Create, configure, and manage sinks for data storage","url":"https://developers.cloudflare.com/basin-pipelines/sinks/manage-sinks/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-pipelines/sinks/manage-sinks/og.png?v=33d1041d054e2988","dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

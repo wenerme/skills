@@ -9,7 +9,7 @@ keywords: VisionEye, YOLO26, Ultralytics, object mapping, object tracking, dista
 
 ## What is VisionEye Object Mapping?
 
-VisionEye uses [Ultralytics YOLO26](https://github.com/ultralytics/ultralytics/) to track objects in video. Set a reference point in the frame and draw a line to the center of each tracked object.
+VisionEye uses [Ultralytics YOLO26](https://github.com/ultralytics/ultralytics) to track objects in video. Set a reference point in the frame and draw a line to the center of each tracked object.
 
 <p align="center">
   [VisionEye object mapping with YOLO tracking]
