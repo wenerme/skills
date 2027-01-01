@@ -99,8 +99,18 @@ In most cases, a Cache Reserve miss will result in both one class A and one clas
 
 ### Cache Reserve pricing
 
+Storage pricing change
+
+Cache Reserve storage pricing is changing from $0.015 / GB-month to $0.0185 / GB-month:
+
+- **New pay-as-you-go subscriptions:** If you subscribe or re-subscribe on or after January 1, 2027, you pay $0.0185 / GB-month from the start.
+- **Existing pay-as-you-go subscriptions:** If your subscription started before January 1, 2027, you keep the $0.015 / GB-month rate until March 15, 2027, then pay $0.0185 / GB-month.
+- **Contract customers:** Your current contract rates stay the same until your contract renews.
+
+Class A and Class B operation rates stay the same. For details, refer to the [changelog](https://developers.cloudflare.com/changelog/post/2026-12-16-cache-reserve-storage-pricing/).
+
  | Rates
-| Storage | $0.015 / GB-month |
+| Storage | $0.0185 / GB-month |
 | --- | --- |
 | Class A Operations (writes) | $4.50 / million requests |
 | Class B Operations (reads) | $0.36 / million requests |
@@ -142,6 +152,8 @@ Purging by URL deletes content from Cache Reserve. Purging by tag, hostname, pre
 
 ## Cache Reserve billing examples
 
+These examples use the new storage rate of $0.0185 / GB-month. Existing pay-as-you-go subscriptions move to the new rate on March 15, 2027.
+
 #### Example 1
 
 Assuming 1,000 assets (each 1 GB) are written to Cache Reserve at the start of the month and each asset is read 1,000 times, the estimated cost for the month would be:
@@ -150,8 +162,8 @@ Assuming 1,000 assets (each 1 GB) are written to Cache Reserve at the start of t
 | --- | --- | --- | --- |
 | Class B Operations | (1,000 assets) \* (1,000 reads per asset) | 1,000,000 | $0.36 |
 | Class A Operations | (1,000 assets) \* (1 write per asset) | 1,000 | $4.50 |
-| Storage | (1,000 assets) \* (1GB per asset) | 1,000 GB-months | $15.00 |
-| **TOTAL** |  |  | **$19.86** |
+| Storage | (1,000 assets) \* (1GB per asset) | 1,000 GB-months | $18.50 |
+| **TOTAL** |  |  | **$23.36** |
 |  |  |  | |
 
 Note
@@ -171,8 +183,8 @@ the estimated cost for the month would be:
 | --- | --- | --- | --- |
 | Class B Operations | (1,000,000 assets) \* (2 reads per day) \* (30 days) | 60,000,000 | $21.60 |
 | Class A Operations | (1,000,000 assets) \* (1 write per day) \* (30 days) | 30,000,000 | $135.00 |
-| Storage | (1,000,000 assets) \* (1MB per asset) | 1,000 GB-months | $15.00 |
-| **TOTAL** |  |  | **$171.60** |
+| Storage | (1,000,000 assets) \* (1MB per asset) | 1,000 GB-months | $18.50 |
+| **TOTAL** |  |  | **$175.10** |
 |  |  |  | |
 
 Note
@@ -303,5 +315,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/#page","headline":"Cache Reserve","description":"Persist cached content in R2 storage to eliminate cache evictions.","url":"https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/","inLanguage":"en","image":"https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/og.png?v=70fed5b99bd7359c","dateModified":"2026-09-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/#page","headline":"Cache Reserve","description":"Persist cached content in R2 storage to eliminate cache evictions.","url":"https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/","inLanguage":"en","image":"https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/og.png?v=70fed5b99bd7359c","dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -41,6 +41,22 @@ If you are using a SaaS provider that uses [Cloudflare for SaaS](https://develop
 2. Confirming that your domain has been properly registered and validated with the SaaS provider's platform.
 3. Contacting your SaaS provider's support team if you continue to experience this error after verifying your configuration.
 
+#### Moving away from a SaaS provider
+
+If you recently stopped pointing a hostname at a SaaS provider that uses [Cloudflare for SaaS](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/) (for example, when you move a site from a website builder to your own Cloudflare zone or to a Worker), some visitors may receive a `1034` error for a while.
+
+When the hostname no longer points to the provider, the provider's custom hostname for it enters a **Moved** state and is no longer authorized to serve the hostname on the provider's IP addresses. DNS changes take time to reach every client. Visitors whose DNS resolvers still return the provider's previous IP addresses connect to those addresses and receive a `1034` error. Visitors whose resolvers return the current IP addresses for your hostname are served normally, so the error can be intermittent.
+
+This is expected behavior and does not indicate a problem with your zone.
+
+**Resolution**:
+
+If the DNS records in your Cloudflare zone are correct, you do not need to change anything. The error stops for each visitor once the DNS answer cached by their resolver expires.
+
+To check whether a client is still using the previous IP addresses, look up your hostname from the affected client (for example, with `dig` or `nslookup`) and compare the IP addresses returned with those returned by a public resolver.
+
+If a client still receives a `1034` error when it connects to the current IP addresses for your hostname, contact [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) with the hostname, the IP address the client connected to, and the Ray ID shown on the error page.
+
 #### Zone routing through a BYOIP address map from a different account
 
 If your zone is a member of a Cloudflare [Address Map](https://developers.cloudflare.com/byoip/address-maps/) that contains IP addresses from a BYOIP prefix, and your Cloudflare account does not have access to that prefix, EIV will block all traffic to the zone with a `1034` error.
@@ -68,5 +84,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1034/#page","headline":"Error 1034","description":"Troubleshoot Cloudflare 1034 error code.","url":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1034/","inLanguage":"en","image":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1034/og.png?v=2789548997b2a6a1","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1034/#page","headline":"Error 1034","description":"Troubleshoot Cloudflare 1034 error code.","url":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1034/","inLanguage":"en","image":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1034/og.png?v=2789548997b2a6a1","dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

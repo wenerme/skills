@@ -80,7 +80,7 @@ export default defineConfig({
 worker: {
 	name: "my-worker",
 	// Set this to today's date
-	compatibilityDate: "2026-12-23",
+	compatibilityDate: "2026-12-31",
 	entrypoint,
 	env: {
 		FLAGS: bindings.flagship(),
@@ -484,7 +484,9 @@ Each rule object has the following fields:
 | `conditions` | Yes | Array of condition objects or logical `AND`/`OR` groups. Pass `[]` to match every context. |
 | `rollout` | No | Optional `{ "percentage": number, "attribute": string }` object for sticky percentage bucketing. |
 
-Create a flag with an inline rule and percentage rollout:
+For details about individual conditions, including [case sensitivity](https://developers.cloudflare.com/flagship/targeting/operators/#case-sensitivity), refer to [Condition structure](https://developers.cloudflare.com/flagship/targeting/#condition-structure).
+
+Create a flag with an inline rule and a 25% rollout. The `plan` comparison ignores case, but `country` must match `US` or `CA` in uppercase:
 
 ```sh
 cf flagship apps flags create <APP_ID> \
@@ -492,7 +494,22 @@ cf flagship apps flags create <APP_ID> \
 	--variations '{"on":true,"off":false}' \
 	--default-variation off \
 	--enabled true \
-	--rules '[{"priority":1,"serve_variation":"on","conditions":[{"attribute":"plan","operator":"equals","value":"enterprise"},{"attribute":"country","operator":"in","value":["US","CA"]}],"rollout":{"percentage":25,"attribute":"user_id"}}]'
+	--rules '[
+		{
+			"priority": 1,
+			"serve_variation": "on",
+			"conditions": [
+				{
+					"attribute": "plan",
+					"operator": "equals",
+					"value": "enterprise",
+					"case_sensitive": false
+				},
+				{ "attribute": "country", "operator": "in", "value": ["US", "CA"] }
+			],
+			"rollout": { "percentage": 25, "attribute": "user_id" }
+		}
+	]'
 ```
 
 For multi-rule or nested `AND`/`OR` configurations, save the rules in `rules.json` and pass its contents to `--rules`:
@@ -596,13 +613,33 @@ For `in` and `not_in`, pass a bracketed list. For `has` and `not_has`, pass the 
 
 Use `--rule-json` for deeply nested logical groups or if you prefer to pass the API rule shape directly. Wrangler validates `--rule-json` against the Flagship rule schema and rejects unknown or conflicting fields.
 
+[Case-insensitive comparisons](https://developers.cloudflare.com/flagship/targeting/operators/#case-sensitivity) require Wrangler v4.178.0 or later. Set `"case_sensitive": false` on a condition with `--rule-json` or `--add-rule-json`. The compact `--rule` and `--add-rule` syntax does not support this option. In this example, `plan` matches both `enterprise` and `Enterprise`:
+
 ```sh
 wrangler flagship flags create <APP_ID> beta-features \
 	-V on=true \
 	-V off=false \
 	--default off \
-	--rule-json '{"serve_variation":"on","conditions":[{"logical_operator":"OR","clauses":[{"attribute":"beta","operator":"equals","value":true},{"attribute":"plan","operator":"equals","value":"enterprise"}]}]}'
+	--rule-json '{
+		"serve_variation": "on",
+		"conditions": [
+			{
+				"logical_operator": "OR",
+				"clauses": [
+					{ "attribute": "beta", "operator": "equals", "value": true },
+					{
+						"attribute": "plan",
+						"operator": "equals",
+						"value": "enterprise",
+						"case_sensitive": false
+					}
+				]
+			}
+		]
+	}'
 ```
+
+`flags get` and `flags rules list` mark these conditions with `(case-insensitive)`.
 
 ### Multiple rules
 
@@ -859,7 +896,7 @@ wrangler flagship flags rules update <APP_ID> premium-banner \
 	--serve off
 ```
 
-Change the conditions on a rule:
+Use `--when` to replace all conditions on a rule. This restores case-sensitive matching, even if the previous conditions ignored case:
 
 ```sh
 wrangler flagship flags rules update <APP_ID> premium-banner \
@@ -2869,5 +2906,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/flagship/reference/cli-commands/#page","headline":"CLI commands","description":"Use the Cloudflare CLI (cf) or Wrangler to create Flagship apps, manage feature flags, configure targeting rules, evaluate flags, and inspect changelog history.","url":"https://developers.cloudflare.com/flagship/reference/cli-commands/","inLanguage":"en","image":"https://developers.cloudflare.com/flagship/reference/cli-commands/og.png?v=fc7f8539df189ee2","dateModified":"2026-12-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/flagship/reference/cli-commands/#page","headline":"CLI commands","description":"Use the Cloudflare CLI (cf) or Wrangler to create Flagship apps, manage feature flags, configure targeting rules, evaluate flags, and inspect changelog history.","url":"https://developers.cloudflare.com/flagship/reference/cli-commands/","inLanguage":"en","image":"https://developers.cloudflare.com/flagship/reference/cli-commands/og.png?v=fc7f8539df189ee2","dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

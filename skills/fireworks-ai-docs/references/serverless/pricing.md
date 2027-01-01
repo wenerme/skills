@@ -43,7 +43,7 @@ Per-model pricing for headline models. Fast, Ultra-fast, and Flex variants appea
 | [Kimi K3.1 Pro (US)](https://app.fireworks.ai/models/fireworks/kimi-k3p1-pro) | \$2.50 / \$0.25 / \$12.50 | \$3.75 / \$0.375 / \$18.75 | \$1.25 / \$0.125 / \$6.25 |
 | [Kimi K3.1 Pro Ultra-fast (Preview)](https://app.fireworks.ai/models/fireworks/kimi-k3p1-pro) | \$5.00 / \$0.50 / \$25.00 | — | — |
 | [Kimi K3.2 Flash](https://app.fireworks.ai/models/fireworks/kimi-k3p2-flash) | \$0.30 / \$0.006 / \$1.20 | \$0.45 / \$0.009 / \$1.80 | \$0.15 / \$0.003 / \$0.60 |
-| [Kimi K3.2 Flash Flex](https://app.fireworks.ai/models/fireworks/kimi-k3p2-flash) | \$0.15 / \$0.003 / \$0.60 | — | — |
+| [Kimi K3.2 Flash Flex](https://app.fireworks.ai/models/fireworks/kimi-k3p2-flash) | \$0.15 / \$0.00 / \$0.60 | — | — |
 | [Kimi K3](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$3.00 / \$0.30 / \$15.00 | \$3.75 / \$0.375 / \$18.75 | \$1.50 / \$0.15 / \$7.50 |
 | [Kimi K3 Fast](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$4.50 / \$0.45 / \$22.50 | — | — |
 | [Kimi K3 (US)](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$4.50 / \$0.45 / \$22.50 | \$5.625 / \$0.5625 / \$28.125 | \$2.25 / \$0.225 / \$11.25 |
@@ -83,6 +83,8 @@ Spot is 50% off each model's price. It's available for [select serverless models
 
 Muse Spark Open runs on US-only capacity. The 50% US-only premium is waived, so the rates in that row are what you pay. This applies only to the standard Muse Spark Open model. Muse Spark Open Ultra-fast (Preview) does not run only on US capacity.
 
+Kimi K3.2 Flash Flex cached input is free (\$0.00 per 1M tokens) through January 31, 2027, then returns to \$0.003 per 1M tokens. This applies only to Flex, not Standard or Spot.
+
 ## Specialized Model Inference on Serverless
 
 LoRA adapters served with [Specialized Model Inference](https://docs.fireworks.ai/serverless/specialized-model-inference/overview.md) are billed per token at their base model's price. In each **Standard** or **Priority** cell, prices are **input / cached input / output** (USD per 1M tokens), in that order.
@@ -94,6 +96,7 @@ LoRA adapters served with [Specialized Model Inference](https://docs.fireworks.a
 | [GLM 5.3 Flash](https://app.fireworks.ai/models/fireworks/glm-5p3-flash) | \$0.15 / \$0.03 / \$0.50 | \$0.1875 / \$0.0375 / \$0.625 |
 | [Inkling 2 Small](https://app.fireworks.ai/models/fireworks/inkling-2-small) | \$0.30 / \$0.03 / \$1.00 | \$0.375 / \$0.0375 / \$1.25 |
 | [Kimi K3](https://app.fireworks.ai/models/fireworks/kimi-k3) | \$3.00 / \$0.30 / \$15.00 | \$3.75 / \$0.375 / \$18.75 |
+| [Kimi K3.1 Pro](https://app.fireworks.ai/models/fireworks/kimi-k3p1-pro) | \$2.00 / \$0.20 / \$10.00 | \$3.00 / \$0.30 / \$15.00 |
 | [Muse Glimmer 30B](https://app.fireworks.ai/models/fireworks/muse-glimmer-30b) | \$0.35 / \$0.04 / \$1.50 | \$0.525 / \$0.06 / \$2.25 |
 | [Qwen 3.8 27B](https://app.fireworks.ai/models/fireworks/qwen3p8-27b) | \$0.35 / \$0.04 / \$1.50 | \$0.525 / \$0.06 / \$2.25 |
 

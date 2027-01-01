@@ -14,6 +14,28 @@ All
 
 **2026-12-31**
 
+Training
+
+# Upcoming Serverless Training deprecation: DeepSeek V4.1 Flash 1017
+
+On **January 13, 2027**, **[DeepSeek V4.1 Flash 1017](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017)** will be removed from the shared Serverless Training pool. We notified active users on December 31.
+
+If you train DeepSeek V4.1 Flash 1017 on Serverless Training, migrate to **[DeepSeek V4.1 Flash 1214](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214)** before January 13, 2027. DeepSeek V4.1 Flash 1214 supports up to 524K context on Serverless Training. Promote any DeepSeek V4.1 Flash 1017 checkpoints you want to keep before January 13. Models you've already promoted keep working.
+
+This change applies only to Serverless Training. DeepSeek V4.1 Flash 1017 remains available for inference and on dedicated shapes through the Training API. Check the [training model catalog](https://docs.fireworks.ai/fine-tuning/models.md) for current availability.
+
+**2026-12-31**
+
+Inference
+
+# Free cached input on Kimi K3.2 Flash Flex through January 31, 2027
+
+Cached input tokens on **[Kimi K3.2 Flash](https://app.fireworks.ai/models/fireworks/kimi-k3p2-flash) Flex** (`accounts/fireworks/routers/kimi-k3p2-flash-flex`) are free (\$0.00 per 1M tokens) from December 31, 2026 through January 31, 2027, then return to \$0.003 per 1M tokens. Uncached input (\$0.15) and output (\$0.60) rates are unchanged.
+
+This promotion applies to Flex only, not Standard or Spot. See [Serverless modes](https://docs.fireworks.ai/serverless/serverless-modes.md#flex) and [Serverless pricing](../serverless/pricing.md).
+
+**2026-12-31**
+
 Inference
 
 # Flex for Kimi K3.1 Pro and Kimi K3.2 Flash, plus Kimi K3.2 Flash Spot

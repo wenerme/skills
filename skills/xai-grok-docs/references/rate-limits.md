@@ -27,7 +27,7 @@ Qualification is based on total revenue received through prepaid credit purchase
 
 Each tier sets hard RPS and TPM caps per model. Limits scale exponentially with tier. Exceeding any limit returns a `429 Too Many Requests` error. A sharp increase in usage can also return a `429`; see [Ramp limits](#ramp-limits).
 
-The table below lists RPS and TPM limits at each tier for every model. Voice & Audio endpoints follow, limited by requests per second and concurrent sessions (CST) rather than tokens; Speech to Speech is limited by concurrent sessions alone. You can also view your team's personalized limits on the [Models](https://console.x.ai/team/default/models?utm_source=docs\&utm_medium=referral\&utm_campaign=developers-rate-limits\&utm_content=models) page in the Grok Console.
+The table below lists RPS and TPM limits at each tier for every generally available model. Teams with Grok 5 Beta access can view its limits in the console. Voice & Audio endpoints follow, limited by requests per second and concurrent sessions (CST) rather than tokens; Speech to Speech is limited by concurrent sessions alone. You can also view your team's personalized limits on the [Models](https://console.x.ai/team/default/models?utm_source=docs\&utm_medium=referral\&utm_campaign=developers-rate-limits\&utm_content=models) page in the Grok Console.
 
 | Model | RPS | TPM |
 | --- | --- | --- |

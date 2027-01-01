@@ -149,25 +149,21 @@
 
                 <strong>detail</strong> `string` （可选）
 
-                图片处理精度。以下默认值和像素处理规则适用于自 Qwen4 起的 Max、Plus 和 Flash 模型，默认值为 `high`。
-
-                未传入 `max_pixels` 时：
+                图像处理精度。Qwen4 系列支持以下取值，默认为 `high`。
 
                 - `high`：按原图分辨率处理，上限为 `16777216` 像素。
                 - `low`：像素上限为 `2621440`。
                 - `auto`：与 `low` 相同。
 
-                显式传入 `max_pixels` 时，以该值作为像素上限，优先于 `detail`。最大值为 `16777216`。Chat Completions 的 `max_pixels` 与 `image_url` 同级；DashScope 与 `image` 同级。
+                指定 `max_pixels` 后，图像的像素上限以该值为准。
 
-                高分辨率图片使用 `high` 时，输入 Token 用量通常高于 `low`。
-
-                Chat Completions 可在 `image_url` 内或与 `image_url` 同级传入 `detail`；DashScope 与 `image` 同级传入。
+                将 `max_pixels` 与 `image_url` 放在同一层级。`detail` 可放在 `image_url` 对象中或与其同级。
 
                 ```json
                 {"type":"image_url","image_url":{"url":"https://example.com/image.jpg","detail":"high"}}
                 ```
 
-                **DeepSeek V4.1 Flash：**`deepseek-v4.1-flash` 和 `deepseek-v4.1-flash-1017` 支持 `auto`、`low`、`high` 和 `original`。`original` 与 `high` 使用相同的图像处理策略，与 DeepSeek 官方兼容，迁移时无需修改该参数。省略 `detail` 或使用 `auto`、`low`、`high` 的既有行为保持不变；空串、未知值或错误类型返回参数错误。其他模型仍遵循各自的取值范围、默认值和错误行为。
+                **DeepSeek V4.1 Flash：** deepseek-v4.1-flash、deepseek-v4.1-flash-1017 和 deepseek-v4.1-flash-1214 支持 `auto`、`low`、`high` 和 `original`。`original` 与 `high` 使用相同的图像处理策略，与 DeepSeek 官方兼容，迁移时无需修改该参数。省略 `detail` 或使用 `auto`、`low`、`high` 的既有行为保持不变；空串、未知值或错误类型返回参数错误。其他模型仍遵循各自的取值范围、默认值和错误行为。
 
                 将 `detail` 放在 `image_url` 对象中，例如：
 
@@ -192,7 +188,7 @@
 
               <strong>video</strong>`array`
 
-              Qwen4-Max、Qwen3.8、Qwen3.7、Qwen3.6、Qwen3.5 系列以公网 URL 图像列表传入视频时，支持 4–8000 张图片；以 Base64 图像列表传入时，最多 250 张图片。
+              通过公网 URL 图像列表传入视频时，Qwen3.5 及后续版本中支持视频输入的 Max、Plus、Flash 和开源模型支持 4 至 8000 张图片，Qwen3-VL-Plus 支持 4 至 2000 张。使用 Base64 图像列表时，最多传入 250 张图片。
 
               输入的<strong>图片列表形式的视频信息</strong>。当`type`为`video`时是必选参数。使用方法请参见：[视频理解（Qwen-VL）](/zh/model-studio/vision#80dbf6ca8fh6s)或[视频理解（Qwen-Omni）](/zh/model-studio/qwen-omni)。
 
@@ -233,7 +229,7 @@
                   > 适用于 [Qwen-VL](/zh/model-studio/vision)、[MiniMax/MiniMax-M4、MiniMax/MiniMax-M3.1-Flash 和 MiniMax/MiniMax-M3](/zh/model-studio/minimax-api-by-minimax) 模型。
                 - 告知模型相邻帧之间的时间间隔，帮助其更好地理解视频的时间动态。同时适用于输入视频文件与图像列表时。该功能同时支持视频文件和图像列表输入，适用于事件时间定位或分段内容摘要等场景。
 
-                  > 支持 Qwen3.7、Qwen3.6、Qwen3.5、`Qwen3-VL`、`Qwen2.5-VL`、Qwen3.8-Omni-Flash 和 Qwen3.5-Omni 模型。
+                  > 适用于 Qwen3.5 及后续版本中支持视频输入的 Max、Plus、Flash 和开源模型、Qwen3-VL-Plus、Qwen3.5-Omni、Qwen3.8-Omni-Flash。
 
                 较大的`fps`适合高速运动的场景（如体育赛事、动作电影等），较小的`fps`适合长视频或内容偏静态的场景。
               </Accordion>
@@ -250,14 +246,12 @@
               <Accordion title="取值范围">
                 - <strong>输入图像：</strong>
 
-                  - `qwen4-max`、`qwen3.8-max`、`qwen3.8-max-0902`、`qwen3.8-flash`、`qwen3.8-2.4t-a95b`、`qwen3.8-27b`、Qwen3.7、Qwen3.6、Qwen3.5、Qwen3-VL：默认值和最小值均为：`65536`
+                  - Qwen3.5 及后续版本中支持图像输入的 Max、Plus、Flash 和开源模型、Qwen3-VL-Plus：默认值和最小值均为 `65536`。
                   - `qwen3.8-omni-flash`、Qwen3.5-Omni ：默认值和最小值均为： `24576`
-                  - `Qwen2.5-VL` 开源系列模型：默认值和最小值均为`3136`
                 - <strong>输入视频文件或图像列表：</strong>
 
-                  - `qwen4-max`、`qwen3-omni-flash`、`qwen3-vl-plus`、`qwen3.5-122b-a10b`、`qwen3.5-27b`、`qwen3.5-35b-a3b`、`qwen3.5-397b-a17b`、`qwen3.5-flash`、`qwen3.5-flash-2026-02-23`、`qwen3.5-omni-flash`、`qwen3.5-omni-flash-2026-03-15`、`qwen3.5-omni-plus`、`qwen3.5-omni-plus-2026-03-15`、`qwen3.5-plus`、`qwen3.5-plus-2026-02-15`、`qwen3.5-plus-2026-04-20`、`qwen3.6-27b`、`qwen3.6-35b-a3b`、`qwen3.6-flash`、`qwen3.6-flash-2026-04-16`、`qwen3.6-plus`、`qwen3.6-plus-2026-04-02`、`qwen3.7-flash`、`qwen3.7-flash-2026-07-15`、`qwen3.7-max-2026-06-08`、`qwen3.7-plus`、`qwen3.7-plus-2026-05-26`、`qwen3.8-27b`、`qwen3.8-flash`、`qwen3.8-max`、`qwen3.8-max-0902`、`qwen3.8-omni-flash`：默认值为 `65536`，最小值为 `4096`。
+                  - Qwen3.5 及后续版本中支持视频输入的 Max、Plus、Flash 和开源模型、Qwen3-VL-Plus、Qwen3.5-Omni、Qwen3.8-Omni-Flash：默认值为 `65536`，最小值为 `4096`。
                   - `kimi-k2.5`、`kimi-k2.6`、`kimi-k2.7-code`：最小值为 `3136`。
-                  - `Qwen2.5-VL` 开源系列模型：默认值为`50176`，最小值为`3136`
               </Accordion>
 
               <Accordion title="示例值">
@@ -268,34 +262,20 @@
 
               <strong>max\_pixels</strong>`integer`（可选）
 
-              用于设定输入图像或视频帧的最大像素阈值。当输入图像或视频的像素在`[min_pixels, max_pixels]`区间内时，模型会按原图进行识别。当输入图像像素大于`max_pixels`时，会将图像进行缩小，直到总像素低于`max_pixels`。适用型号及取值见下方说明。
+              单张图像或单个视频帧的像素上限。超过上限时，模型会等比缩小图像。像素数在 `min_pixels` 和 `max_pixels` 之间时，使用原图分辨率。
+
+              自定义单张图像的像素上限时，建议将 `vl_high_resolution_images` 保持为默认值 `false`。
 
               <Accordion title="取值范围">
-                - <strong>输入图像：</strong>
+                - <strong>输入图像：</strong> [各模型的默认值和最大值](#vl-high-resolution-images)
 
-                  - `qwen4-max`：最大值为 `16777216`。未传入时按 `detail` 处理图像；显式传入的 `max_pixels` 不受 `vl_high_resolution_images` 影响。
-
-                  其他模型：`max_pixels` 的取值与是否开启`vl_high_resolution_images`参数有关。
-
-                  - 当`vl_high_resolution_images`为`False`时：
-
-                    - `qwen3.8-max`、`qwen3.8-max-0902`、`qwen3.8-flash`、`qwen3.8-2.4t-a95b`、`qwen3.8-27b`、Qwen3.7、 Qwen3.6 、 Qwen3.5 、 Qwen3-VL ：默认值为 `2621440` ，最大值为： `16777216`
-                    - `qwen3.8-omni-flash`、Qwen3.5-Omni ：默认值为 `1310720` ，最大值为： `16777216`
-                    - `Qwen2.5-VL` 开源系列模型：默认值为 `1003520` ，最大值为 `12845056`
-
-                  - 当`vl_high_resolution_images`为`True`时：
-
-                    - `qwen3.8-max`、`qwen3.8-max-0902`、`qwen3.8-flash`、`qwen3.8-2.4t-a95b`、`qwen3.8-27b`、`qwen3.8-omni-flash`、Qwen3.7、 Qwen3.6 、 Qwen3.5-Omni 、 Qwen3.5 、 Qwen3-VL ： `max_pixels` 无效，输入图像的最大像素固定为 `16777216`
-                    - `Qwen2.5-VL` 开源系列模型： `max_pixels` 无效，输入图像的最大像素固定为 `12845056`
                 - <strong>输入视频文件或图像列表：</strong>
 
                   同时设置 `min_pixels` 和 `max_pixels` 时，`max_pixels` 不得小于 `min_pixels`。
 
-                  - `qwen4-max`、`qwen3-vl-plus`、`qwen3.5-122b-a10b`、`qwen3.5-27b`、`qwen3.5-35b-a3b`、`qwen3.5-397b-a17b`、`qwen3.5-flash`、`qwen3.5-flash-2026-02-23`、`qwen3.5-omni-flash`、`qwen3.5-omni-flash-2026-03-15`、`qwen3.5-omni-plus`、`qwen3.5-omni-plus-2026-03-15`、`qwen3.5-plus`、`qwen3.5-plus-2026-02-15`、`qwen3.5-plus-2026-04-20`、`qwen3.6-27b`、`qwen3.6-35b-a3b`、`qwen3.6-flash`、`qwen3.6-flash-2026-04-16`、`qwen3.6-plus`、`qwen3.6-plus-2026-04-02`、`qwen3.7-flash`、`qwen3.7-flash-2026-07-15`、`qwen3.7-max-2026-06-08`、`qwen3.7-plus`、`qwen3.7-plus-2026-05-26`、`qwen3.8-27b`、`qwen3.8-flash`、`qwen3.8-max`、`qwen3.8-max-0902`、`qwen3.8-omni-flash`：默认值为 `655360`，最大值为 `2048000`。
-                  - 其他`Qwen3-VL`开源模型：默认值`655360`，最大值为`786432`
+                  - Qwen3.5 及后续版本中支持视频输入的 Max、Plus、Flash 和开源模型、Qwen3-VL-Plus、Qwen3.5-Omni、Qwen3.8-Omni-Flash：默认值为 `655360`，最大值为 `2048000`。
                   - `qwen3-omni-flash`：默认值为 `655360`，最大值为 `786432`。
                   - `kimi-k2.7-code`、`kimi-k2.6`、`kimi-k2.5`：最大值为 `1568000`。
-                  - `Qwen2.5-VL` 开源系列模型：默认值为`501760`，最大值为`602112`
               </Accordion>
 
               <Accordion title="示例值">
@@ -309,7 +289,7 @@
               视频抽帧后的总像素预算。
 
               <Accordion title="最大值">
-                - **`268435456`**： `qwen4-max`, `qwen3.8-max`、`qwen3.8-max-0902`。
+                - **`268435456`**：Qwen4 系列、`qwen3.8-max`、`qwen3.8-max-0902`。
                 - **`234881024`**：`qwen3.7-plus`、`qwen3.7-plus-2026-05-26`、`qwen3.7-max-2026-06-08`。
                 - **`819200000`**：`qwen3.8-flash`、`qwen3.8-27b`、`qwen3.7-flash`、`qwen3.7-flash-2026-07-15`、`qwen3.6-flash`。
                 - **`184549376`**：`qwen3.8-omni-flash`。
@@ -650,7 +630,7 @@
         在创意写作或头脑风暴等需要多样性、趣味性或创造力的场景中，建议调高该值；在技术文档或正式文本等强调一致性与术语准确性的场景中，建议调低该值。
 
         <Accordion title="presence_penalty默认值">
-          非思考模式下的以下型号（`qwen4-max`、`qwen3.8-max`、`qwen3.8-max-0902`、`qwen3.8-flash`、`qwen3.8-2.4t-a95b`、`qwen3.8-27b`）、Qwen3.7（非思考模式）、Qwen3.6（非思考模式）、Qwen3.5-Omni、Qwen3.5（非思考模式）、Qwen3（非思考模式）、Qwen3-Instruct系列/1.7b/4b（思考模式）、qwen-max、qwen2.5-vl系列、Qwen3-VL（非思考）：1.5；
+          非思考模式下的以下型号（`qwen4-max`、`qwen3.8-max`、`qwen3.8-max-0902`、`qwen3.8-flash`、`qwen3.8-2.4t-a95b`、`qwen3.8-27b`）、Qwen3.7（非思考模式）、Qwen3.6（非思考模式）、Qwen3.5-Omni、Qwen3.5（非思考模式）、Qwen3（非思考模式）、Qwen3-Instruct系列/1.7b/4b（思考模式）、qwen-max、Qwen3-VL（非思考）：1.5；
 
           Qwen3.8-Omni-Flash：思考模式为 0.0，非思考模式为 1.5；
 
@@ -769,21 +749,23 @@
 
         > 实际输出 Token 数与设置的 `max_completion_tokens` 值之间最多可能存在 10 个 Token 的误差。
 
+        <span id="image-resolution-priority" />
+
+        <span id="vl-high-resolution-images" />
+
         <strong>vl\_high\_resolution\_images</strong>`boolean`（可选）默认值为`false`
 
-        是否将输入图像的像素上限提升至 16384 Token 对应的像素值。相关文档：[处理高分辨率图像](/zh/model-studio/vision)。
+        是否启用[高分辨率图像处理](/zh/model-studio/vision#dc43c93a03vv6)。开启后可保留更多细节，也可能增加输入 Token 用量。
 
-        对 `qwen4-max`，即使 `vl_high_resolution_images=true`，显式传入的 `max_pixels` 仍生效。
+        当 `vl_high_resolution_images` 为 `false`（默认）时，单张图像的像素上限如下。
 
-        - 除 `qwen4-max` 外，`vl_high_resolution_images：true`，使用固定分辨率策略，忽略 `max_pixels` 设置，超过此分辨率时会将图像总像素缩小至此上限内。
+        - Qwen4 系列的默认上限由 `detail` 决定，最大为 `16777216` 像素。
+        - Qwen3.8、Qwen3.7、Qwen3.6、Qwen3.5 和 Qwen3-VL 中支持图像输入的模型（下方单列的型号除外）默认为 `2621440`，最大为 `16777216`。
+        - qwen3.5-omni-flash、qwen3.5-omni-flash-2026-03-15 默认为 `1310720`，最大为 `16777216`。
 
-          <Accordion title="点击查看各模型像素上限">
-            `vl_high_resolution_images`为`True`时，不同模型像素上限不同：
+        开启后，单张图像的像素上限可达 `16777216`。
 
-            - `qwen3.8-flash`、`qwen3.8-omni-flash`、Qwen3.7系列、`Qwen3.6`系列、`Qwen3.5`系列、`Qwen3-VL系列`模型：`16777216`（每`Token`对应`32*32`像素，即`16384*32*32`）
-            - Qwen2.5-VL 系列模型：`12845056`（每`Token`对应`28*28`像素，即 `16384*28*28`）
-          </Accordion>
-        - `vl_high_resolution_images`为`false`，像素上限由 `max_pixels` 决定，输入图像的像素超过`max_pixels`会将图像缩小至`max_pixels`内。各模型的默认像素上限即`max_pixels`的默认值。
+        不建议同时设置 `max_pixels` 并开启此开关。
 
         > 该参数非OpenAI标准参数。通过 Python SDK调用时，请放入 <strong>extra\_body</strong> 对象中。配置方式为：extra\_body=\{"vl\_high\_resolution\_images":xxx}。
 
@@ -846,25 +828,43 @@
 
         `qwen4-max`：设为 `"summarized"` 开启摘要。 [思维链摘要与加密](/zh/model-studio/cot-summary#enable)
 
+        <span id="preserve-thinking" style={{ scrollMarginTop: "8rem" }} />
+
         <strong>preserve\_thinking</strong> `boolean` （可选）
 
-        控制是否将历史 `assistant` 消息中的 `reasoning_content` 计入本轮模型输入。保留的历史思考按输入 Token 计费。对支持切换的型号，`true` 表示保留，`false` 表示忽略。
+        是否在本轮输入中保留历史 `assistant` 消息的思考过程。`true` 表示保留，`false` 表示忽略。保留的思考内容按输入 Token 计费。
 
-        - 要保留历史思考，请在 `messages` 中完整回传各轮 `assistant` 消息，并将思考内容保留在原来的 `reasoning_content` 字段中。不支持将思考内容拼入 `content`。参见[传递思考过程](/zh/model-studio/deep-thinking#jln7docdq5et5)。
-        - 下列 Max、Plus、Flash（不含 Omni）及 Kimi 型号的历史消息缺少 `reasoning_content` 时，开启此参数也不会报错。
+        - 要保留历史思考，请在 `messages` 中原样回传各轮 `assistant` 消息。思考内容放在 `reasoning_content` 中，不能拼入 `content`。省略 `reasoning_content` 时，模型无法使用该轮思考。[传递思考过程](/zh/model-studio/deep-thinking#jln7docdq5et5)
         - 通过 OpenAI Python SDK 调用时，用 `extra_body={"preserve_thinking": True}` 传入此扩展参数。
 
         <Accordion title="支持的模型">
-| 系列或提供方            | 模型 ID                                                                                                                                                                                                 | 默认值     |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Qwen4 / Qwen3.8   | qwen4-max、qwen3.8-max、qwen3.8-max-0902、qwen3.8-flash、qwen3.8-omni-flash                                                                                                                               | `true`  |
-| Qwen3.7 / Qwen3.6 | qwen3.7-max、qwen3.7-max-2026-05-20 及后续快照、qwen3.7-plus、qwen3.7-plus-2026-05-26、qwen3.7-flash、qwen3.7-flash-2026-07-15<br />qwen3.6-plus、qwen3.6-plus-2026-04-02、qwen3.6-flash、qwen3.6-flash-2026-04-16 | `false` |
-| Kimi（阿里云百炼部署）     | kimi-k2.7-code、kimi-k3.1-pro、kimi-k3                                                                                                                                                                  | `true`¹ |
-| Kimi（阿里云百炼部署）     | kimi-k2.6                                                                                                                                                                                             | `false` |
-| Kimi（月之暗面直供）      | kimi/kimi-k2.7-code、kimi/kimi-k2.7-code-highspeed                                                                                                                                                     | `true`  |
-| Kimi（月之暗面直供）      | kimi/kimi-k3.1-pro、kimi/kimi-k3.1-pro-highspeed                                                                                                                                                       | `false` |
+          <Table style={{ tableLayout: "fixed" }}>
+            <colgroup>
+              <col style={{ width: "26%" }} />
 
-          ¹ 这三个型号设为 `false` 也会保留历史思考。要排除历史思考，请在回传 `assistant` 消息时省略 `reasoning_content`。
+              <col style={{ width: "56%" }} />
+
+              <col style={{ width: "18%" }} />
+            </colgroup>
+
+            <thead><tr><th>系列或提供方</th><th>模型 ID</th><th>默认值</th></tr></thead>
+
+            <tbody>
+              <tr><td>Qwen4</td><td>qwen4-max、qwen4-35b-a3b</td><td><code>true</code></td></tr>
+              <tr><td>Qwen3.8</td><td>qwen3.8-max<br />qwen3.8-max-0902<br />qwen3.8-flash<br />qwen3.8-2.4t-a95b、qwen3.8-27b</td><td><code>true</code></td></tr>
+              <tr><td>Qwen3.8-Omni</td><td>qwen3.8-omni-flash</td><td><code>false</code></td></tr>
+              <tr><td>Qwen3.7</td><td>qwen3.7-max、qwen3.7-max-preview<br />qwen3.7-max-2026-05-17<br />qwen3.7-max-2026-05-20<br />qwen3.7-max-2026-06-08<br />qwen3.7-plus<br />qwen3.7-plus-2026-05-26<br />qwen3.7-flash<br />qwen3.7-flash-2026-07-15</td><td><code>false</code></td></tr>
+              <tr><td>Qwen3.6</td><td>qwen3.6-plus<br />qwen3.6-plus-2026-04-02<br />qwen3.6-flash<br />qwen3.6-flash-2026-04-16<br />qwen3.6-35b-a3b、qwen3.6-27b</td><td><code>false</code></td></tr>
+              <tr><td>Kimi（阿里云百炼部署）</td><td>kimi-k3.1-pro<br />kimi-k3.1-pro-prime<br />kimi-k3、kimi-k2.7-code</td><td><code>true</code>¹</td></tr>
+              <tr><td>Kimi（阿里云百炼部署）</td><td>kimi-k2.6</td><td><code>false</code></td></tr>
+              <tr><td>Kimi（月之暗面直供）</td><td>kimi/kimi-k2.7-code<br />kimi/kimi-k2.7-code-highspeed</td><td><code>true</code></td></tr>
+              <tr><td>Kimi（月之暗面直供）</td><td>kimi/kimi-k3.1-pro<br />kimi/kimi-k3.1-pro-highspeed<br />kimi/kimi-k3</td><td><code>false</code></td></tr>
+            </tbody>
+          </Table>
+
+          ¹ 这些型号设为 `false` 也会保留历史思考。要排除历史思考，请在回传 `assistant` 消息时省略 `reasoning_content`。
+
+          [蚂蚁数科直供](/zh/model-studio/antdigital#antdigital-quick-start)的 antdigital/Ling-3.1-flash 和 antdigital/ling-3.2-air 也支持此参数。
         </Accordion>
 
         <strong>thinking\_budget</strong> `integer` （可选）

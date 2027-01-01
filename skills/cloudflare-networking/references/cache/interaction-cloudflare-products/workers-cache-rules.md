@@ -60,6 +60,40 @@ A Cache Rule bypasses cache for `example.com/foo`. A Worker with a compatibility
 
 Similarly, if you use the Cache API and your compatibility date is before `2025-04-19`, `cache_api_compat_flags` is not active. Even if you manually add `cache_api_request_cf_overrides_cache_rules` to your configuration, it has no effect because the Cache API does not recognize compatibility flags without `cache_api_compat_flags`.
 
+## Cache API and bypass rules
+
+Cache Rules also apply to [Cache API](https://developers.cloudflare.com/workers/runtime-apis/cache/) requests. Cloudflare evaluates the rule against the request that you pass as the cache key.
+
+If a matching rule is set to [**Bypass cache**](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#bypass-cache), `cache.put()` does not store the response. The promise still resolves, so your Worker does not see an error. `cache.match()` then returns `undefined` for that key.
+
+To find these requests in [Cloudflare Logs](https://developers.cloudflare.com/logs/), filter by a [`ClientRequestSource`](https://developers.cloudflare.com/logs/reference/clientrequestsource/) of `edgeWorkerCacheAPI`. The `PUT` request from `cache.put()` has an `EdgeResponseStatus` of `413`. The `GET` request from `cache.match()` has an `EdgeResponseStatus` of `504`, which is the same status as a normal cache miss.
+
+To store these responses, change the rule expression so that it does not match your cache keys. To keep the rule as it is, set `cacheEverything: true` in the `cf` object of the request. Use that request for both `cache.put()` and `cache.match()`:
+
+```js
+const cache = caches.default;
+const cacheKey = new Request(url, {
+	cf: { cacheEverything: true },
+});
+
+await cache.put(cacheKey, response.clone());
+const cachedResponse = await cache.match(cacheKey);
+```
+
+```ts
+const cache = caches.default;
+const cacheKey = new Request(url, {
+	cf: { cacheEverything: true },
+});
+
+await cache.put(cacheKey, response.clone());
+const cachedResponse = await cache.match(cacheKey);
+```
+
+This override requires the Cache API [compatibility flags](#compatibility-flags). For the sites that it applies to, refer to [`cache_api_request_cf_overrides_cache_rules`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#cache-api-request-cf-overrides-cache-rules).
+
+A bypass rule can exist to keep user-specific responses out of the cache. Before you change or override it, make sure that the response is safe to share between visitors. Otherwise, use a cache key that is different for each user.
+
 Was this helpful?
 
 YesNo
@@ -69,5 +103,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers-cache-rules/#page","headline":"How Workers interact with Cache Rules","description":"How Workers interact with Cache Rules execution.","url":"https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers-cache-rules/","inLanguage":"en","image":"https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers-cache-rules/og.png?v=577d9f453d846e14","dateModified":"2026-05-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers-cache-rules/#page","headline":"How Workers interact with Cache Rules","description":"How Workers interact with Cache Rules execution.","url":"https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers-cache-rules/","inLanguage":"en","image":"https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers-cache-rules/og.png?v=577d9f453d846e14","dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```
