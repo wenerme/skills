@@ -1039,6 +1039,7 @@ Updates or creates settings for AI features.
 | `groupPath` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Full path of the group the AI flow trigger is associated with. `aiCatalogItemConsumerId` must be the group's `INHERITANCE` item configuration. Exactly one of `projectPath` or `groupPath` is required. |
 | `projectPath` | [`ID`](scalars.md#id) | Full path of the project the AI flow trigger is associated with. Exactly one of `projectPath` or `groupPath` is required. |
 | `readyMergeRequestsOnFinish` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Indicates whether merge requests created by a session that a work item event of the AI flow trigger started are marked as ready when the session finishes. Applies only when the DAP Software Factory is available for the project (the `dap_software_factory` feature flag is enabled for the project or its top-level group, GitLab Duo features are turned on, and the AI Catalog is available), the `ai_flow_trigger_chaining` feature flag is enabled, and only to work items in a project. Requires the `work_item` event type. The work item filter must match all its rules, and have one top-level `action` rule `in` `["status_changed"]` and one top-level `status.name` rule `in` a list of status names. |
+| `statusOnFailure` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Name of the work item status to set when a session that a work item event of the AI flow trigger started fails. A note on the work item mentions the user who started the session chain. A stopped session does not change the status. Applies only when the DAP Software Factory is available for the project (the `dap_software_factory` feature flag is enabled for the project or its top-level group, GitLab Duo features are turned on, and the AI Catalog is available), the `ai_flow_trigger_chaining` and `ai_flow_trigger_status_on_failure` feature flags are enabled, and only to work items in a project. Requires the `work_item` event type. The work item filter must match all its rules, and have one top-level `action` rule `in` `["status_changed"]` and one top-level `status.name` rule `in` a list of status names. |
 | `statusOnFinish` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Name of the work item status to set when a session that a work item event of the AI flow trigger started finishes. Applies only when the DAP Software Factory is available for the project (the `dap_software_factory` feature flag is enabled for the project or its top-level group, GitLab Duo features are turned on, and the AI Catalog is available), the `ai_flow_trigger_chaining` feature flag is enabled, and only to work items in a project. Requires the `work_item` event type. The work item filter must match all its rules, and have one top-level `action` rule `in` `["status_changed"]` and one top-level `status.name` rule `in` a list of status names. |
 | `userId` | [`UserID`](scalars.md#userid) | Service account for the AI flow trigger. |
 
@@ -1091,6 +1092,7 @@ Updates or creates settings for AI features.
 | `goals` | [`JSON`](scalars.md#json) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Goals for the AI flow trigger, keyed by event type. |
 | `id` | [`AiFlowTriggerID!`](scalars.md#aiflowtriggerid) | ID of the flow trigger to update. |
 | `readyMergeRequestsOnFinish` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Indicates whether merge requests created by a session that a work item event of the AI flow trigger started are marked as ready when the session finishes. Applies only when the DAP Software Factory is available for the project (the `dap_software_factory` feature flag is enabled for the project or its top-level group, GitLab Duo features are turned on, and the AI Catalog is available), the `ai_flow_trigger_chaining` feature flag is enabled, and only to work items in a project. Requires the `work_item` event type. The work item filter must match all its rules, and have one top-level `action` rule `in` `["status_changed"]` and one top-level `status.name` rule `in` a list of status names. |
+| `statusOnFailure` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Name of the work item status to set when a session that a work item event of the AI flow trigger started fails. A note on the work item mentions the user who started the session chain. A stopped session does not change the status. Applies only when the DAP Software Factory is available for the project (the `dap_software_factory` feature flag is enabled for the project or its top-level group, GitLab Duo features are turned on, and the AI Catalog is available), the `ai_flow_trigger_chaining` and `ai_flow_trigger_status_on_failure` feature flags are enabled, and only to work items in a project. Requires the `work_item` event type. The work item filter must match all its rules, and have one top-level `action` rule `in` `["status_changed"]` and one top-level `status.name` rule `in` a list of status names. |
 | `statusOnFinish` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Name of the work item status to set when a session that a work item event of the AI flow trigger started finishes. Applies only when the DAP Software Factory is available for the project (the `dap_software_factory` feature flag is enabled for the project or its top-level group, GitLab Duo features are turned on, and the AI Catalog is available), the `ai_flow_trigger_chaining` feature flag is enabled, and only to work items in a project. Requires the `work_item` event type. The work item filter must match all its rules, and have one top-level `action` rule `in` `["status_changed"]` and one top-level `status.name` rule `in` a list of status names. |
 | `userId` | [`UserID`](scalars.md#userid) | Service account for the AI flow trigger. |
 
@@ -13500,7 +13502,7 @@ Submits feedback on the latest AI assessment of a vulnerability, such as a false
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `securityFinding` | [`PipelineSecurityReportFinding`](objects.md#pipelinesecurityreportfinding) | Dismissed finding. |
-| `uuid` | [`String`](scalars.md#string) | UUID of dismissed finding. |
+| `uuid` | [`String`](scalars.md#string) | Deprecated in GitLab 19.8. Use `securityFinding.uuid`. |
 
 ## `securityFindingExternalIssueLinkCreate`
 
@@ -16006,7 +16008,7 @@ Creates or updates a custom attribute on a user. Only available to admins.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `duoDefaultNamespaceId` | [`Int`](scalars.md#int) | Default namespace context for Duo features when namespace can not be inferred. |
-| `emojiSkinTone` | [`EmojiSkinTone`](enums.md#emojiskintone) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Default skin tone for emoji that have skin tone variants. |
+| `emojiSkinTone` | [`EmojiSkinTone`](enums.md#emojiskintone) | Default skin tone for emoji that have skin tone variants. |
 | `extensionsMarketplaceOptInStatus` | [`ExtensionsMarketplaceOptInStatus`](enums.md#extensionsmarketplaceoptinstatus) | Status of the Web IDE Extension Marketplace opt-in for the user. |
 | `firstDayOfWeek` | [`UserFirstDayOfWeek`](enums.md#userfirstdayofweek) | First day of the week in calendars and date pickers. Set to `null` to use the instance default. |
 | `issuesSort` | [`IssueSort`](enums.md#issuesort) | Sort order for issue lists. |
@@ -17167,6 +17169,29 @@ Adds children to a given work item's hierarchy by Global ID.
 | ---- | ---- | ----------- |
 | `addedChildren` | [`[WorkItem!]!`](objects.md#workitem) | Work items that were added as children. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+
+## `workItemImplementInSoftwareFactory`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.
+
+Sets the status that starts the next step of a work item in the Software Factory: the approval status, else the triage status, else the build status. The first one with an active automation that accepts the type of the work item applies. Starts no session itself. Available only for a work item with a non-null `implementation` in `WorkItemSoftwareFactory`, which needs the `dap_software_factory` feature flag.
+
+**Input type:** `WorkItemImplementInSoftwareFactoryInput`
+
+### `workItemImplementInSoftwareFactory` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `id` | [`WorkItemID!`](scalars.md#workitemid) | Global ID of the work item. |
+
+### `workItemImplementInSoftwareFactory` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `workItem` | [`WorkItem`](objects.md#workitem) | Work item after mutation. |
 
 ## `workItemRemoveLinkedItems`
 

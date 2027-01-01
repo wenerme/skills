@@ -9,7 +9,7 @@ Reference for the GitLab MCP server work item tools.
 > To provide feedback on this feature, leave a comment on [issue 630189](https://gitlab.com/gitlab-org/gitlab/-/issues/630189).
 
 These tools are part of the `work_items` [toolset](mcp_server.md#select-tool-groups-toolsets).
-Use them to create, update, read, list, and link work items, list work item types, and list and create saved views.
+Use them to create, update, read, list, and link work items, list work item types, and list, create, and update saved views.
 
 For a list of all tools, see [GitLab MCP server tools](mcp_server_tools.md).
 
@@ -177,6 +177,7 @@ Lists the work item saved views in a project or group.
 Provide exactly one of `url`, `group_id`, or `project_id`.
 Each saved view in the result has a numeric `id`.
 To get the filters and work items of one saved view, pass its `id` to [`get_saved_view_work_items`](#get_saved_view_work_items).
+To update a saved view, pass its `id` as `saved_view_id` to [`save_work_item_saved_view`](#save_work_item_saved_view).
 
 | Parameter         | Type    | Required | Description |
 |-------------------|---------|----------|-------------|
@@ -197,32 +198,51 @@ Example:
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269309) in GitLab 19.7.
 - `filters` parameter [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/265188) in GitLab 19.8.
+- Updating saved views [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/265189) in GitLab 19.8.
 
-Creates a work item saved view in a project or group.
+Creates or updates a work item saved view.
 A saved view stores the filters, sort, and layout of the work items list.
-Provide exactly one of `url`, `group_id`, or `project_id`.
-The response includes the numeric `id` of the saved view.
-To get the work items in the saved view, pass its `id` to [`get_saved_view_work_items`](#get_saved_view_work_items).
-Creating a saved view also subscribes you to it.
+
+To create a saved view, omit `saved_view_id` and provide exactly one of `url`, `group_id`, or `project_id`.
+Creating a saved view also subscribes you to the view.
 If you are at the subscribed view limit for the namespace, the last view in your subscribed list in that namespace is unsubscribed.
+
+To update a saved view, provide `saved_view_id` and only the fields you want to change.
+You can also provide one of `url`, `group_id`, or `project_id`.
+The project or group must be the one the saved view belongs to, or the tool returns an error.
+On update, `filters` replaces the stored filters.
+If you leave out `filters`, the stored filters are kept.
+To change only some filters, get the current filters with [`get_saved_view_work_items`](#get_saved_view_work_items) and send them all.
+On update, `display_settings` changes only the keys you send.
+Other stored display settings are kept.
+
+The response includes the numeric `id` of the saved view.
+To get the work items in the saved view, pass the `id` to [`get_saved_view_work_items`](#get_saved_view_work_items).
 If a filter value matches nothing, such as an unknown label, that value is not saved.
 The response lists each filter that lost some or all of its values in `filterWarnings`.
 
 | Parameter          | Type    | Required | Description |
 |--------------------|---------|----------|-------------|
-| `url`              | string  | No       | URL for the project or group. |
-| `group_id`         | string  | No       | ID or path of the group. |
-| `project_id`       | string  | No       | ID or path of the project. |
-| `name`             | string  | Yes      | Name of the saved view. |
+| `url`              | string  | No       | URL for the project or group. On update, must be the project or group of the saved view. |
+| `group_id`         | string  | No       | ID or path of the group. On update, must be the group of the saved view. |
+| `project_id`       | string  | No       | ID or path of the project. On update, must be the project of the saved view. |
+| `saved_view_id`    | integer | No       | Numeric ID of the saved view to update, from [`list_work_item_saved_views`](#list_work_item_saved_views). Omit to create a saved view. |
+| `name`             | string  | No       | Name of the saved view. Required to create a saved view. |
 | `description`      | string  | No       | Description of the saved view. |
-| `filters`          | object  | No       | Work item filters, for example `{"state": "opened", "label_name": ["bug"]}`. Use `not` for negated filters and `or` for unioned filters. `or` uses plural keys: `assignee_usernames`, `author_usernames`, and `label_names`. On GitLab Premium and Ultimate, pass `status` by name, for example `{"status": {"name": "In progress"}}`. On GitLab Ultimate, pass `health_status_filter` as `onTrack`, `needsAttention`, or `atRisk`. |
-| `display_settings` | object  | No       | Display settings, for example `{"viewMode": "board"}`. Supported keys are `viewMode` (`list`, `board`, or `table`), `hiddenMetadataKeys`, `showEmptyGroups`, and `groupSort` (`asc` or `desc`). |
-| `sort`             | string  | No       | Sort order for the work items. Default is `CREATED_DESC`. |
-| `is_private`       | boolean | No       | If `true`, only you can see the saved view. Default is `true`. |
+| `filters`          | object  | No       | Work item filters, for example `{"state": "opened", "label_name": ["bug"]}`. Use `not` for negated filters and `or` for unioned filters. `or` uses plural keys: `assignee_usernames`, `author_usernames`, and `label_names`. On GitLab Premium and Ultimate, pass `status` by name, for example `{"status": {"name": "In progress"}}`. On GitLab Ultimate, pass `health_status_filter` as `onTrack`, `needsAttention`, or `atRisk`. On update, replaces all existing filters. |
+| `display_settings` | object  | No       | Display settings, for example `{"viewMode": "board"}`. Supported keys are `viewMode` (`list`, `board`, or `table`), `hiddenMetadataKeys`, `showEmptyGroups`, and `groupSort` (`asc` or `desc`). On update, changes only the keys you send. |
+| `sort`             | string  | No       | Sort order for the work items. Default on create is `CREATED_DESC`. |
+| `is_private`       | boolean | No       | If `true`, only you can see the saved view. Default on create is `true`. |
 
-Example:
+Examples:
 
-> Create a saved view in group `gitlab-org` called "Open bugs" that shows open issues with the bug label on a board
+- Create a saved view:
+
+  > Create a saved view in group `gitlab-org` called "Open bugs" that shows open issues with the bug label on a board
+
+- Update a saved view:
+
+  > Rename my "Open bugs" saved view in group `gitlab-org` to "Bugs to triage"
 
 ## `save_work_item`
 

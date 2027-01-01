@@ -7387,6 +7387,17 @@ Unit of a relative date.
 | `WEEK` | Weeks. |
 | `YEAR` | Years. |
 
+## `WorkItemSoftwareFactoryImplementationStatus`
+
+What the current user can do to implement a work item of the Software Factory.
+
+| Value | Description |
+| ----- | ----------- |
+| `BLOCKED` | User cannot implement the work item now. The message tells why. |
+| `CHECKING` | Session is checking or changing the Workplan. |
+| `READY` | User can implement the work item with `workItemImplementInSoftwareFactory`. |
+| `RESTARTABLE` | Last session failed or was stopped, and the user can restart it. |
+
 ## `WorkItemSort`
 
 Values for sorting work items.

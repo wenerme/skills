@@ -1339,6 +1339,7 @@ Represents an AI flow trigger.
 | `runStats` | [`AiFlowTriggerRunStats`](#aiflowtriggerrunstats) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Statistics of the runs of the flow trigger created in the last 30 days. |
 | `runningCount` | [`Int!`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Number of sessions of the flow trigger that are created or running. |
 | `sessions` | [`DuoWorkflowConnection`](#duoworkflowconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Sessions started by the flow trigger, newest first by default. Returns sessions for only one flow trigger per request. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `sessions`:</strong> <dl><dt>`createdAfter` ([`Time`](scalars.md#time))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Filters sessions created after the timestamp.</dd><dt>`createdBefore` ([`Time`](scalars.md#time))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Filters sessions created before the timestamp.</dd><dt>`search` ([`String`](scalars.md#string))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Session goal or ID to search for.</dd><dt>`sort` ([`DuoWorkflowsWorkflowSort`](enums.md#duoworkflowsworkflowsort))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Sort sessions by the criteria. Newest first if not set.</dd><dt>`statuses` ([`[DuoWorkflowStatus!]`](enums.md#duoworkflowstatus))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Exact statuses to filter sessions by. Maximum is 1000 statuses.</dd></dl> |
+| `statusOnFailure` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Name of the work item status to set when a session that a work item event of the AI flow trigger started fails. A note on the work item mentions the user who started the session chain. A stopped session does not change the status. Applies only when the DAP Software Factory is available for the project (the `dap_software_factory` feature flag is enabled for the project or its top-level group, GitLab Duo features are turned on, and the AI Catalog is available), the `ai_flow_trigger_chaining` and `ai_flow_trigger_status_on_failure` feature flags are enabled, and only to work items in a project. Requires the `work_item` event type. The work item filter must match all its rules, and have one top-level `action` rule `in` `["status_changed"]` and one top-level `status.name` rule `in` a list of status names. |
 | `statusOnFinish` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Name of the work item status to set when a session that a work item event of the AI flow trigger started finishes. Applies only when the DAP Software Factory is available for the project (the `dap_software_factory` feature flag is enabled for the project or its top-level group, GitLab Duo features are turned on, and the AI Catalog is available), the `ai_flow_trigger_chaining` feature flag is enabled, and only to work items in a project. Requires the `work_item` event type. The work item filter must match all its rules, and have one top-level `action` rule `in` `["status_changed"]` and one top-level `status.name` rule `in` a list of status names. |
 | `updatedAt` | [`Time!`](scalars.md#time) | Timestamp of when the flow trigger was last updated. |
 | `user` | [`UserCore`](#usercore) | Service account of the flow trigger. |
@@ -6514,7 +6515,7 @@ Represents a code quality degradation on the pipeline.
 | `description` | [`String!`](scalars.md#string) | Description of the code quality degradation. |
 | `engineName` | [`String!`](scalars.md#string) | Code Quality plugin that reported the finding. |
 | `fingerprint` | [`String!`](scalars.md#string) | Unique fingerprint to identify the code quality degradation. For example, an MD5 hash. |
-| `line` | [`Int!`](scalars.md#int) | Line on which the code quality degradation occurred. |
+| `line` | [`Int!`](scalars.md#int) | Line on which the code quality degradation occurred, or 0 if no line number was reported. |
 | `path` | [`String!`](scalars.md#string) | Relative path to the file containing the code quality degradation. |
 | `severity` | [`CodeQualityDegradationSeverity!`](enums.md#codequalitydegradationseverity) | Status of the degradation (BLOCKER, CRITICAL, MAJOR, MINOR, INFO, UNKNOWN). |
 | `webUrl` | [`String`](scalars.md#string) | URL to the file along with line number. |
@@ -15439,6 +15440,7 @@ Mean time to remediation for a single severity within a weekly bucket.
 | `hasQualityManagementFeature` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.1.Whether quality management is enabled for the namespace. |
 | `hasScopedLabelsFeature` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.1.Whether scoped labels are enabled for the namespace. |
 | `hasSubepicsFeature` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.1.Whether subepics are enabled for the namespace. |
+| `hasWipLimitsFeature` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Whether work in progress limits are enabled for the namespace. |
 | `hasWorkItemStatusFeature` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.3.Whether work item statuses are enabled for the namespace. |
 
 ## `NamespaceBan`
@@ -22407,7 +22409,7 @@ This connection has additional fields beyond the [standard connection fields](#s
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `duoDefaultNamespace` | [`Namespace`](#namespace) | Default namespace context for Duo features when namespace cannot be inferred. |
-| `emojiSkinTone` | [`EmojiSkinTone!`](enums.md#emojiskintone) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Default skin tone for emoji that have skin tone variants. |
+| `emojiSkinTone` | [`EmojiSkinTone!`](enums.md#emojiskintone) | Default skin tone for emoji that have skin tone variants. |
 | `extensionsMarketplaceOptInStatus` | [`ExtensionsMarketplaceOptInStatus!`](enums.md#extensionsmarketplaceoptinstatus) | Status of the Web IDE Extension Marketplace opt-in for the user. |
 | `firstDayOfWeek` | [`UserFirstDayOfWeek`](enums.md#userfirstdayofweek) | First day of the week in calendars and date pickers. Null when the user has not chosen one and the instance default applies. |
 | `issuesSort` | [`IssueSort`](enums.md#issuesort) | Sort order for issue lists. |
@@ -24048,6 +24050,7 @@ A wiki page.
 | `title` | [`String!`](scalars.md#string) | Wiki page title. |
 | `userNotesCount` | [`Int!`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Number of user comments on the wiki page. |
 | `userPermissions` | [`WikiPagePermissions!`](#wikipagepermissions) | Permissions for the current user on the resource. |
+| `version` | [`WikiPageVersion`](#wikipageversion) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Single version of the wiki page, found by the SHA of its commit. This field can only be resolved for one wiki page in any single request.  <strong>Arguments for `version`:</strong> <dl><dt>`sha` ([`String!`](scalars.md#string))</dt><dd>Full or abbreviated SHA of the commit that created the version.</dd></dl> |
 | `versions` | [`WikiPageVersionConnection`](#wikipageversionconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Versions of the wiki page, most recent first. This field can only be resolved for one wiki page in any single request. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `webUrl` | [`String`](scalars.md#string) | URL of the object. |
 
@@ -24083,10 +24086,14 @@ A version of a wiki page.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `author` | [`UserCore`](#usercore) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.User whose email matches the author of the version. |
+| `authorAvatarUrl` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Avatar URL of the author of the version, from the user whose email or public email matches. Falls back to Gravatar when no user matches, and to the default avatar when Gravatar is disabled or the matching user is blocked or unconfirmed. |
 | `authorName` | [`String`](scalars.md#string) | Name of the author of the version. |
+| `authorWebUrl` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Profile URL of the author of the version, or a `mailto:` link for authors without a confirmed user. |
 | `authoredDate` | [`Time`](scalars.md#time) | Timestamp of when the version was authored. |
+| `descriptionHtml` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.GitLab Flavored Markdown rendering of the description of the commit message. |
 | `message` | [`String`](scalars.md#string) | Commit message of the version. |
 | `sha` | [`String!`](scalars.md#string) | SHA of the commit that created the version. |
+| `titleHtml` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.GitLab Flavored Markdown rendering of the title of the commit message. |
 
 ## `WikiPageVersionConnection`
 
@@ -24493,8 +24500,21 @@ Represents the Software Factory state of a work item.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `canSend` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Indicates the current user can send the work item to the Software Factory. True only when a send passes all checks of `workItemSendToSoftwareFactory`, and an active automation has the `software_factory_enabled` rule. With the `ai_catalog_dap_factories` feature flag enabled, the checks read the triage status of the enabled Software Factory version of the project. Otherwise, or without an enabled version, they read `.gitlab-dap-factory.yml` on the default branch. An active automation must start on that status for the type of the work item. |
+| `implementation` | [`WorkItemSoftwareFactoryImplementation`](#workitemsoftwarefactoryimplementation) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.What the current user can do to implement the work item. Null when the implementation starts a session instead of setting a status: AI planning is not enabled, no active automation of the Software Factory ran on the work item or its parent, or none accepts the type of the work item. |
 | `inFactory` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Indicates the work item is in the Software Factory: the work item is open, AI planning is enabled, and an active automation starts on its current status, or an active automation for a status ran on it. A work item moved back to an earlier status stays in the Software Factory. |
 | `stages` | [`[String!]!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Keys of the software factory stages whose status is the current status of the work item, in stage order. Empty when the work item is not in the software factory, or when the user cannot read the code and the software factory of the project. A work item in the Ship status is closed and still returns `ship`. Returns only `triage`, `plan`, `build`, `verify`, `review`, and `ship`. When the stage is `triage`, the work item has a Workplan, and the Workplan is not being generated or waiting for input, returns `plan`. |
+
+## `WorkItemSoftwareFactoryImplementation`
+
+Represents what the current user can do to implement a work item of the Software Factory.
+
+### `WorkItemSoftwareFactoryImplementation` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `message` | [`String`](scalars.md#string) | Reason why the user cannot implement the work item now. Null when the status is `READY`. |
+| `session` | [`DuoWorkflow`](#duoworkflow) | Session to restart. Null unless the status is `RESTARTABLE`. |
+| `status` | [`WorkItemSoftwareFactoryImplementationStatus!`](enums.md#workitemsoftwarefactoryimplementationstatus) | Status of the implementation for the current user. |
 
 ## `WorkItemStateCountsType`
 
@@ -24664,6 +24684,8 @@ Represents an agent plan widget.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `aiPlanningEnabled` | [`Boolean!`](scalars.md#boolean) | Indicates whether AI planning is enabled for the work item. |
+| `autoResumeEnabled` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Indicates whether the most recent `workplan/v1` Duo Agent Platform workflow is paused and resumes on its own when the current user resolves its last open question. False when that workflow is paused to request more context, when the current user cannot resume it, when the workplan flow is not available for the project, or when the `workplan_auto_resume` or `workplan` feature flag is disabled for the top-level group. This field can only be resolved for one work item in any single request. |
+| `autoResumedAt` | [`Time`](scalars.md#time) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Timestamp of when the most recent `workplan/v1` Duo Agent Platform workflow last resumed on its own, after its last open question was resolved. Null when it never did, when it was resumed manually since, after 7 days, when the current user cannot read that workflow, or when the `workplan_auto_resume` feature flag is disabled. This field can only be resolved for one work item in any single request. |
 | `content` | [`String`](scalars.md#string) | Content of the agent plan. This field can only be resolved for one work item in any single request. |
 | `contentHtml` | [`String`](scalars.md#string) | GitLab Flavored Markdown rendering of `content`. This field can only be resolved for one work item in any single request. |
 | `generationStatus` | [`WorkItemAgentPlanGenerationStatus`](enums.md#workitemagentplangenerationstatus) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Status of the asynchronous workplan generation flow for the work item. Reflects the most recent `workplan/v1` Duo Agent Platform workflow, if any; creation of that workflow is currently gated by the `workplan` feature flag. |
@@ -25369,7 +25391,7 @@ The workforce hierarchy of a tenant.
 | ---- | ---- | ----------- |
 | `group` | [`Group`](#group) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Tenant root group that owns the hierarchy. |
 | `id` | [`WorkforceHierarchyID!`](scalars.md#workforcehierarchyid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Global ID of the workforce hierarchy. |
-| `units` | [`WorkforceUnitConnection`](#workforceunitconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Units of the hierarchy as a flat list, ordered by ID. Build the tree from `parentId`. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `units`:</strong> <dl><dt>`ids` ([`[WorkforceUnitID!]`](scalars.md#workforceunitid))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Global IDs of the units to return (maximum is 1000). IDs that match no unit of the given type in the hierarchy are ignored.</dd><dt>`type` ([`String!`](scalars.md#string))</dt><dd>Unit type to filter by.</dd></dl> |
+| `units` | [`WorkforceUnitConnection`](#workforceunitconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Units of the hierarchy as a flat list, ordered by ID, also when filtered with `search` or `name`. Build the tree from `parentId`. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `units`:</strong> <dl><dt>`ids` ([`[WorkforceUnitID!]`](scalars.md#workforceunitid))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Global IDs of the units to return (maximum is 1000). IDs that match no unit of the given type in the hierarchy are ignored.</dd><dt>`name` ([`String`](scalars.md#string))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Name of the units to return, matched whole and case-insensitively, up to 255 characters after trimming whitespace. A blank value applies no filter. Use it to find a unit whose name is also part of other names, which `search` returns among all of them in ID order.</dd><dt>`search` ([`String`](scalars.md#string))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Case-insensitive substring to match in the unit name, up to 255 characters after trimming whitespace. A blank value applies no filter. Combined with `ids` or `name`, returns the units that match all of them. Results stay ordered by ID, so page through them with the standard connection arguments.</dd><dt>`type` ([`String!`](scalars.md#string))</dt><dd>Unit type to filter by.</dd></dl> |
 
 ## `WorkforceHierarchyConnection`
 
@@ -25416,8 +25438,10 @@ A unit in a workforce hierarchy, such as a supervisory organization.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `ancestorIds` | [`[WorkforceUnitID!]!`](scalars.md#workforceunitid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Global IDs of the ancestors of the unit, from the root down. Empty for a root unit and excludes the unit itself. |
 | `id` | [`WorkforceUnitID!`](scalars.md#workforceunitid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Global ID of the workforce unit. |
 | `name` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Name of the workforce unit, as set in the HR system. |
+| `parent` | [`WorkforceUnit`](#workforceunit) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Parent unit. Null for a root unit. The parent can be a unit of another type. |
 | `parentId` | [`WorkforceUnitID`](scalars.md#workforceunitid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Global ID of the parent unit. Null for a root unit. The parent can be a unit of another type when the source tree mixes types; such a parent is not in a type-filtered list. |
 | `type` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Type of the workforce unit. |
 

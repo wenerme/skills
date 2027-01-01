@@ -141,6 +141,8 @@ To delete a saved view:
 
 A saved view also saves its view mode (list or board) and its board display options.
 For example, you can save a view that always opens as a board.
+Collapsed columns are not saved with the view.
+GitLab keeps them only for you, in your current browser.
 
 Prerequisites:
 

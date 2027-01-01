@@ -296,15 +296,15 @@ The scan reads these variables from the project's CI/CD settings when it starts.
   To change it,
   [select a model for a feature](../../duo_agent_platform/model_selection.md#select-a-model-for-a-feature).
   Claude Mythos models are available only for top-level groups that GitLab has enabled.
-  Claude Fable 5.2 is available without enablement, but it is subject to
+  Claude Fable 5.2 and Claude Opus 5.6 are available without enablement, but they are subject to
   [limited vendor-side data retention](../../gitlab_duo/data_usage.md#data-retention).
   If you have a zero data retention requirement, use Claude Sonnet 5.5.
-  Claude Fable 5.2 uses more credits per call than Claude Sonnet 5.5.
+  Claude Fable 5.2 and Claude Opus 5.6 use more credits per call than Claude Sonnet 5.5.
   For details, see [credit multipliers](../../../subscriptions/gitlab_credits.md#credit-multipliers).
 - On GitLab Self-Managed and GitLab Dedicated, the scan uses the model set for the instance.
   To change it,
   [select a model for the instance](../../../administration/gitlab_duo/model_selection.md#select-a-model-for-the-instance).
-  On GitLab Self-Managed, you can select Claude Fable 5.2.
+  On GitLab Self-Managed, you can select Claude Fable 5.2 or Claude Opus 5.6.
   The same data retention and credit considerations apply as on GitLab.com.
   Claude Mythos models might appear in the model list, but they are not available on GitLab Self-Managed.
   Do not select them.
@@ -348,9 +348,29 @@ Business logic scanning has the following known issues:
 ## Cost
 
 Each scan is a GitLab Duo Agent Platform session, and consumes
-[GitLab Credits](../../../subscriptions/gitlab_credits.md). A scan of a large merge request, or of a
-whole repository, uses more than a scan of a small change. For more information, see
-[when a merge request scan is billed at the whole-repository rate](#known-issues).
+[GitLab Credits](../../../subscriptions/gitlab_credits.md). A scan uses the effort tier set for the
+project, and some merge requests bill at the whole-repository rate, as described in
+[known issues](#known-issues).
+
+On GitLab.com, a scan uses approximately the following credits at Claude Sonnet 5.5, the model
+measured so far. The figures are for the given effort tier.
+
+| Scan                              | `low`                   | `standard`               |
+|:----------------------------------|:------------------------|:-------------------------|
+| Whole repository                  | 10 to 31[^estimated]    | 38 to 89[^measured]      |
+| Merge request, 20 changed files   | Not measured            | 6 to 24[^estimated]      |
+| Merge request, 100 changed files  | Not measured            | 13 to 40[^estimated]     |
+
+No figures are available for the `high` effort tier, or for a merge request of one changed file.
+Claude Fable 5.2, Claude Mythos 5.1, and Claude Mythos 5.2 have no figures at any tier.
+
+To see the credits a scan used, see
+[your GitLab Credits usage](../../../subscriptions/gitlab_credits_dashboard.md#view-your-gitlab-credits-usage).
+
+[^estimated]: Estimated from the token counts of the measured scans, not from billed usage.
+
+[^measured]: Measured on 12 applications, one scan each. The top of the range is a single outlier
+    application, so most scans use fewer credits.
 
 ## Feedback
 

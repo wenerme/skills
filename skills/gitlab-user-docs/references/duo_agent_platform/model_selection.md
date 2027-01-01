@@ -58,6 +58,7 @@ For information about model availability during trials, see
   as a [beta](../../policy/development_stages_support.md#beta) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md)
   named `duo_code_review_standard_flow`. Enabled by default.
 - Claude Opus 5.5 Gemini Enterprise Agent Platform [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8303) as a supported model for Standard reviews on November 24, 2026.
+- Claude Sonnet 5.6 and Claude Sonnet 5.6 Gemini Enterprise Agent Platform [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8955) as supported models for Code Review Flow on December 21, 2026.
 
 > [!flag]
 > The availability of separate model settings for Lite and Standard reviews is controlled by a feature flag.
@@ -76,6 +77,8 @@ For Code Review Flow, different models are available for each [review level](flo
 | Claude Sonnet 5                                    | Yes                                           | No      |
 | Claude Sonnet 5.5                                  | Yes                                           | No      |
 | Claude Sonnet 5.5 Gemini Enterprise Agent Platform | Yes                                           | Yes     |
+| Claude Sonnet 5.6                                  | Yes                                           | No      |
+| Claude Sonnet 5.6 Gemini Enterprise Agent Platform | Yes                                           | Yes     |
 | GPT-5.2                                            | Yes                                           | No      |
 | GPT-5.3 Codex                                      | Yes                                           | No      |
 
@@ -107,6 +110,8 @@ For Code Review Flow, different models are available for each [review level](flo
 - Amazon Ergo 1.0 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8619) as a supported model for GitLab Duo Agentic Chat and all other agents on December 7, 2026.
 - Gemini 4 Neon [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8686) as a supported model for Business Logic Security Scan on December 10, 2026.
 - GPT-6.3 Astra [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8778) as a supported model for GitLab Duo Agentic Chat and all other agents on December 11, 2026.
+- Claude Sonnet 5.6 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8955) as a supported model for GitLab Duo Agentic Chat, Security Review Flow, Business Logic Security Scan, Recommend Reviewers Flow, Vulnerability Context Flow, and all other agents on December 21, 2026.
+- Claude Opus 5.6 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8977) as a supported model for GitLab Duo Agentic Chat, Security Review Flow, Business Logic Security Scan, Vulnerability Context Flow, and all other agents on December 22, 2026.
 
 This table lists the models you can select for Agentic Chat and other features in the Agent Platform.
 For Code Review Flow, see the previous table.
@@ -122,6 +127,7 @@ For Code Review Flow, see the previous table.
 | Claude Sonnet 4.6           | Yes             | Yes          | Yes                  | No               | Yes                | Yes      |
 | Claude Sonnet 5             | Yes             | Yes          | Yes                  | Yes              | No                 | Yes      |
 | Claude Sonnet 5.5           | Yes             | Yes          | Yes                  | Yes              | Yes                | Yes      |
+| Claude Sonnet 5.6           | Yes             | Yes          | Yes                  | Yes              | Yes                | Yes      |
 | Claude Haiku 4.5            | Yes             | No           | No                   | Yes              | No                 | Yes      |
 | Claude Haiku 5.5            | Yes             | No           | No                   | Yes              | Yes                | Yes      |
 | Claude Opus 4.5             | Yes             | No           | No                   | No               | No                 | Yes      |
@@ -130,6 +136,7 @@ For Code Review Flow, see the previous table.
 | Claude Opus 4.8             | Yes             | No           | No                   | No               | No                 | Yes      |
 | Claude Opus 5               | Yes             | No           | No                   | No               | No                 | Yes      |
 | Claude Opus 5.5             | Yes             | Yes          | Yes                  | No               | Yes                | Yes      |
+| Claude Opus 5.6[^model-subject-limited] | Yes             | Yes          | Yes                  | No               | Yes                | Yes      |
 | Gemini 3.5 Flash            | Yes             | No           | No                   | No               | No                 | Yes      |
 | Gemini 3.6 Flash            | Yes             | No           | No                   | No               | No                 | Yes      |
 | Gemini 3.7 Flash            | Yes             | No           | No                   | No               | No                 | Yes      |

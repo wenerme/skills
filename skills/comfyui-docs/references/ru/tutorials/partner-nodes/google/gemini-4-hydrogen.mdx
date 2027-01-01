@@ -1,15 +1,15 @@
 ---
 title: "Gemini 4 Hydrogen: изображение в промпт в ComfyUI"
 description: "Gemini 4 Hydrogen в ComfyUI читает референсное изображение и пишет художественные промпты, подробные подписи или структурированный разбор."
-translationSourceHash: cf342267
+translationSourceHash: d45f14a6
 translationFrom: tutorials/partner-nodes/google/gemini-4-hydrogen.mdx
 translationBlockHashes:
   "_intro": f9a44700
   "What Gemini 4 Hydrogen is good at": b68126f4
-  "Gemini 4 Hydrogen image to prompt {#api_google_gemini_4_hydrogen}": 66a37d1b
+  "Gemini 4 Hydrogen image to prompt {#api_google_gemini_4_hydrogen}": 4031de87
   "Node settings that change the output": e9c40c01
   "Gemini 4 model family": aee94b10
-  "Notes": 92f51771
+  "Notes": 0d7b0852
 ---
 
 Gemini 4 Hydrogen входит в число текстовых моделей Gemini 4, доступных в партнёрском узле `Google Gemini`. Вы прикрепляете референсное изображение и текстовую инструкцию, и модель создаёт нужный вам текст: промпт с заданным художественным направлением, подробное описание или структурированную разбивку содержимого изображения. Модель возвращает обычный текст, поэтому результат можно передать другому узлу в том же рабочем процессе, а не оставлять в окне чата.
@@ -28,6 +28,9 @@ Gemini 4 Hydrogen входит в число текстовых моделей G
 
 [Рабочий процесс Gemini 4 Hydrogen, который читает изображение и записывает промпт]
 
+  
+    Открыть в Comfy Cloud
+  
   
     Скачайте JSON или найдите «Gemini 4 Hydrogen» в Библиотеке шаблонов
   
@@ -71,7 +74,7 @@ Gemini 4 Hydrogen входит в число текстовых моделей G
 
 ## Примечания
 
-Шаблон Gemini 4 Hydrogen требует ComfyUI 0.46.0 или более поздней версии. В более ранних сборках модели Gemini 4 не отображаются в узле `Google Gemini`. Версии этого шаблона в Comfy Cloud пока нет.
+Шаблон Gemini 4 Hydrogen требует ComfyUI 0.46.0 или более поздней версии. В более ранних сборках модели Gemini 4 не отображаются в узле `Google Gemini`.
 
 - Этот рабочий процесс выполняется на вашем аккаунте Comfy и оплачивается теми же кредитами, что и другие партнёрские узлы. Тарифы для каждой модели указаны в разделе [Кредиты партнёрских узлов](/ru/tutorials/partner-nodes/pricing), а о количестве одновременных запросов см. в разделе [Ограничения параллелизма](/ru/tutorials/partner-nodes/concurrency-limits).
 - Оригинальный рабочий процесс чата Gemini, включая пример с `Batch Images`, остаётся на странице [Google Gemini](/ru/tutorials/partner-nodes/google/gemini).

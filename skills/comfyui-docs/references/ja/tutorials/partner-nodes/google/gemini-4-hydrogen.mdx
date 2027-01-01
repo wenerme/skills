@@ -1,15 +1,15 @@
 ---
 title: "Gemini 4 Hydrogen: ComfyUIでの画像からプロンプトへの変換"
 description: "ComfyUI の Gemini 4 Hydrogen で参照画像を読み取り、アートディレクションされたプロンプト、詳細なキャプション、構造化された視覚分析を作成します。"
-translationSourceHash: cf342267
+translationSourceHash: d45f14a6
 translationFrom: tutorials/partner-nodes/google/gemini-4-hydrogen.mdx
 translationBlockHashes:
   "_intro": f9a44700
   "What Gemini 4 Hydrogen is good at": b68126f4
-  "Gemini 4 Hydrogen image to prompt {#api_google_gemini_4_hydrogen}": 66a37d1b
+  "Gemini 4 Hydrogen image to prompt {#api_google_gemini_4_hydrogen}": 4031de87
   "Node settings that change the output": e9c40c01
   "Gemini 4 model family": aee94b10
-  "Notes": 92f51771
+  "Notes": 0d7b0852
 ---
 
 Gemini 4 Hydrogen は、`Google Gemini` パートナーノードで利用できる Gemini 4 テキストモデルのひとつです。参照画像とテキストによる指示を渡すと、モデルは求められたテキストを書き出します。アートディレクションされたプロンプト、詳細なキャプション、画像に含まれる内容を構造化して分解した説明などです。返されるのはプレーンテキストなので、結果はチャットウィンドウで終わることなく、同じワークフロー内の別のノードへ渡すことができます。
@@ -28,6 +28,9 @@ Gemini 4 Hydrogen は、`Google Gemini` パートナーノードで利用でき�
 
 [画像を読み込んでプロンプトを書き出す Gemini 4 Hydrogen ワークフロー]
 
+  
+    Comfy Cloud で開く
+  
   
     JSONをダウンロードするか、テンプレートライブラリで「Gemini 4 Hydrogen」を検索してください
   
@@ -71,7 +74,7 @@ Hydrogen には `temperature` や `top_p` ウィジェットはありません�
 
 ## 注意事項
 
-Gemini 4 Hydrogen テンプレートには ComfyUI 0.46.0 以降が必要です。以前のビルドでは、`Google Gemini` ノードに Gemini 4 モデルが一覧表示されません。このテンプレートの Comfy Cloud バージョンはまだありません。
+Gemini 4 Hydrogen テンプレートには ComfyUI 0.46.0 以降が必要です。以前のビルドでは、`Google Gemini` ノードに Gemini 4 モデルが一覧表示されません。
 
 - このワークフローはお客様の Comfy アカウントで実行され、他のパートナーノードと同じクレジットで課金されます。モデルごとの料金については[パートナーノードクレジット](/ja/tutorials/partner-nodes/pricing)を、同時に処理できるリクエスト数については[同時実行数の上限](/ja/tutorials/partner-nodes/concurrency-limits)を参照してください。
 - オリジナルの Gemini チャットワークフローは、`Batch Images` の例を含め、[Google Gemini](/ja/tutorials/partner-nodes/google/gemini) ページに掲載されています。
