@@ -329,6 +329,7 @@ Example:
 - `resolvable` parameter [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/644694) in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/642455) to report success when a write
   succeeds but the result cannot be read in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278208) discussion resolution to validate supplied targets in GitLab 19.8.
 
 Writes merge request review artifacts as the authenticated user. Each call performs
 exactly one operation, selected with the `method` parameter:
@@ -365,9 +366,9 @@ When `resolvable: true` creates a thread, the response also includes `resolvable
 
 | Parameter           | Type    | Required | Description |
 |---------------------|---------|----------|-------------|
-| `url`               | string  | No       | URL of the GitLab merge request, or a comment link ending in `#note_<id>`. Required if `project_id` and `merge_request_iid` are missing. |
-| `project_id`        | string  | No       | ID or path of the project. Required if `url` is missing. |
-| `merge_request_iid` | integer | No       | Internal ID of the merge request. Required if `url` is missing. |
+| `url`               | string  | No       | URL of the GitLab merge request, or a comment link ending in `#note_<id>`. Optional for `resolve_discussion`. For all other methods, provide this, or `project_id` and `merge_request_iid`. Other supplied identifiers must match the URL. |
+| `project_id`        | string  | No       | ID or path of the project. Optional for `resolve_discussion`. Required for all other methods if `url` is missing. |
+| `merge_request_iid` | integer | No       | Internal ID of the merge request. Optional for `resolve_discussion`. Required for all other methods if `url` is missing. |
 | `method`            | string  | Yes      | The operation to perform. Parameters that belong to a different method are rejected. |
 | `body`              | string  | No       | Note text. Required for `create_note`, `reply_discussion`, `create_diff_note`, and `update_note`. Lines cannot start with `/` to avoid triggering quick actions (for example, `/merge`). |
 | `discussion_id`     | string  | No       | Discussion to act on. Required for `reply_discussion` and `resolve_discussion`. Accepts a global ID or a bare discussion ID. |
@@ -384,6 +385,14 @@ When `resolvable: true` creates a thread, the response also includes `resolvable
 | `summary`           | string  | No       | For `submit_review`, a summary note posted after the diff comments. |
 | `summary_internal`  | boolean | No       | For `submit_review`, marks the summary note as internal. |
 | `sha`               | string  | No       | For `approve`, a head SHA guard. When given and it no longer matches the merge request head, or the diff changed since a version with that head, the approval is refused. Pass the full 40-character `diffHeadSha` returned by `get_merge_request`. |
+
+For `resolve_discussion`, provide `discussion_id` and `resolved`.
+Merge request identifiers are optional.
+If you identify a merge request, the discussion must belong to it.
+Otherwise, the tool returns `Discussion not found or inaccessible`, even when the discussion
+belongs to another merge request in the same project.
+If you provide `project_id` without `merge_request_iid`, a malformed URL, or identifiers that
+conflict with the URL, the call fails.
 
 Example:
 

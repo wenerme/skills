@@ -69,7 +69,8 @@ On a group's board,  is available only if status for epics is turned on.
 ## Configure columns
 
 GitLab saves your column settings for each group and project.
-In a saved view, column changes are saved with the view when you select .
+In a saved view, column visibility, order, and sort are saved with the view when you select .
+Collapsing or expanding columns in a saved view affects only you in your current browser.
 
 To configure a column, use the controls in the column header:
 

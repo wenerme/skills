@@ -2630,6 +2630,7 @@ Find a wiki page.
 | `namespaceId` | [`NamespaceID`](scalars.md#namespaceid) | Wiki page namespace ID. |
 | `projectId` | [`ProjectID`](scalars.md#projectid) | Wiki page project ID. |
 | `slug` | [`String`](scalars.md#string) | Wiki page slug. |
+| `version` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.Commit SHA or ref of the wiki page version. Only `title`, `name`, and `content` reflect the requested version. The `slug`, `webUrl`, and `lastVersion` fields describe the current page. Pre-rename versions return `null` when page history exceeds 1,000 entries. |
 
 ## `workItem`
 

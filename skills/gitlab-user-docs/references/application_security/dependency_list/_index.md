@@ -71,6 +71,7 @@ Details of each dependency are listed, sorted by decreasing severity of vulnerab
 - Malware filter [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/587758) in GitLab 19.4 as a [beta](../../../policy/development_stages_support.md#beta) feature [with flags](../../../administration/feature_flags/_index.md) named `dependency_malware_detection` and `malicious_packages_dependency_list_filtering`. Enabled by default.
 - Feature flag `malicious_packages_dependency_list_filtering` removed in GitLab 19.5.
 - Feature flag `dependency_malware_detection` removed in GitLab 19.5.
+- License filter for projects [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/493773) in GitLab 19.8.
 
 > [!flag]
 > The availability of the malware and tracked ref filters is controlled by feature flags.
@@ -89,6 +90,7 @@ For groups, you can filter by:
 
 For projects, you can filter by:
 
+- License
 - Components
 - Component version
 - Malware

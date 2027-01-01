@@ -1,18 +1,19 @@
 ---
-title: "Ming Image 0.2 Design: RGBA Text zu Bild in ComfyUI"
-description: "Design-Layouts mit lesbarem Text und Transparenz generieren mit Ming Image 0.2 Design, einem 6B-Modell mit offenen Gewichten von inclusionAI in ComfyUI"
-translationSourceHash: 594551dd
+title: "Ming Image 0.2 Design: Text zu Bild und Bildbearbeitung in ComfyUI"
+description: "Design-Layouts mit lesbarem Text und Transparenz generieren oder ein Foto zu einem Design-Layout umwandeln mit Ming Image 0.2 Design in ComfyUI"
+translationSourceHash: e7dfced3
 translationFrom: tutorials/image/ming-image/ming-image-0-1-design.mdx
 translationBlockHashes:
-  "_intro": 7e28688e
-  "What Ming Image 0.2 Design is good at": 27ac8c7c
+  "_intro": 2e2edb73
+  "What Ming Image 0.2 Design is good at": 593c256f
   "Example outputs": 661fd531
   "Ming Image 0.2 Design text-to-image workflow": a9626dae
+  "Ming Image 0.2 Design image edit workflow": 055b9c9a
   "Prompt guide": 5b55fa83
   "Get started": a8b3d0a4
 ---
 
-**Ming Image 0.2 Design** ist ein Text-zu-Bild-Modell mit 6B Parametern und offenen Gewichten von inclusionAI (Ant Group), veröffentlicht unter der MIT-Lizenz. Es zielt auf Designarbeit statt auf fotografischen Realismus: UI-Screens, Infografiken, Poster und andere Layouts, die viel Text tragen. Die Ausgaben sind RGBA mit einem echten Alpha-Kanal, sodass ein transparentes Ergebnis direkt in eine Designdatei übernommen werden kann.
+**Ming Image 0.2 Design** ist ein Text-zu-Bild- und Bildbearbeitungsmodell mit 6B Parametern und offenen Gewichten von inclusionAI (Ant Group), veröffentlicht unter der MIT-Lizenz. Es zielt auf Designarbeit statt auf fotografischen Realismus: UI-Screens, Infografiken, Poster und andere Layouts, die viel Text tragen. Die Ausgaben sind RGBA mit einem echten Alpha-Kanal, sodass ein transparentes Ergebnis direkt in eine Designdatei übernommen werden kann.
 
 Der Workflow setzt eine Stufe zur Prompt-Umschreibung vor den Sampler. Qwen3.8-27B erweitert eine kurze Idee vor dem Sampling zu einer strukturierten Layout-Beschreibung, und der Enhancer lässt sich abschalten, wenn Sie Ihren Text genau wie eingegeben senden möchten.
 
@@ -27,6 +28,7 @@ Der Workflow setzt eine Stufe zur Prompt-Umschreibung vor den Sampler. Qwen3.8-2
 - **Lange, strukturierte Layouts**: Seiten, Poster und Infografiken mit vielen Abschnitten, die Abschnitt für Abschnitt zusammengesetzt werden
 - **Textwiedergabe**: Im Prompt in Anführungszeichen gesetzte Zeichenfolgen werden genau befolgt, sodass Beschriftungen, Preise und Überschriften lesbar bleiben
 - **Transparente Ausgabe**: RGBA-Bilder mit einem echten Alpha-Kanal für das Compositing isolierter Elemente
+- **Bildbearbeitung**: Ein Foto neu inszenieren oder aus Referenzbildern und Begrenzungsrahmen als gestaltete Komposition neu aufbauen
 - **Prompt-Umschreibung**: Ein anweisungsbefolgendes Vision-Sprachmodell erweitert eine kurze Vorgabe zu einer detaillierten Layoutbeschreibung
 - **Offene Gewichte**: MIT-lizenziert, sodass die Checkpoints frei verwendet und feinabgestimmt werden können
 
@@ -95,6 +97,27 @@ Das folgende Raster zeigt denselben Prompt und denselben Seed bei unterschiedlic
 Das vollständige Raster auf dem Comfy Hub enthält jede Kombination aus CFG, Schritten, Sampler und Scheduler. Wählen Sie aus, welche zwei Einstellungen als Zeilen und Spalten angeordnet werden, legen Sie die anderen beiden fest, und klicken Sie dann auf ein Bild, um es größer anzuzeigen oder zwei Bilder nebeneinander zu vergleichen. Ziehen Sie ein beliebiges Bild in ComfyUI, um seinen Workflow mit diesen Einstellungen zu laden.
 
   4.400 Bilder dieses Workflows auf dem Comfy Hub, mit einem Prompt und einem Seed.
+
+## Ming Image 0.2 Design: Workflow zur Bildbearbeitung
+
+Bearbeiten Sie ein vorhandenes Bild oder setzen Sie ein Foto als gestaltetes Layout neu zusammen. Verbinden Sie Referenzbilder, zeichnen Sie Rechtecke darauf, und der mitgelieferte Subgraph wandelt Ihre Rechtecke und Ihr Layout-JSON in die Beschreibung um, die das Modell liest.
+
+[Vorschau des Workflows zur Bildbearbeitung mit Ming Image 0.2 Design]
+
+  
+    JSON herunterladen oder in der Vorlagenbibliothek nach „Ming Image 0.2 Design: Image Edit“ suchen
+  
+
+  
+    Beispielfoto zur Bearbeitung. Ersetzen Sie es durch Ihr eigenes Bild
+  
+
+Wenn Sie die Vorlage aus der Vorlagenbibliothek öffnen, wird die Datei für Sie geladen. Wenn Sie stattdessen das heruntergeladene JSON importieren, laden Sie `yellow_arch_daisy_field.png` herunter und wählen Sie es im Node **LoadImage** aus.
+
+- **Referenzbilder**: bis zu acht (`image_1` bis `image_8`); nur `image_1` ist erforderlich
+- **Eingabegröße**: Aktivieren Sie den Node `Resize Image/Mask` (wählen Sie ihn aus und drücken Sie `Ctrl-B`), wenn das Bild größer als 2048 x 2048 ist
+- **Gewichte**: Die Vorlage für die Bildbearbeitung lädt das Diffusionsmodell, den Textencoder und den VAE aus [Modell-Downloads](#modelle-herunterladen). Der Encoder zum Umschreiben des Prompts wird nicht verwendet
+- **Prompt**: Beschreiben Sie die Bearbeitung in einfacher Sprache, oder behalten Sie den Rechteck-Builder und lassen Sie ihn Mings Bildunterschrift im Figma-Stil schreiben
 
 ## Prompt-Leitfaden
 

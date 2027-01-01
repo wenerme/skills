@@ -767,6 +767,7 @@ Supported attributes:
 | `extra_shared_runners_minutes_limit` | No       | Can be set by administrators only. Additional compute minutes for this user. Premium and Ultimate only. |
 | `force_random_password`              | No       | If `true`, set the user password to a random value. Can be used with `reset_password`. Takes priority over `password`. |
 | `group_id_for_saml`                  | No       | ID of group where SAML has been configured |
+| `job_title`                          | No       | User's job title. Maximum length is 200 characters. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/352492) in GitLab 19.8. |
 | `linkedin`                           | No       | LinkedIn    |
 | `location`                           | No       | User's location |
 | `note`                               | No       | Administrator notes for this user |
@@ -821,6 +822,7 @@ Supported attributes:
 | `extra_shared_runners_minutes_limit` | No       | Can be set by administrators only. Additional compute minutes for this user. Premium and Ultimate only. |
 | `group_id_for_saml`                  | No       | ID of group where SAML has been configured |
 | `id`                                 | Yes      | ID of the user |
+| `job_title`                          | No       | User's job title. Maximum length is 200 characters. An empty string or `null` clears the field. If an identity provider syncs the job title, the new value is ignored. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/352492) in GitLab 19.8. |
 | `linkedin`                           | No       | LinkedIn    |
 | `location`                           | No       | User's location |
 | `name`                               | No       | The name of the user |

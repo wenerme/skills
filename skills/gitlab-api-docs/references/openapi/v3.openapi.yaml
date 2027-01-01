@@ -5048,12 +5048,11 @@ paths:
         that already has a resolution in progress, returns `409 Conflict` with `reason`
         set to `resolution_in_progress` or `resolution_merge_request_open`. A resolution
         is in progress when a session for it is `created` or `running`, or when the
-        vulnerability has an open merge request from a resolution. This check is behind
-        a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, enabled
-        by default. If the flow detects SAST false positives and a session of the
-        flow is already running for the vulnerability, returns `409 Conflict` with
-        `reason` set to `session_in_flight`. This check is behind a feature flag named
-        `sast_fp_detection_one_session_per_vulnerability`, enabled by default.
+        vulnerability has an open merge request from a resolution. If the flow detects
+        SAST false positives and a session of the flow is already running for the
+        vulnerability, returns `409 Conflict` with `reason` set to `session_in_flight`.
+        This check is behind a feature flag named `sast_fp_detection_one_session_per_vulnerability`,
+        enabled by default.
       tags:
       - GitLab Duo workflows
       responses:
@@ -136060,6 +136059,11 @@ components:
           type: string
           description: The location of the user
           nullable: true
+        job_title:
+          type: string
+          description: The job title of the user. Empty string or nil clears the field.
+          nullable: true
+          maxLength: 200
         pronouns:
           type: string
           description: The pronouns of the user
@@ -136229,6 +136233,11 @@ components:
           type: string
           description: The location of the user
           nullable: true
+        job_title:
+          type: string
+          description: The job title of the user. Empty string or nil clears the field.
+          nullable: true
+          maxLength: 200
         pronouns:
           type: string
           description: The pronouns of the user
@@ -136377,6 +136386,11 @@ components:
           type: string
           description: The location of the user
           nullable: true
+        job_title:
+          type: string
+          description: The job title of the user. Empty string or nil clears the field.
+          nullable: true
+          maxLength: 200
         pronouns:
           type: string
           description: The pronouns of the user
@@ -136526,6 +136540,11 @@ components:
           type: string
           description: The location of the user
           nullable: true
+        job_title:
+          type: string
+          description: The job title of the user. Empty string or nil clears the field.
+          nullable: true
+          maxLength: 200
         pronouns:
           type: string
           description: The pronouns of the user
@@ -156001,7 +156020,12 @@ components:
           nullable: true
         publish_review:
           type: boolean
-          description: If `true`, submits pending review comments.
+          description: If `true`, publishes the current user's pending draft notes
+            before the approval. If the review cannot be published, returns `500`
+            and does not approve. If a single draft note cannot be published, the
+            approval continues and the note stays a draft. For bot users and service
+            accounts, the note is deleted. Published notes remain on the merge request
+            if the approval fails. Introduced in GitLab 18.6.
           nullable: true
         approval_password:
           type: string

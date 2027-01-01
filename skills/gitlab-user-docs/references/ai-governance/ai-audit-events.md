@@ -267,6 +267,24 @@ Prerequisites:
 If the setting is locked by a parent group, the control is disabled and
 cannot be changed at the project level.
 
+## Tool call approval in GitLab Duo Agent Platform sessions
+
+- `tool_call_id` field [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/286026) in GitLab 19.8.
+
+The `details` object of an `ai_tool_invoked` event from a GitLab Duo Agent Platform session
+has these fields:
+
+| Field | Description |
+|-------|-------------|
+| `tool_call_id` | The ID of the tool call. Not set for calls from deterministic flow steps. |
+| `approval_source` | How the call was approved: `user_explicit` for a person at the approval prompt, `session_approval` for an earlier approval in the same session, `preapproved_config` for a pre-approved setting, `pretooluse_hook` for a hook, or `auto_mode` for auto mode. Not set when no approval source is recorded for the call. |
+
+When a tool call policy asks about a call, the `ai_tool_call_policy_matched` event
+has the same `tool_call_id`. Use it to find the `ai_tool_invoked` event and its
+`approval_source`.
+
+GitLab keeps both fields for sessions that keep only metadata.
+
 ## Audit events for the GitLab MCP server
 
 - Status: Beta

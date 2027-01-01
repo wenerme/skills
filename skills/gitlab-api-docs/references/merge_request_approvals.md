@@ -48,6 +48,7 @@ Supported attributes:
 | `id`                | integer or string | Yes      | The ID or [URL-encoded path](rest/_index.md#namespaced-paths) of a project. |
 | `approval_password` | string            | No       | Current user's password. Required if [**Require user re-authentication to approve**](../user/project/merge_requests/approvals/settings.md#require-user-re-authentication-to-approve) is enabled in the project settings. Always fails if the group or GitLab Self-Managed instance is configured to force SAML authentication. |
 | `merge_request_iid` | integer           | Yes      | The IID of the merge request. |
+| `publish_review`    | boolean           | No       | If `true`, publishes your pending [draft notes](draft_notes.md) before the approval. If the review cannot be published, returns `500` and does not approve. If a single draft note cannot be published, the approval continues and the note stays a draft. For bot users and service accounts, the note is deleted. Published notes remain on the merge request if the approval fails. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/562579) in GitLab 18.6. |
 | `sha`               | string            | No       | The `HEAD` of the merge request. |
 
 If successful, returns [`201 Created`](rest/troubleshooting.md#status-codes) and the approval state

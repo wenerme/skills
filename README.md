@@ -1786,9 +1786,9 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 160 skills, 63689 files, 694 MiB total
+> 160 skills, 63853 files, 696 MiB total
 >
-> Updated: 2027-01-01 06:44 UTC
+> Updated: 2027-01-01 18:25 UTC
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1832,7 +1832,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [cloudflare-workers](./skills/cloudflare-workers/SKILL.md) | 926 | 11 MiB |
 | [cloudflare-zero-trust](./skills/cloudflare-zero-trust/SKILL.md) | 986 | 22 MiB |
 | [codex-docs](./skills/codex-docs/SKILL.md) | 164 | 1.4 MiB |
-| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15709 | 105 MiB |
+| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 15856 | 106 MiB |
 | [daisyui](./skills/daisyui/SKILL.md) | 73 | 82 KiB |
 | [deepinfra-docs](./skills/deepinfra-docs/SKILL.md) | 8 | 443 KiB |
 | [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 74 | 682 KiB |
@@ -1868,7 +1868,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [google-ai-docs](./skills/google-ai-docs/SKILL.md) | 200 | 5.4 MiB |
 | [grafana-docs](./skills/grafana-docs/SKILL.md) | 654 | 7.3 MiB |
 | [grafana-plugin-docs](./skills/grafana-plugin-docs/SKILL.md) | 746 | 5.8 MiB |
-| [hono-docs](./skills/hono-docs/SKILL.md) | 96 | 410 KiB |
+| [hono-docs](./skills/hono-docs/SKILL.md) | 96 | 409 KiB |
 | [huawei-modelarts-maas-docs](./skills/huawei-modelarts-maas-docs/SKILL.md) | 10 | 370 KiB |
 | [huggingface-docs](./skills/huggingface-docs/SKILL.md) | 374 | 2.4 MiB |
 | [humanizer](./skills/humanizer/SKILL.md) | 1 | 21 KiB |
@@ -1911,7 +1911,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [portkey-docs](./skills/portkey-docs/SKILL.md) | 9 | 217 KiB |
 | [powerdns-docs](./skills/powerdns-docs/SKILL.md) | 164 | 1.5 MiB |
 | [ppio-docs](./skills/ppio-docs/SKILL.md) | 12 | 70 KiB |
-| [ppt-master](./skills/ppt-master/SKILL.md) | 13279 | 44 MiB |
+| [ppt-master](./skills/ppt-master/SKILL.md) | 13296 | 45 MiB |
 | [pytorch-docs](./skills/pytorch-docs/SKILL.md) | 329 | 2.3 MiB |
 | [react-resizable-panels-v3-to-v4](./skills/react-resizable-panels-v3-to-v4/SKILL.md) | 1 | 9.2 KiB |
 | [requesting-code-review](./skills/requesting-code-review/SKILL.md) | 2 | 8.8 KiB |

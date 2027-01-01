@@ -52,6 +52,22 @@ The compressed Trivy database is stored in the `/tmp` folder of the container an
 
 To resolve this issue, instead of binding the `/tmp` folder, bind specific files or folders in `/tmp` (for example `/tmp/myfile.txt`).
 
+## Error: `mkdir /home/gitlab/.cache/trivy/ce/fanal: permission denied`
+
+You might get this error, or a similar one for `/home/gitlab/.cache/trivy/ee`, when your runner
+starts the job container with an arbitrary non-root user ID in group `0`.
+OpenShift does this by default, and some Docker executors do the same.
+Trivy cannot create its cache subdirectories because the cache directories in the
+container scanning image were not writable by that user.
+
+To resolve this issue, update to a container scanning image that makes the cache directories
+writable by group `0`. The default and FIPS images do not need extra variables to run as
+an arbitrary user ID.
+
+If you cannot update the image, set `CS_TRIVY_CACHE_DIR` to a writable directory that
+already contains a `db/metadata.json` file. The analyzer does not copy the bundled vulnerability database
+into a custom cache directory.
+
 ## Error: `context deadline exceeded`
 
 This error means a timeout occurred. To resolve it, add the `TRIVY_TIMEOUT` environment variable to the `container_scanning` job with a sufficiently long duration.

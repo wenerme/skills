@@ -415,9 +415,9 @@
   },
   "errors.md": {
     "url": "https://code.claude.com/docs/en/errors",
-    "lastModified": "Mon, 28 Dec 2026 20:47:41 GMT",
-    "size": 698193,
-    "updatedAt": "2026-12-28T20:47:41.169Z"
+    "lastModified": "Fri, 01 Jan 2027 17:20:09 GMT",
+    "size": 698462,
+    "updatedAt": "2027-01-01T18:07:58.368Z"
   },
   "eval-builder.md": {
     "url": "https://code.claude.com/docs/en/eval-builder",
@@ -883,9 +883,9 @@
   },
   "server-managed-settings.md": {
     "url": "https://code.claude.com/docs/en/server-managed-settings",
-    "lastModified": "Sat, 26 Dec 2026 04:55:28 GMT",
-    "size": 60688,
-    "updatedAt": "2026-12-26T05:36:15.422Z"
+    "lastModified": "Fri, 01 Jan 2027 16:59:57 GMT",
+    "size": 60568,
+    "updatedAt": "2027-01-01T18:08:39.254Z"
   },
   "sessions.md": {
     "url": "https://code.claude.com/docs/en/sessions",
@@ -1021,9 +1021,9 @@
   },
   "web-quickstart.md": {
     "url": "https://code.claude.com/docs/en/web-quickstart",
-    "lastModified": "Mon, 21 Dec 2026 19:48:10 GMT",
-    "size": 26865,
-    "updatedAt": "2026-12-21T19:48:37.644Z"
+    "lastModified": "Fri, 01 Jan 2027 17:35:12 GMT",
+    "size": 26685,
+    "updatedAt": "2027-01-01T18:08:47.947Z"
   },
   "workflows.md": {
     "url": "https://code.claude.com/docs/en/workflows",

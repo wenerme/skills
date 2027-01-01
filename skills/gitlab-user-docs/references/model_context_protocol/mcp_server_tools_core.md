@@ -307,6 +307,7 @@ Example:
 - [Replaced](https://gitlab.com/gitlab-org/gitlab/-/work_items/605848) `create_merge_request_note` and `create_workitem_note` tools in GitLab 19.4. Both original tool names continue to work as aliases.
 - `method` and `resolved` parameters [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/617756) in GitLab 19.5. `body` is no longer required for every call.
 - `resolvable` parameter [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/644694) in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278208) to validate supplied discussion targets and to reject identifiers that conflict with `url` in GitLab 19.8.
 
 Adds a comment to a GitLab merge request or work item, replies to an existing discussion thread,
 or resolves or unresolves a discussion thread, as the authenticated user.
@@ -316,11 +317,11 @@ When `resolvable: true` creates a thread, the response also includes `note.resol
 
 | Parameter           | Type    | Required | Description |
 |---------------------|---------|----------|-------------|
-| `url`               | string  | No       | URL of the merge request or work item. The URL determines the target type. |
-| `project_id`        | string  | No       | ID or path of the project. Required with `merge_request_iid`, and with `work_item_iid` for project-level work items. |
-| `group_id`          | string  | No       | ID or path of the group. Required with `work_item_iid` for group-level work items. |
-| `merge_request_iid` | integer | No       | Internal ID of the merge request. Provide with `project_id`. Mutually exclusive with `work_item_iid`. |
-| `work_item_iid`     | integer | No       | Internal ID of the work item. Provide with `project_id` or `group_id`. Mutually exclusive with `merge_request_iid`. |
+| `url`               | string  | No       | URL of the merge request or work item. Optional for `resolve_discussion`. For other methods, provide this, or `merge_request_iid` or `work_item_iid` with `project_id` or `group_id`. The URL determines the target type. Other supplied identifiers must match the URL. |
+| `project_id`        | string  | No       | ID or path of the project. Without `url`, provide with `merge_request_iid`, or with `work_item_iid` for project-level work items. Optional for `resolve_discussion`. |
+| `group_id`          | string  | No       | ID or path of the group. Without `url`, provide with `work_item_iid` for group-level work items. Optional for `resolve_discussion`. |
+| `merge_request_iid` | integer | No       | Internal ID of the merge request. Without `url`, provide with `project_id`. Optional for `resolve_discussion`. Mutually exclusive with `work_item_iid`. |
+| `work_item_iid`     | integer | No       | Internal ID of the work item. Without `url`, provide with `project_id` or `group_id`. Optional for `resolve_discussion`. Mutually exclusive with `merge_request_iid`. |
 | `method`            | string  | No       | The write operation to perform: `create_note`, `reply_discussion`, or `resolve_discussion`[^resolve-discussion]. Defaults to `create_note`, or to `reply_discussion` when `discussion_id` is given. Fill only the parameters listed for the chosen method; other parameters are rejected. |
 | `body`              | string  | No       | Content of the note. Required for `create_note` and `reply_discussion`. Lines cannot start with `/` to avoid triggering quick actions (for example, `/merge`). |
 | `resolvable`        | boolean | No       | For `create_note` on merge requests, set `true` to start a resolvable thread. Omitted or `false` creates a plain comment. `true` is rejected for work items, including issues and epics. Not accepted for replies or other methods. |
@@ -330,6 +331,15 @@ When `resolvable: true` creates a thread, the response also includes `note.resol
 
 [^resolve-discussion]: For `resolve_discussion`, the tool returns the `method`, the `discussion_id` as a global ID,
 the new `resolved` state, and the `web_url` of the first note in the thread.
+
+For `resolve_discussion`, provide `discussion_id` and `resolved`.
+Target identifiers are optional.
+Do not combine `project_id` and `group_id` for this method.
+If you provide a target, the discussion must belong to that merge request or work item.
+Otherwise, the tool returns `Discussion not found or inaccessible`, even when the discussion
+belongs to another target in the same project or group.
+If you provide a project or group ID without an IID, a malformed URL, or identifiers that
+conflict with the URL, the call fails.
 
 Examples:
 

@@ -159,6 +159,10 @@ Each object in that array must have at least the following properties:
 | `location.lines.begin` or `location.positions.begin.line` | Integer | The line on which the code quality violation occurred. |
 | `severity`                                                | String  | The severity of the violation, can be one of `info`, `minor`, `major`, `critical`, or `blocker`. |
 
+GitLab skips objects that are missing `description`, `fingerprint`, `severity`, or `location.path`, or where one of these properties or the line number has the wrong type, and keeps the rest.
+GitLab does not check `check_name`, and keeps objects that have no line number.
+Objects with the same `fingerprint` display as a single entry.
+
 The format is different from the [CodeClimate report format](https://github.com/codeclimate/platform/blob/master/spec/analyzers/SPEC.md#data-types) in the following ways:
 
 - Although the [CodeClimate report format](https://github.com/codeclimate/platform/blob/master/spec/analyzers/SPEC.md#data-types) supports more properties, Code Quality only processes the fields listed previously.

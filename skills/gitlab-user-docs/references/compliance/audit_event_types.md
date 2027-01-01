@@ -1041,6 +1041,7 @@ Audit event types belong to the following product categories.
 
 | Type name | Event triggered when | Saved to database | Introduced in | Scope |
 |:----------|:---------------------|:------------------|:--------------|:------|
+| [`allow_enterprise_user_account_deletion_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284128) | Setting Allow enterprise users to delete their own accounts is updated | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/work_items/7237) | Group |
 | [`allow_mfa_for_subgroups_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/164973) | Setting for Subgroups can set up their own two-factor authentication rules updated | Yes | GitLab [17.4](https://gitlab.com/gitlab-org/gitlab/-/issues/486532) | Group |
 | [`allow_personal_snippets_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/238576) | Setting Allow personal snippets is updated | Yes | GitLab [19.2](https://gitlab.com/gitlab-org/gitlab/-/work_items/486532) | Group |
 | [`allowed_email_domain_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/166105) | Group setting allowed email domain entry is updated | Yes | GitLab [17.5](https://gitlab.com/gitlab-org/gitlab/-/issues/486532) | Group |

@@ -1,14 +1,15 @@
 ---
 title: "HeyGen Voice 1.0 в ComfyUI: клонирование голоса и синтез речи"
 description: "Клонируйте голос по одной записи и озвучивайте любой сценарий с HeyGen Voice 1.0 в ComfyUI: партнёрские узлы Instant Clone и Text to Speech."
-translationSourceHash: d3c910ac
+translationSourceHash: 7c169272
 translationFrom: tutorials/partner-nodes/heygen/heygen-voice-1.mdx
 translationBlockHashes:
   "_intro": c601cbae
   "What HeyGen Voice 1.0 is good at": 78af0d86
   "Example output": 699164ae
   "Use it": f2a1e62d
-  "HeyGen Voice 1.0 workflow": 1f1e6ebb
+  "HeyGen Voice 1.0 workflow": e0227fe4
+  "Instant clone workflow {#api_heygen_voice_1_instant_clone}": a6b8d460
   "Node controls": c0396494
   "Limits": 2efc2fda
   "Get started": 241c861a
@@ -57,6 +58,9 @@ translationBlockHashes:
 В Библиотеке шаблонов та же пара «клонирование и синтез» также доступна как **HeyGen Voice 1.0 Turbo: Voice Clone to Speech**: на узле синтеза речи заранее выбран `heygen-voice-1-turbo` для более быстрых черновиков.
 
   
+    Открыть в Comfy Cloud
+  
+  
     Скачайте JSON или найдите «HeyGen Voice 1.0 Turbo» в Библиотеке шаблонов
   
 
@@ -68,6 +72,25 @@ translationBlockHashes:
 4. **Настройте подачу**: `expressiveness_boost` от 0 до 1. `0` остаётся ближе всего к записи, `1` добавляет максимум эмоций
 5. **Нажмите Queue** или нажмите `Ctrl+Enter`, чтобы запустить генерацию
 6. **Сохраните результат**: шаблон записывает аудио с помощью **SaveAudioAdvanced**, а ID голоса с помощью **SaveText**, в папку `output/HeyGen_Voice_id/`
+
+## Рабочий процесс мгновенного клонирования {#api_heygen_voice_1_instant_clone}
+
+Клонируйте голос и озвучьте сценарий в одном узле: `voice_id` передавать не нужно, а клон после этого не сохраняется. Шаблон записывает озвученное аудио с помощью **SaveAudioAdvanced**.
+
+[Предпросмотр рабочего процесса HeyGen Voice 1.0 Instant Clone Text to Speech]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачайте JSON или найдите «HeyGen Voice 1.0: Instant Clone TTS» в Библиотеке шаблонов
+  
+
+  
+    Запись одного диктора. Не менее 10 секунд чёткой речи; используются только первые 3 минуты
+  
+
+При открытии шаблона из Библиотеки шаблонов файл загружается автоматически. Если вместо этого импортировать скачанный JSON, скачайте `casual_voice_reference.wav` и выберите его в узле **LoadAudio**.
 
 ## Управление узлом
 
