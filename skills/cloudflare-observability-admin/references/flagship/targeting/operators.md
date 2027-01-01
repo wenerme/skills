@@ -43,7 +43,7 @@ Flagship supports 13 comparison operators for targeting rule conditions. Each op
 
 `equals`, `not_equals`
 
-Use these operators for exact scalar matching. String comparisons are case-sensitive.
+Use these operators for exact scalar matching. String comparisons are case-sensitive by default.
 
 ### Comparison operators
 
@@ -55,7 +55,7 @@ These operators work with numeric values and ISO 8601 datetime strings. Provide 
 
 `contains`, `starts_with`, `ends_with`
 
-These operators perform substring matching against the attribute value. All string comparisons are case-sensitive.
+These operators perform substring matching against the attribute value. String comparisons are case-sensitive by default.
 
 ### Array operators
 
@@ -64,6 +64,16 @@ These operators perform substring matching against the attribute value. All stri
 For `in` and `not_in`, the rule value must be an array. Flagship checks whether a scalar attribute belongs to that array.
 
 For `has` and `not_has`, the context attribute must be an array. Flagship checks whether that array contains the rule's scalar value.
+
+## Case sensitivity
+
+Set `"case_sensitive": false` on an individual condition to ignore case when comparing two strings. You can set it on conditions inside nested `AND` or `OR` groups, but not on a group or rule. It does not affect percentage rollouts.
+
+The equality, string, and array operators support this setting. For `in`, `not_in`, `has`, and `not_has`, Flagship compares each array element separately. Comparisons involving non-string values are unchanged.
+
+Flagship uses locale-independent lowercasing, not full Unicode case folding. For example, `ß` does not match `SS`.
+
+The Flagship API rejects `"case_sensitive": false` for `greater_than`, `less_than`, `greater_than_or_equals`, and `less_than_or_equals`.
 
 ## Context value behavior
 
@@ -82,5 +92,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/flagship/targeting/operators/#page","headline":"Operators","description":"Reference for the 13 comparison operators available in Flagship targeting rule conditions, including equality, comparison, string, and array operators.","url":"https://developers.cloudflare.com/flagship/targeting/operators/","inLanguage":"en","image":"https://developers.cloudflare.com/flagship/targeting/operators/og.png?v=8faf75cc8c4cacf3","dateModified":"2026-10-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/flagship/targeting/operators/#page","headline":"Operators","description":"Reference for the 13 comparison operators available in Flagship targeting rule conditions, including equality, comparison, string, and array operators.","url":"https://developers.cloudflare.com/flagship/targeting/operators/","inLanguage":"en","image":"https://developers.cloudflare.com/flagship/targeting/operators/og.png?v=8faf75cc8c4cacf3","dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

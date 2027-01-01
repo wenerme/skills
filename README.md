@@ -1786,9 +1786,9 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 160 skills, 63688 files, 694 MiB total
+> 160 skills, 63689 files, 694 MiB total
 >
-> Updated: 2026-12-31 18:10 UTC
+> Updated: 2027-01-01 06:44 UTC
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1809,7 +1809,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [anthropic-sdk-typescript](./skills/anthropic-sdk-typescript/SKILL.md) | 159 | 8.6 MiB |
 | [argocd-cli-guide](./skills/argocd-cli-guide/SKILL.md) | 2 | 7.5 KiB |
 | [argocd-docs](./skills/argocd-docs/SKILL.md) | 433 | 3.0 MiB |
-| [aws-bedrock-docs](./skills/aws-bedrock-docs/SKILL.md) | 10 | 721 KiB |
+| [aws-bedrock-docs](./skills/aws-bedrock-docs/SKILL.md) | 10 | 722 KiB |
 | [azure-foundry-docs](./skills/azure-foundry-docs/SKILL.md) | 7 | 373 KiB |
 | [bfl-docs](./skills/bfl-docs/SKILL.md) | 17 | 220 KiB |
 | [bifrost-docs](./skills/bifrost-docs/SKILL.md) | 13 | 288 KiB |
@@ -1836,7 +1836,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [daisyui](./skills/daisyui/SKILL.md) | 73 | 82 KiB |
 | [deepinfra-docs](./skills/deepinfra-docs/SKILL.md) | 8 | 443 KiB |
 | [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 74 | 682 KiB |
-| [doris-docs](./skills/doris-docs/SKILL.md) | 1722 | 11 MiB |
+| [doris-docs](./skills/doris-docs/SKILL.md) | 1723 | 11 MiB |
 | [duckdb-clients](./skills/duckdb-clients/SKILL.md) | 83 | 1.4 MiB |
 | [duckdb-data](./skills/duckdb-data/SKILL.md) | 27 | 151 KiB |
 | [duckdb-dev](./skills/duckdb-dev/SKILL.md) | 29 | 136 KiB |
@@ -1892,7 +1892,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [mikroorm-docs](./skills/mikroorm-docs/SKILL.md) | 87 | 1.4 MiB |
 | [mimo-docs](./skills/mimo-docs/SKILL.md) | 43 | 687 KiB |
 | [minimax-docs](./skills/minimax-docs/SKILL.md) | 48 | 979 KiB |
-| [model-reference](./skills/model-reference/SKILL.md) | 17 | 78 KiB |
+| [model-reference](./skills/model-reference/SKILL.md) | 17 | 79 KiB |
 | [nats-docs](./skills/nats-docs/SKILL.md) | 6 | 42 KiB |
 | [novita-docs](./skills/novita-docs/SKILL.md) | 13 | 71 KiB |
 | [openai-api](./skills/openai-api/SKILL.md) | 740 | 54 MiB |
@@ -1935,7 +1935,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [transformers-docs](./skills/transformers-docs/SKILL.md) | 179 | 1.5 MiB |
 | [ui-ux-pro-max](./skills/ui-ux-pro-max/SKILL.md) | 93 | 3.7 MiB |
 | [ultralytics-docs](./skills/ultralytics-docs/SKILL.md) | 549 | 5.9 MiB |
-| [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 395 KiB |
+| [vercel-ai-gateway-docs](./skills/vercel-ai-gateway-docs/SKILL.md) | 9 | 394 KiB |
 | [vidu-docs](./skills/vidu-docs/SKILL.md) | 14 | 148 KiB |
 | [vite-docs](./skills/vite-docs/SKILL.md) | 59 | 568 KiB |
 | [vitest-docs](./skills/vitest-docs/SKILL.md) | 261 | 1.7 MiB |
@@ -1947,7 +1947,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [wode-db-schema-pattern](./skills/wode-db-schema-pattern/SKILL.md) | 2 | 8.8 KiB |
 | [wode-emittery-pattern](./skills/wode-emittery-pattern/SKILL.md) | 2 | 9.8 KiB |
 | [writing-skills](./skills/writing-skills/SKILL.md) | 10 | 108 KiB |
-| [xai-grok-docs](./skills/xai-grok-docs/SKILL.md) | 10 | 353 KiB |
+| [xai-grok-docs](./skills/xai-grok-docs/SKILL.md) | 10 | 354 KiB |
 | [zellij-docs](./skills/zellij-docs/SKILL.md) | 91 | 860 KiB |
 | [zellij-session-manager](./skills/zellij-session-manager/SKILL.md) | 1 | 19 KiB |
 | [zhipu-docs](./skills/zhipu-docs/SKILL.md) | 276 | 4.7 MiB |

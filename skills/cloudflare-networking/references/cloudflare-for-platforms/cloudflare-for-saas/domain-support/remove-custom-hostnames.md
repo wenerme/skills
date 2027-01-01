@@ -48,6 +48,8 @@ If your SaaS domain is also a [domain using Cloudflare](https://developers.cloud
 
 This means that - if you [remove the DNS records](https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/#delete-dns-records) pointing to your SaaS provider - Cloudflare will stop routing domain traffic through your SaaS provider and the associated custom hostname will enter a **Moved** state.
 
+After you remove the DNS records, it takes time for the change to reach all clients. Visitors whose DNS resolvers still return your SaaS provider's IP addresses may receive an [Error 1034](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1034/#moving-away-from-a-saas-provider) until their cached DNS answers expire.
+
 This also means that you need to keep DNS records pointing to your SaaS provider for as long as you are a customer. Otherwise, you could accidentally remove your domain from their services.
 
 Was this helpful?

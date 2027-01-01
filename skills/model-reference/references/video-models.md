@@ -93,6 +93,8 @@ Official sources: [ComfyUI changelog](https://docs.comfy.org/changelog), [Seedan
 
 Checked 2026-12-27. The [Router model catalog](https://docs.comfy.org/development/comfy-router/models#videorebirth) lists `videorebirth/bach-1.0-pro`, `videorebirth/bach-1.0-pro-ads`, and `videorebirth/bach-1.0-pro-film` for video with audio from text, image, video, or audio inputs. All three are [queued-only](https://docs.comfy.org/development/comfy-router/limitations): submit to `POST /v2/models/{provider}/{model}/requests` and poll for the result. The synchronous route returns `403` / `not_enabled`. Router charges workspace Comfy Credits; use the [Router price list](https://router.comfy.org/pricing/) rather than assuming Partner Node or direct provider rates.
 
+Sandbase Magi 2.5, checked 2027-01-01: the [Router catalog](https://docs.comfy.org/development/comfy-router/models#sandbase) lists `sandbase/magi-2.5-text-to-video`, `sandbase/magi-2.5-image-to-video`, and `sandbase/magi-2.5-reference-to-video`. All three are [queued-only](https://docs.comfy.org/development/comfy-router/limitations): submit to `POST /v2/models/{provider}/{model}/requests` and poll. The synchronous route returns `403` / `not_enabled`. This does not describe Sandbase's direct API or a ComfyUI Partner Node.
+
 ### Kling 4.5 Preview (Direct Overseas API)
 
 Checked 2026-12-18. The overseas Kling API launched `kling-4.5-preview` in beta on December 15. Text-to-video and image-to-video support 3–45 seconds at 480p or 1080p. Draft mode makes a 480p draft first, then uses its unexpired `draft_id` for a 1080p finish; those steps are billed separately. Use the direct API's model path and pricing, not the Comfy Router model ID or Comfy credits.

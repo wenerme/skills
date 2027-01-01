@@ -12154,18 +12154,14 @@ paths:
             type: string
             format: date-time
         - name: interval
-          description:
-            Bucket width. Default 60s, minimum 60s, multiple of 60s, at most 1
-            day.
+          description: Bucket width. Default 60s, minimum 60s, multiple of 60s, at most 1 day.
           in: query
           required: false
           schema:
             type: string
         - name: lanes
-          description: >-
-            Filter to these lanes. Empty selects all lanes; unsupported filters
-            are
-
+          description: |-
+            Filter to these lanes. Empty selects all lanes; unsupported filters are
             reported per lane in filters_applied.
 
              - RESERVED: Serverless tokens inside the account's Reserved Throughput floor.
@@ -12213,12 +12209,9 @@ paths:
           schema:
             type: string
         - name: router
-          description: >-
-            Filter to one Router owned by parent:
-            accounts/{account}/routers/{router}.
-
+          description: |-
+            Filter to one Router owned by parent: accounts/{account}/routers/{router}.
             Unsupported lanes are omitted and reported in filters_applied.
-
             DEDICATED rows remain grouped by deployment and base_model.
           in: query
           required: false
@@ -21821,12 +21814,9 @@ components:
         dataThrough:
           type: string
           format: date-time
-          description: >-
-            Newest minute that is final for this lane. Later minutes may still
-            change.
-
+          description: |-
+            Newest minute that is final for this lane. Later minutes may still change.
             DEDICATED uses the end of the newest observed minute; recent rate-based
-
             estimates can still change with delayed scrapes or ingestion.
         uncoveredMinutes:
           type: string
@@ -28003,23 +27993,17 @@ components:
           type: array
           items:
             type: string
-          description: >-
-            Request field names applied to an answered lane, e.g. "model" or
-            "router".
-
+          description: |-
+            Request field names applied to an answered lane, e.g. "model" or "router".
             Empty when no filters were applied or the lane did not answer.
           readOnly: true
         unsupported:
           type: array
           items:
             type: string
-          description:
-            Unsupported request filters. Nonempty means no rows or freshness
-            for this lane.
+          description: Unsupported request filters. Nonempty means no rows or freshness for this lane.
           readOnly: true
-      description:
-        Filter names applied to a lane, or unsupported filters causing its
-        omission.
+      description: Filter names applied to a lane, or unsupported filters causing its omission.
     gatewayTokenUsageRow:
       type: object
       properties:
@@ -28031,10 +28015,8 @@ components:
           $ref: "#/components/schemas/TokenUsageRowLane"
         model:
           type: string
-          description: >-
-            DEDICATED: the canonical counter's base_model (also for LoRA
-            traffic).
-
+          description: |-
+            DEDICATED: the canonical counter's base_model (also for LoRA traffic).
             Serverless: the usage identifier the request named.
         baseModel:
           type: string
@@ -28044,29 +28026,22 @@ components:
           description: "DEDICATED only: accounts/{a}/deployments/{d}."
         tokens:
           $ref: "#/components/schemas/gatewayTokenCounts"
-          description: >-
-            Totals in the bucket. DEDICATED counts come from serving counters,
-            not
-
+          description: |-
+            Totals in the bucket. DEDICATED counts come from serving counters, not
             billing records; a minute's count may average in the preceding minute.
         peakMinuteTokens:
           $ref: "#/components/schemas/gatewayTokenCounts"
-          description: >-
-            Highest single minute in the bucket, selected by total across
-            classes:
-
+          description: |-
+            Highest single minute in the bucket, selected by total across classes:
             all three counts come from that same minute, so a stacked bar
-
             corresponds to a moment that actually happened. Equals `tokens` at 60s.
         tokenCeiling:
           $ref: "#/components/schemas/gatewayTokenCeiling"
           description: RESERVED and PAYGO rows only.
         router:
           type: string
-          description: >-
-            DEDICATED only. Set when the request filters by this Router.
-            Unfiltered
-
+          description: |-
+            DEDICATED only. Set when the request filters by this Router. Unfiltered
             rows retain their existing grouping and may contain several routers.
           readOnly: true
     gatewayTrace:
@@ -31029,6 +31004,11 @@ components:
             - type: "null"
           title: Prompt Cache Isolation Key
           description: Isolation key for prompt caching to separate cache entries.
+        cache_control:
+          anyOf:
+            - $ref: "#/components/schemas/PromptCacheControl"
+            - type: "null"
+          description: Controls how long Fireworks prefers to keep reusable prompt data.
         raw_output:
           anyOf:
             - type: boolean
@@ -31080,7 +31060,7 @@ components:
           anyOf:
             - $ref: "#/components/schemas/StreamOptions"
             - type: "null"
-          description: Options for streaming responses. Only valid with ``stream=true``. Fireworks includes a final SSE chunk carrying usage totals by default; set ``include_usage=false`` to opt out. The ``buffer_tokens`` / ``buffer_ms`` / ``buffer_mode`` fields coalesce SSE chunks by token count and/or time (vLLM backend; override the deployment default).
+          description: Options for streaming responses. Only valid with ``stream=true``. Fireworks includes a final SSE chunk carrying usage totals by default; set ``include_usage=false`` to opt out. The ``buffer_tokens`` / ``buffer_ms`` / ``buffer_mode`` fields coalesce SSE chunks by token count and/or time (where supported; override the deployment default).
         "n":
           type: integer
           title: "N"
@@ -31100,9 +31080,8 @@ components:
             - default
             - flex
             - priority
-            - spot
           title: Service Tier
-          description: The service tier to use for the request. Set "priority" for Priority tier or "spot" for Spot.
+          description: The service tier to use for the request. Specifies the processing type used for serving the request. Only "priority" is supported, while all other values will be treated as "default" tier.
           default: default
         stop:
           anyOf:
@@ -31353,7 +31332,7 @@ components:
             - **DeepSeek V4.1**: Follows the official thinking-mode map. `'low'` stays `'low'`; `'medium'`, `'high'`, and `'xhigh'` select `'high'` (default); `'max'` stays `'max'`. Omitted or boolean `true` also select `'high'`. `'none'` or `false` disables thinking. The staged encoder (`encoding/encoding.py`) turns those names into the vendor 1-100 prompt scale (official Flash map: `'low'`=50, `'high'`=75, `'max'`=100). An integer from 1 to 100 is sent as that number and does not set a thinking-token cap. Integers from 101 to 1023 are sent as `'low'` and do not set a cap. An integer >= 1024 is sent as `'high'` and is also a hard thinking-token budget. `minimal` and `ultra` are outside the shared effort enum and are rejected before this map. DeepSeek V4 (not V4.1) does not use this numeric scale.
             - **GLM 4.5, GLM 4.5 Air, GLM 4.6, GLM 4.7, GLM 5.1**: Binary on/off reasoning. Default reasoning on. Use `'none'` or `false` to disable; effort levels and integers have no additional effect.
             - **GLM 5.2**: Two thinking tiers, `High` and `Max` (rendered as a `Reasoning Effort:` system line). `'high'` selects High; `'low'` and `'medium'` are collapsed to `'high'`; `'max'` and `'xhigh'` select Max; when omitted, the model default (`Max`) applies. `'none'` or `false` disables thinking.
-            - **Kimi K3**: Three thinking tiers: `Low`, `High`, and `Max`. Default reasoning on when omitted (vendor default effort `Max`). Boolean `true` defers to that vendor default (K3 clears it before the global `true` → `'medium'` normalization). `'none'` or `false` disables thinking. `'low'` selects Low; `'medium'` is silently promoted to `'high'`; `'high'` selects High; `'xhigh'` is silently promoted to `'max'`; `'max'` selects Max.
+            - **Kimi K3**: Three thinking tiers: `Low`, `High`, and `Max`; deployments using the `kimi-k3-flash` conversation style add a fourth, `Medium`. Default reasoning on when omitted, at the model's default effort (`Max`) with no effort instruction in the prompt. Boolean `true` defers to that default (K3 clears it before the global `true` → `'medium'` normalization). On deployments in Moonshot compatibility mode, an omitted effort or `true` instead renders the tokenizer's default effort instruction (`thinking_effort=max`) into the prompt. `'none'` or `false` disables thinking. `'low'` selects Low; `'medium'` selects Medium on `kimi-k3-flash` and is silently promoted to `'high'` otherwise; `'high'` selects High; `'xhigh'` is silently promoted to `'max'`; `'max'` selects Max.
             - **Harmony (OpenAI GPT-OSS 120B, GPT-OSS 20B)**: Accepts only `'low'`, `'medium'`, or `'high'`. Does not support `'none'`, `false`, or integer values — using these will return an error (e.g., "Invalid reasoning effort: none"). When omitted, defaults to `'medium'`. Lower effort produces faster responses with shorter reasoning.
         reasoning_history:
           anyOf:
@@ -31424,9 +31403,9 @@ components:
             - type: "null"
           title: Prompt Token Ids
           description: |-
-            Pre-tokenized prompt. When set, the server skips chat-template rendering and tokenization for the input — the supplied token IDs are fed directly to generation. Generation, the response formatter (incl. ``--formatter-backend vllm`` parsers), and tool-call routing all run as usual on the model's output.
+            Pre-tokenized prompt. When set, the server skips chat-template rendering and tokenization for the input — the supplied token IDs are fed directly to generation. Generation, the response formatter, and tool-call routing all run as usual on the model's output.
 
-            Intended for upstream gateways (e.g. dynamo) that own the tokenizer and chat template, and want this server only to generate and format. Mutually exclusive with ``messages``: passing both is a 400.
+            Intended for upstream gateways that own the tokenizer and chat template, and want this server only to generate and format. Mutually exclusive with ``messages``: passing both is a 400.
         functions:
           items:
             $ref: "#/components/schemas/ChatCompletionFunction"
@@ -31456,7 +31435,7 @@ components:
             - type: boolean
             - type: "null"
           title: Safe Tokenization
-          description: "When true, special tokens in user-provided content are never interpreted as actual special tokens during tokenization. This prevents prompt injection via special token strings (e.g. <|im_start|>, <｜User｜>). Supported for models using Jinja or HuggingFace chat templates with HuggingFace tokenizers. Explicit true returns an error if the model does not support it, or if combined with custom_chat_template on HuggingFace-backed models. Note: prompt_truncate_len is not applied when safe_tokenization is enabled. When omitted, safe tokenization is enabled by default on a best-effort basis: it is applied only where the model supports it and the request is text-only with no custom_chat_template and no prompt_truncate_len, and otherwise falls back to normal tokenization."
+          description: "When true, special tokens in user-provided content are never interpreted as actual special tokens during tokenization. This prevents prompt injection via special token strings (e.g. <|im_start|>, <｜User｜>). Supported for models using Jinja or HuggingFace chat templates with HuggingFace tokenizers. Explicit true returns an error if the model does not support it, or if combined with custom_chat_template on HuggingFace-backed models. Note: prompt_truncate_len is not applied when safe_tokenization is enabled. When omitted, safe tokenization is enabled by default on a best-effort basis: it is applied only where the model supports it and the request has no video input (image input only on models with safe image support), no custom_chat_template and no prompt_truncate_len, and otherwise falls back to normal tokenization."
         function_call:
           anyOf:
             - type: string
@@ -31649,6 +31628,11 @@ components:
             - type: "null"
           title: Prompt Cache Isolation Key
           description: Isolation key for prompt caching to separate cache entries.
+        cache_control:
+          anyOf:
+            - $ref: "#/components/schemas/PromptCacheControl"
+            - type: "null"
+          description: Controls how long Fireworks prefers to keep reusable prompt data.
         raw_output:
           anyOf:
             - type: boolean
@@ -31707,7 +31691,7 @@ components:
           anyOf:
             - $ref: "#/components/schemas/StreamOptions"
             - type: "null"
-          description: Options for streaming responses. Only valid with ``stream=true``. Fireworks includes a final SSE chunk carrying usage totals by default; set ``include_usage=false`` to opt out. The ``buffer_tokens`` / ``buffer_ms`` / ``buffer_mode`` fields coalesce SSE chunks by token count and/or time (vLLM backend; override the deployment default).
+          description: Options for streaming responses. Only valid with ``stream=true``. Fireworks includes a final SSE chunk carrying usage totals by default; set ``include_usage=false`` to opt out. The ``buffer_tokens`` / ``buffer_ms`` / ``buffer_mode`` fields coalesce SSE chunks by token count and/or time (where supported; override the deployment default).
         "n":
           type: integer
           title: "N"
@@ -31727,9 +31711,8 @@ components:
             - default
             - flex
             - priority
-            - spot
           title: Service Tier
-          description: The service tier to use for the request. Set "priority" for Priority tier or "spot" for Spot.
+          description: The service tier to use for the request. Specifies the processing type used for serving the request. Only "priority" is supported, while all other values will be treated as "default" tier.
           default: default
         stop:
           anyOf:
@@ -32091,6 +32074,11 @@ components:
             eg. data:image/jpeg;base64,<base64 encoded str>
 
             Additionally, the number of images provided should match the number of image placeholder tokens in the prompt (string prompts: '<image>' or model-specific pads such as '<|image_pad|>'; tokenized prompts: one image pad token ID per image, unexpanded).
+        return_token_ids_only:
+          default: false
+          description: Return compact numeric prompt logprobs without decoding tokens. Requires max_tokens=0, echo=true, logprobs=true, stream=false and n=1. Choice text is empty; logprobs contains format='token_ids', token_ids, token_logprobs, top_token_ids and top_logprobs as parallel arrays. The first token can have a null logprob and empty top arrays. Incompatible with raw_output and activation, routing or sampling exports. This does not change the top_logprobs limit. Outer choice token_ids and prompt_token_ids are included only when return_token_ids=true.
+          title: Return Token Ids Only
+          type: boolean
       additionalProperties: false
       type: object
       required:
@@ -32364,14 +32352,14 @@ components:
               minimum: 0
             - type: "null"
           title: Buffer Tokens
-          description: Coalesce streaming SSE chunks until this many text deltas (~tokens) accumulate before flushing a merged chunk. 0 disables the token threshold. Honored only on the vLLM backend; overrides the deployment default when set.
+          description: Coalesce streaming SSE chunks until this many text deltas (~tokens) accumulate before flushing a merged chunk. 0 disables the token threshold. Honored only on supported deployments; overrides the deployment default when set.
         buffer_ms:
           anyOf:
             - type: number
               minimum: 0
             - type: "null"
           title: Buffer Ms
-          description: Coalesce streaming SSE chunks for up to this many milliseconds before flushing a merged chunk. 0 disables the time threshold. Honored only on the vLLM backend; overrides the deployment default when set.
+          description: Coalesce streaming SSE chunks for up to this many milliseconds before flushing a merged chunk. 0 disables the time threshold. Honored only on supported deployments; overrides the deployment default when set.
         buffer_mode:
           anyOf:
             - type: string
@@ -32583,7 +32571,7 @@ components:
             - type: string
             - type: "null"
           title: Budget End Str
-          description: Natural-language transition phrase that the model is forced to emit just before the end-thinking token (`</think>`) when `budget_tokens` is exhausted. This produces a more natural conclusion than a hard token slam (matches vLLM's `reasoning_end_str` behavior). Defaults to a built-in phrase. Set to "" to disable the bridge and force `</think>` immediately. Only meaningful when `budget_tokens` is set.
+          description: Natural-language transition phrase that the model is forced to emit just before the end-thinking token (`</think>`) when `budget_tokens` is exhausted. This produces a more natural conclusion than a hard token slam. Defaults to a built-in phrase. Set to "" to disable the bridge and force `</think>` immediately. Only meaningful when `budget_tokens` is set.
         effort:
           anyOf:
             - type: string
@@ -32664,6 +32652,7 @@ components:
           type: string
         logprobs:
           anyOf:
+            - $ref: "#/components/schemas/TokenIdLogProbs"
             - $ref: "#/components/schemas/LogProbs"
             - $ref: "#/components/schemas/NewLogProbs"
             - type: "null"
@@ -32857,6 +32846,20 @@ components:
           default: null
           title: Reasoning Tokens
       title: CompletionTokensDetails
+      type: object
+    PromptCacheControl:
+      additionalProperties: false
+      properties:
+        ttl:
+          anyOf:
+            - pattern: ^(?:0+[smh]|0*(?:[1-9]|1[0-9]|2[0-4])h|0*(?:[1-9]|[1-9][0-9]{1,2}|1[0-3][0-9]{2}|14[0-3][0-9]|1440)m|0*(?:[1-9]|[1-9][0-9]{1,3}|[1-7][0-9]{4}|8[0-5][0-9]{3}|86[0-3][0-9]{2}|86400)s)$
+              type: string
+            - const: 0
+              type: integer
+          default: 0
+          description: Requested retention time for reusable prompt data. This setting does not guarantee retention. Use integer `0` to disable it. Otherwise, use a whole number from `0s` through `24h`. Use the suffix `s`, `m`, or `h`.
+          title: Ttl
+      title: PromptCacheControl
       type: object
     PromptTokensDetails:
       additionalProperties: false
@@ -33162,6 +33165,8 @@ components:
             "length" if the maximum number of tokens specified in the request was
             reached.
           token_ids (Optional[List[int]]): Token IDs for the generated message content (when return_token_ids=true)
+          internal_content (Optional[List[InternalContent]]): The choice's output token IDs, on deployments that
+            return them on the choice (when include_internal_content=true)
       properties:
         index:
           title: Index
@@ -33194,6 +33199,15 @@ components:
             - type: "null"
           default: null
           title: Token Ids
+        internal_content:
+          anyOf:
+            - items:
+                $ref: "#/components/schemas/InternalContent"
+              type: array
+            - type: "null"
+          default: null
+          description: Output token IDs of this choice as one `token_ids` entry, on deployments that return them on the choice (when include_internal_content=true).
+          title: Internal Content
       required:
         - index
         - message
@@ -33308,6 +33322,15 @@ components:
           default: null
           description: Token IDs for this chunk (when return_token_ids=true)
           title: Token Ids
+        internal_content:
+          anyOf:
+            - items:
+                $ref: "#/components/schemas/InternalContent"
+              type: array
+            - type: "null"
+          default: null
+          description: Output token IDs of this chunk as a list of `token_ids` entries, on deployments that return them on the choice instead of in `delta.internal_content` (when include_internal_content=true).
+          title: Internal Content
         usage:
           anyOf:
             - $ref: "#/components/schemas/UsageInfo"
@@ -33364,7 +33387,8 @@ components:
       additionalProperties: false
       description: |-
         Fireworks extension: internal model content surfaced inside the streaming
-        delta when ``stream_options.include_internal_content=true``.
+        delta when ``stream_options.include_internal_content=true``. Some deployments
+        return a list of these on the choice instead, streaming or not.
       properties:
         token_ids:
           anyOf:
@@ -33373,9 +33397,60 @@ components:
               type: array
             - type: "null"
           default: null
-          description: Token IDs for this chunk's delta (when include_internal_content=true)
+          description: Output token IDs of this chunk, or of the whole choice in a non-streaming response (when include_internal_content=true)
           title: Token Ids
+        logprobs:
+          anyOf:
+            - items:
+                type: number
+              type: array
+            - type: "null"
+          default: null
+          description: Moonshot streaming selected-token log probabilities, positionally aligned with token_ids. An unavailable score is -9999. Omitted for token-only response modes.
+          title: Logprobs
       title: InternalContent
+      type: object
+    TokenIdLogProbs:
+      additionalProperties: false
+      description: Numeric prompt-scoring columns for return_token_ids_only=true; no decoded text or bytes.
+      properties:
+        format:
+          const: token_ids
+          title: Format
+          type: string
+        token_ids:
+          items:
+            type: integer
+          title: Token Ids
+          type: array
+        token_logprobs:
+          items:
+            anyOf:
+              - type: number
+              - type: "null"
+          title: Token Logprobs
+          type: array
+        top_token_ids:
+          items:
+            items:
+              type: integer
+            type: array
+          title: Top Token Ids
+          type: array
+        top_logprobs:
+          items:
+            items:
+              type: number
+            type: array
+          title: Top Logprobs
+          type: array
+      required:
+        - format
+        - token_ids
+        - token_logprobs
+        - top_token_ids
+        - top_logprobs
+      title: TokenIdLogProbs
       type: object
     AnthropicMessage:
       examples:

@@ -1,8 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 537 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 572 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.4`, `zai/glm-5.3`, `amazon/ergo-1.0`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`.
+> List of all 536 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 571 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.4`, `amazon/ergo-1.0`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -147,7 +147,7 @@
 | deepseek/deepseek-v4.1-flash-1017 | chat | 1.0M | $0.05/1M | $0.11/1M | deepinfra, inference-net, morph, parasail, baseten, relace, pareto, fireworks, alibaba, wafer, novita, togetherai, particle, runware, boundless, digitalocean, streamlake, sail-research, nebius, telnyx, mistral, vertex, subconscious | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-ultrafast | chat | 1.0M | $1.20/1M | $4.80/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
-| deepseek/deepseek-v4.1-flash-1214 | chat | 1.0M | $0.05/1M | $0.22/1M | deepseek, relace, inference-net, parasail, boundless, fireworks, pareto, deepinfra, particle, baseten, modal, wafer, runware, togetherai, subconscious, digitalocean, sail-research | reasoning, tool-use, implicit-caching, file-input, vision, open-weights |
+| deepseek/deepseek-v4.1-flash-1214 | chat | 1.0M | $0.05/1M | $0.16/1M | deepseek, relace, inference-net, parasail, boundless, fireworks, pareto, deepinfra, particle, baseten, modal, wafer, runware, togetherai, subconscious, digitalocean, sail-research | reasoning, tool-use, implicit-caching, file-input, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1214-fast | chat | 1.0M | $0.50/1M | $2.00/1M | baseten, modal | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1214-ultrafast | chat | 1.0M | $0.38/1M | $1.50/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
@@ -175,9 +175,9 @@
 | fish-audio/drama-3 | speech | 0 | $50.00/1M | $0.00/1M | fish-audio | speech |
 | fish-audio/s2-pro | speech | 0 | $15.00/1M | $0.00/1M | fish-audio | speech |
 | fish-audio/s2.1-pro | speech | 0 | $15.00/1M | $0.00/1M | fish-audio | speech |
-| fish-audio/s3-pro | speech | 0 | Free | Free | fish-audio | free |
+| fish-audio/s3-pro | speech | 0 | $15.00/1M | $0.00/1M | fish-audio | speech |
 | fish-audio/s3-pro-free | speech | 0 | Free | Free | fish-audio | free |
-| fish-audio/transcribe-2-pro | transcription | 0 | Free | Free | fish-audio | free |
+| fish-audio/transcribe-2-pro | transcription | 0 | $0.16/hr | — | fish-audio | transcription |
 | google/gemini-2.5-flash | chat | 1M | $0.30/1M | $2.50/1M | vertex | file-input, reasoning, tool-use, vision, implicit-caching, structured-output, web-search |
 | google/gemini-2.5-flash-image | chat | 32.8K | $0.30/1M | $2.50/1M | google, vertex | image-generation, vision |
 | google/gemini-2.5-flash-lite | chat | 1.0M | $0.10/1M | $0.40/1M | vertex, google | file-input, reasoning, tool-use, vision, implicit-caching, structured-output, web-search |
@@ -192,11 +192,11 @@
 | google/gemini-3.5-flash-lite | chat | 1M | $0.30/1M | $2.50/1M | google, vertex | reasoning, tool-use, implicit-caching, file-input, vision, video-input, structured-output, web-search |
 | google/gemini-3.5-transcribe | transcription | 0 | $2/1M | $12/1M | google | transcription |
 | google/gemini-3.5-transcribe-live | transcription | 0 | $0.54/hr | — | google | websockets |
-| google/gemini-3.6-flash | chat | 1M | $0.75/1M | $3.75/1M | google | reasoning, file-input, tool-use, vision, implicit-caching, video-input, structured-output, web-search |
-| google/gemini-3.7-flash | chat | 1M | $0.75/1M | $3.75/1M | vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
-| google/gemini-3.8-flash | chat | 1M | $0.75/1M | $3.75/1M | google, vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
-| google/gemini-3.8-flash-lite-tts | speech | 8.2K | $0.50/1M | $6.00/1M | google, vertex | speech |
-| google/gemini-3.8-flash-tts | speech | 8.2K | $0.50/1M | $9.00/1M | google, vertex | speech |
+| google/gemini-3.6-flash | chat | 1M | $1.50/1M | $7.50/1M | google | reasoning, file-input, tool-use, vision, implicit-caching, video-input, structured-output, web-search |
+| google/gemini-3.7-flash | chat | 1M | $1.50/1M | $7.50/1M | vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
+| google/gemini-3.8-flash | chat | 1M | $1.50/1M | $7.50/1M | google, vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
+| google/gemini-3.8-flash-lite-tts | speech | 8.2K | $1.00/1M | $12.00/1M | google, vertex | speech |
+| google/gemini-3.8-flash-tts | speech | 8.2K | $1.00/1M | $18.00/1M | google, vertex | speech |
 | google/gemini-3.8-live | realtime | 0 | $0.75/1M | $4.50/1M | google | websockets |
 | google/gemini-3.8-live-extended-thinking | realtime | 0 | $0.75/1M | $4.50/1M | google | websockets |
 | google/gemini-4-argon | chat | 1M | $4.00/1M | $20.00/1M | google, vertex | reasoning, file-input, vision, tool-use, implicit-caching, video-input, structured-output, web-search |
@@ -254,7 +254,7 @@
 | klingai/kling-v3.0-i2v | video | 0 | $0.00/1M | $0.00/1M | klingai | image-to-video, multi-shot, audio-generation |
 | klingai/kling-v3.0-motion-control | video | 0 | $0.00/1M | $0.00/1M | klingai | video-generation, motion-control |
 | klingai/kling-v3.0-t2v | video | 0 | $0.00/1M | $0.00/1M | klingai | text-to-video, multi-shot, audio-generation |
-| langchain/raven-1 | decision | 5M | Free | Free | langchain | decision, free |
+| langchain/raven-1 | decision | 5M | $0.0019/1M | $0.00/1M | langchain | decision |
 | liquid/d1.2 | decision | 65.5K | $0.02/1M | $0.00/1M | liquid | decision, vision |
 | liquid/d1.2-ultra | decision | 65.5K | $0.04/1M | $0.00/1M | liquid | decision, vision |
 | liquid/d1.3-ultra | decision | 65.5K | $0.04/1M | $0.00/1M | liquid | decision, vision |
@@ -301,7 +301,6 @@
 | minimax/minimax-m3 | chat | 1M | $0.30/1M | $1.20/1M | minimax, fireworks | implicit-caching, reasoning, tool-use, vision, file-input, structured-output, open-weights |
 | minimax/minimax-m3.1-flash | chat | 1.0M | $0.10/1M | $0.50/1M | minimax, fireworks, togetherai, inference-net, parasail, digitalocean | implicit-caching, reasoning, tool-use, vision, structured-output, open-weights |
 | minimax/minimax-m4 | chat | 1.0M | $0.80/1M | $3.10/1M | minimax, fireworks, modal | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
-| mistral/codestral | chat | 128K | $0.30/1M | $0.90/1M | mistral | tool-use, structured-output |
 | mistral/codestral-embed | embedding | 0 | $0.15/1M | $0.00/1M | mistral |  |
 | mistral/ministral-14b | chat | 262.1K | $0.20/1M | $0.20/1M | mistral | file-input, tool-use, vision, structured-output, open-weights |
 | mistral/ministral-3b | chat | 131.1K | $0.10/1M | $0.10/1M | mistral | tool-use, vision, open-weights |
@@ -504,7 +503,7 @@
 | typesafe-ai/jev | decision | 32K | $0.04/1M | $0.00/1M | typesafe-ai | decision |
 | typesafe-ai/jev-1.13.0 | decision | 32K | $0.04/1M | $0.00/1M | typesafe-ai, digitalocean | decision, vision |
 | typesafe-ai/jev-1.14.0 | decision | 32K | $0.04/1M | $0.00/1M | typesafe-ai | decision, vision |
-| typesafe-ai/jev-1.16.0 | decision | 32K | $0.02/1M | $0.00/1M | typesafe-ai | decision, vision |
+| typesafe-ai/jev-1.16.0 | decision | 32K | $0.04/1M | $0.00/1M | typesafe-ai | decision, vision |
 | upstage/solar-mini-4.5 | chat | 524.3K | $0.03/1M | $0.12/1M | upstage | implicit-caching, reasoning, structured-output, tool-use |
 | upstage/solar-pro-4 | chat | 524.3K | $0.15/1M | $0.60/1M | upstage | implicit-caching, reasoning, tool-use |
 | vercel/auto | router | 872K | Varies | Varies | Varies | vision, implicit-caching, web-search, tool-use, file-input, reasoning, structured-output |
@@ -1914,6 +1913,7 @@ S3 Pro Free is the same S3 Pro text-to-speech model on Fish Audio's free endpoin
 
 Transcribe 2 Pro is Fish Audio's batch speech-to-text model for recordings, with better accuracy and speaker diarization. Send an audio file and get back the transcript, its duration, and timestamped segments, with speaker markers for multi-speaker audio.
 
+- **Transcription duration cost:** $0.16/hr
 - **Details:** <https://vercel.com/ai-gateway/models/fish-audio/transcribe-2-pro>
 
 ### google/gemini-2.5-flash
@@ -2058,7 +2058,7 @@ Live transcription by Google
 Gemini 3.6 Flash delivers higher quality across coding, agentic workflows, and web development with reduced token consumption and fewer model calls compared to previous model iterations.
 
 - **Max output tokens:** 64K
-- **Cached input cost:** $0.07/1M
+- **Cached input cost:** $0.15/1M
 - **Details:** <https://vercel.com/ai-gateway/models/google/gemini-3.6-flash>
 
 ### google/gemini-3.7-flash
@@ -2066,7 +2066,7 @@ Gemini 3.6 Flash delivers higher quality across coding, agentic workflows, and w
 Gemini 3.7 Flash is the high-efficiency, cost-effective powerhouse of the Gemini 3 family. It delivers Pro-level agentic capabilities, major leaps in code generation and terminal execution. 3.7 Flash serves as the primary agentic workhorse in the Gemini 3 family, bridging the gap between deep-reasoning Pro models and high-throughput Flash-Lite models while delivering high token efficiency and multi-step multimodal processing.
 
 - **Max output tokens:** 65.5K
-- **Cached input cost:** $0.07/1M
+- **Cached input cost:** $0.15/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/google/gemini-3.7-flash>
@@ -2076,7 +2076,7 @@ Gemini 3.7 Flash is the high-efficiency, cost-effective powerhouse of the Gemini
 Gemini 3.8 Flash is the next iteration in the Gemini 3 model family, featuring algorithmic improvements to its core reasoning foundation. It supports customizable thinking configurations to control the mix of quality, cost and latency.
 
 - **Max output tokens:** 65.5K
-- **Cached input cost:** $0.07/1M
+- **Cached input cost:** $0.15/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/google/gemini-3.8-flash>
@@ -2086,7 +2086,7 @@ Gemini 3.8 Flash is the next iteration in the Gemini 3 model family, featuring a
 Gemini 3.8 Flash-Lite TTS is Google’s text-to-speech model optimized for high-volume, cost-efficient audio generation across more than 100 languages. It combines expressive speech with fine-grained control over tone, pacing, and line-by-line delivery, supporting long-form narration and native two-speaker conversations. Built for scale, it helps developers and creators power multilingual dubbing, audio content production, and expressive voice agents.
 
 - **Max output tokens:** 16.4K
-- **Cached input cost:** $0.13/1M
+- **Cached input cost:** $0.25/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/google/gemini-3.8-flash-lite-tts>
@@ -2096,7 +2096,7 @@ Gemini 3.8 Flash-Lite TTS is Google’s text-to-speech model optimized for high-
 Gemini 3.8 Flash TTS is Google’s text-to-speech model for expressive voice generation and custom character design across more than 100 languages. It creates original voices from natural language prompts and offers granular control over acting cues, pacing, accents, and conversational reactions. Long-form audio and native two-speaker dialogue make it well suited to immersive audiobooks, games, podcasts, and interactive media
 
 - **Max output tokens:** 16.4K
-- **Cached input cost:** $0.13/1M
+- **Cached input cost:** $0.25/1M
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/google/gemini-3.8-flash-tts>
@@ -2940,15 +2940,6 @@ MiniMax M4 is MiniMax's 3T-parameter flagship model with a 1M-token context wind
 - **Zero data retention:** available
 - **Audited zero data retention:** available
 - **Details:** <https://vercel.com/ai-gateway/models/minimax/minimax-m4>
-
-### mistral/codestral
-
-Mistral's cutting-edge language model for coding released end of July 2025, Codestral specializes in low-latency, high-frequency tasks such as fill-in-the-middle (FIM), code correction and test generation.
-
-- **Max output tokens:** 4K
-- **Cached input cost:** $0.03/1M
-- **Zero data retention:** available
-- **Details:** <https://vercel.com/ai-gateway/models/mistral/codestral>
 
 ### mistral/codestral-embed
 
