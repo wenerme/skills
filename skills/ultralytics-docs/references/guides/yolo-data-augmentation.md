@@ -224,6 +224,8 @@ Each run draws new random values, so run it a few times. Check that boxes still 
 
 ## Geometric Transformations
 
+One in four images is only shifted by whole pixels, without rotation, scaling, shear, or perspective, so that the model also trains on images as sharp as those in validation. A `scale` range that excludes `1.0` turns this off. Classification training uses its own random crops instead.
+
 !!! tip "Validate on tiles like those used at deployment"
 
     Cropping around each annotation can teach a model to expect objects near the center, even with augmentation. A validation set cropped the same way can hide this bias. Validate on held-out tiles cut as they will be at deployment. If those tiles are unavailable, shift validation images and labels together by a fixed offset and compare metrics. Keep objects fully visible and reflect only background into the gap.
@@ -453,7 +455,7 @@ Each run draws new random values, so run it a few times. Check that boxes still 
 
 - **Type**: `list` of Albumentations transforms
 - **Default**: `None`
-- **Usage**: Replaces the default Albumentations set with your own list of [Albumentations](https://albumentations.ai/) transforms, such as elastic deformations for medical imaging or noise and brightness shifts that simulate low-light conditions. Every other augmentation on this page stays active. The [Albumentations integration](../integrations/albumentations.md) covers the default set, the CLI and YAML forms, how labels follow spatial transforms, your own transform classes, versions and resume.
+- **Usage**: Replaces the default Albumentations set with your own list of [Albumentations](https://albumentations.ai/) transforms, such as elastic deformations for medical imaging or [noise](https://www.ultralytics.com/glossary/signal-to-noise-ratio-snr) and brightness shifts that simulate low-light conditions. Every other augmentation on this page stays active. The [Albumentations integration](../integrations/albumentations.md) covers the default set, the CLI and YAML forms, how labels follow spatial transforms, your own transform classes, versions and resume.
 - **Ultralytics' implementation**: [Albumentations](../reference/data/augment.md#ultralytics.data.augment.Albumentations)
 
 This example groups transforms with `A.OneOf` and needs Albumentations 1.4.22 or newer, and therefore Python 3.9 or newer:
