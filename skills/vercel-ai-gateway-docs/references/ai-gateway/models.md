@@ -1,8 +1,8 @@
 # Vercel AI Gateway Supported Providers and Models
 
-> List of all 536 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
-> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 571 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
-> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.4`, `amazon/ergo-1.0`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`.
+> List of all 537 models available through the [Vercel AI Gateway](https://vercel.com/ai-gateway).
+> The [model list API](https://ai-gateway.vercel.sh/v1/models) returns 572 model IDs as JSON, including separate IDs for batch, fast, and free tiers. No API key required.
+> [Token Pass](https://vercel.com/get/token-pass), a monthly subscription for featured open-weight models, covers `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.4`, `amazon/ergo-1.0`, `deepseek/deepseek-v4.1-flash`, `zai/glm-5.3-flash`, `deepseek/deepseek-v4.1-flash-1017`, `zai/glm-5.3`, `moonshotai/kimi-k3.1-pro`, `moonshotai/kimi-k3`.
 > For API documentation, see https://vercel.com/docs/ai-gateway
 
 | Model | Type | Context | Input | Output | Providers | Tags |
@@ -144,7 +144,7 @@
 | deepseek/deepseek-v4-pro | chat | 1.0M | $0.66/1M | $1.98/1M | deepseek, novita, deepinfra, baseten, azure, alibaba | reasoning, tool-use, implicit-caching, open-weights |
 | deepseek/deepseek-v4-pro-0813 | chat | 1.0M | $0.66/1M | $1.98/1M | deepseek, baseten, alibaba, parasail, digitalocean, streamlake, deepinfra, novita, tencent | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | deepseek/deepseek-v4.1-flash | chat | 1.0M | $0.04/1M | $0.20/1M | deepseek, novita, deepinfra, morph, fireworks, parasail, baseten, wafer, modal, particle, togetherai, alibaba, relace, inference-net, vertex, pareto, digitalocean, tencent | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
-| deepseek/deepseek-v4.1-flash-1017 | chat | 1.0M | $0.05/1M | $0.11/1M | deepinfra, inference-net, morph, parasail, baseten, relace, pareto, fireworks, alibaba, wafer, novita, togetherai, particle, runware, boundless, digitalocean, streamlake, sail-research, nebius, telnyx, mistral, vertex, subconscious | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
+| deepseek/deepseek-v4.1-flash-1017 | chat | 1.0M | $0.05/1M | $0.23/1M | deepinfra, inference-net, morph, parasail, baseten, relace, pareto, fireworks, alibaba, wafer, novita, togetherai, particle, runware, boundless, digitalocean, streamlake, sail-research, nebius, telnyx, mistral, vertex, subconscious | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-fast | chat | 1.0M | $0.60/1M | $2.40/1M | baseten | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1017-ultrafast | chat | 1.0M | $1.20/1M | $4.80/1M | fireworks | implicit-caching, reasoning, structured-output, tool-use, vision, open-weights |
 | deepseek/deepseek-v4.1-flash-1214 | chat | 1.0M | $0.05/1M | $0.16/1M | deepseek, relace, inference-net, parasail, boundless, fireworks, pareto, deepinfra, particle, baseten, modal, wafer, runware, togetherai, subconscious, digitalocean, sail-research | reasoning, tool-use, implicit-caching, file-input, vision, open-weights |
@@ -452,6 +452,7 @@
 | recursive/flint-v1.1 | chat | 262.1K | Free | Free | recursive | reasoning, structured-output, tool-use, open-weights, free |
 | reflection/beam | chat | 1.0M | $0.13/1M | $0.40/1M | reflection, baseten, nebius | implicit-caching, reasoning, structured-output, tool-use, open-weights |
 | reflection/beam-contributor | chat | 1.0M | Free | Free | reflection | implicit-caching, reasoning, structured-output, tool-use, open-weights, free |
+| river/river-1-base | chat | 1.0M | $0.50/1M | $2.50/1M | river | implicit-caching, open-weights |
 | sakana/fugu-max | chat | 1M | $2.00/1M | $6.00/1M | sakana | reasoning, tool-use, vision, implicit-caching, structured-output |
 | sakana/fugu-ultra | chat | 1M | $5.00/1M | $30.00/1M | sakana | vision, tool-use, reasoning, structured-output |
 | sakana/fugu-ultra-v2 | chat | 1M | $5.00/1M | $30.00/1M | sakana | reasoning, tool-use, vision, implicit-caching, structured-output |
@@ -536,7 +537,7 @@
 | zai/glm-5.1 | chat | 204.8K | $1.38/1M | $4.40/1M | zai, novita | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.2 | chat | 1M | $0.56/1M | $1.80/1M | zai, baseten, wafer, deepinfra, parasail, togetherai, streamlake, novita, alibaba, digitalocean, runware, tencent | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.2-fast | chat | 1M | $2.10/1M | $6.60/1M | baseten, alibaba | reasoning, tool-use, implicit-caching, structured-output, open-weights |
-| zai/glm-5.3 | chat | 1.0M | $0.34/1M | $1.76/1M | zai, deepinfra, friendli, baseten, fireworks, modal, parasail, togetherai, digitalocean, morph, novita, wafer, runware, streamlake, crusoe, alibaba, inference-net, relace, bedrock, tencent, sail-research, telnyx, mistral, piris, scx-ai | reasoning, tool-use, implicit-caching, structured-output, open-weights |
+| zai/glm-5.3 | chat | 1.0M | $0.35/1M | $1.76/1M | zai, deepinfra, friendli, baseten, fireworks, modal, parasail, togetherai, digitalocean, morph, novita, wafer, runware, streamlake, crusoe, alibaba, inference-net, relace, bedrock, tencent, sail-research, telnyx, mistral, piris, scx-ai | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.3-fast | chat | 1.0M | $2.10/1M | $6.60/1M | baseten, alibaba | reasoning, tool-use, implicit-caching, structured-output, open-weights |
 | zai/glm-5.3-flash | chat | 1.0M | $0.06/1M | $0.22/1M | zai, baseten, novita, deepinfra, wafer, modal, togetherai, morph, parasail, friendli, digitalocean, fireworks, runware, particle, streamlake, boundless, inference-net, tencent, pareto, sail-research, telnyx, nebius, mistral, piris | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
 | zai/glm-5.3-flashx | chat | 1M | $0.37/1M | $1.25/1M | zai | reasoning, tool-use, implicit-caching, vision, structured-output, open-weights |
@@ -4240,6 +4241,14 @@ Beam 1.0 Contributor is Reflection's Beam reasoning model for coding and agentic
 
 - **Max output tokens:** 131.1K
 - **Details:** <https://vercel.com/ai-gateway/models/reflection/beam-contributor>
+
+### river/river-1-base
+
+River-1-Base is a pretrained base model that continues raw text and code rather than following chat instructions. Prompt it with the start of the document to complete and set a max token limit or stop sequence, since it rarely stops on its own. It is River AI's open-weight model, with 2.66T total and 52.8B active parameters and a 1M-token context window.
+
+- **Max output tokens:** 131.1K
+- **Cached input cost:** $0.05/1M
+- **Details:** <https://vercel.com/ai-gateway/models/river/river-1-base>
 
 ### sakana/fugu-max
 
